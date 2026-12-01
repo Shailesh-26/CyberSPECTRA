@@ -1,0 +1,4 @@
+# Everything in requirements.txt, plus the tools used only while developing and testing.
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0

@@ -1,0 +1,36 @@
+"""Application settings, read from environment variables or the backend/.env file."""
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    app_name: str = "CyberSPECTRA"
+    app_title: str = "AI-Integrated SOC Supervisory Analytics and Cyber Risk Optimization System"
+    environment: Literal["development", "production"] = "development"
+    app_mode: Literal["online", "offline"] = "online"
+    database_url: str = "postgresql+psycopg://cyberspectra:change-me@localhost:5432/cyberspectra"
+    cors_origins: str = "http://localhost:5173"
+
+    @field_validator("app_mode", "environment", mode="before")
+    @classmethod
+    def _lowercase(cls, value: str) -> str:
+        return value.strip().lower() if isinstance(value, str) else value
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment == "production"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

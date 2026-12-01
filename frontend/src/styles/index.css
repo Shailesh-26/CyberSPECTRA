@@ -1,0 +1,104 @@
+@import "@fontsource-variable/mona-sans/standard.css";
+@import "tailwindcss";
+
+/*
+  CyberSPECTRA design tokens.
+  PLACEHOLDER COLOURS: the final scheme is chosen by the owner from screenshots, then only this block changes.
+  One typeface (Mona Sans) in two widths: wide for display, normal for reading.
+  Spectral hues appear only in the capability spectrum. Everything else stays neutral.
+*/
+@theme {
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1a2230;
+  --color-graphite: #556072;
+  --color-haze: #8a94a3;
+  --color-rule: #d5dae1;
+  --color-mist: #e9ecf0;
+  --color-paper: #f8f9fb;
+  --color-cobalt: #2c46c9;
+  --color-cobalt-deep: #2238a6;
+
+  --color-ok: #23805f;
+  --color-ok-soft: #e1f1ea;
+  --color-fault: #b23a44;
+  --color-fault-soft: #f7e3e5;
+
+  /* The eight capability bands, ordered like a spectrum from violet to red. */
+  --color-band-1: #6a5bc4;
+  --color-band-2: #4775d6;
+  --color-band-3: #2f97bd;
+  --color-band-4: #2e9e82;
+  --color-band-5: #86a84a;
+  --color-band-6: #d3a23e;
+  --color-band-7: #d7773f;
+  --color-band-8: #c64b55;
+}
+
+@layer base {
+  html {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button:not(:disabled):active {
+    scale: 0.97;
+  }
+
+  button {
+    transition: scale 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-cobalt) 22%, transparent);
+  }
+}
+
+@layer components {
+  .display-wide {
+    font-stretch: 125%;
+    font-weight: 640;
+    letter-spacing: -0.02em;
+  }
+
+  /* One orchestrated moment: the spectrum is exposed left to right on first paint. */
+  .spectrum-reveal {
+    animation: spectrum-reveal 1100ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+
+  .absorption-line {
+    animation: absorption-drop 520ms cubic-bezier(0.3, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes spectrum-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes absorption-drop {
+  from { opacity: 0; transform: scaleY(0.97); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spectrum-reveal,
+  .absorption-line {
+    animation: none;
+  }
+}
