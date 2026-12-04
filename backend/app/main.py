@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api.routes import admin, auth, health, organisations
+from app.api.routes import admin, auth, health, invitations, organisations
 from app.core.config import get_settings
 from app.core.csrf import CSRFMiddleware
 from app.core.errors import install_error_handlers
@@ -17,6 +17,12 @@ from app.core.security_headers import SecurityHeadersMiddleware
 def create_app() -> FastAPI:
     settings = get_settings()
     setup_logging()
+
+    if not settings.secret_key or len(settings.secret_key) < 32:
+        raise RuntimeError(
+            "SECRET_KEY is missing or too short in backend/.env. Generate one with: "
+            'python -c "import secrets; print(secrets.token_urlsafe(48))"'
+        )
 
     app = FastAPI(
         title=f"{settings.app_name} API",
@@ -51,7 +57,7 @@ def create_app() -> FastAPI:
         }
 
     app.include_router(health.router, prefix="/api")
-    for router in (auth.router, organisations.router, admin.router):
+    for router in (auth.router, organisations.router, invitations.router, admin.router):
         app.include_router(router, prefix="/api/v1")
     return app
 

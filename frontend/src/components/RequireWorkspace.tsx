@@ -8,9 +8,9 @@ import { Skeleton } from "./ui";
 
 /**
  * Shows the page only to logged-in users who may use this workspace.
- * This is a convenience for the user; the real protection is on the server, which checks every request.
+ * A convenience for the user: the real protection is on the server, which checks every request.
  */
-export function RequireWorkspace({ workspace, children }: { workspace: Workspace; children: (me: Me) => ReactNode }) {
+export function RequireWorkspace({ workspace, children }: { workspace: Workspace | "any"; children: (me: Me) => ReactNode }) {
   const { data: me, isPending, isError } = useMe();
   const location = useLocation();
 
@@ -25,6 +25,8 @@ export function RequireWorkspace({ workspace, children }: { workspace: Workspace
   }
   if (isError) return <Navigate to="/system" replace />;
   if (!me) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
-  if (!canUse(me, workspace)) return <Navigate to={homeFor(me)} replace />;
+  // Supervisors and admins must finish two-step login setup before anything else.
+  if (me.user.mfa_setup_required) return <Navigate to="/setup-mfa" replace />;
+  if (workspace !== "any" && !canUse(me, workspace)) return <Navigate to={homeFor(me)} replace />;
   return <>{children(me)}</>;
 }

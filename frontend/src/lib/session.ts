@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
 import { api } from "./api";
+import { toast } from "./toast";
 
 export const ME_KEY = ["me"] as const;
 
@@ -24,6 +25,7 @@ export function useLogout() {
         // BroadcastChannel is not available everywhere; the other tab will notice on its next request.
       }
       navigate("/login", { replace: true });
+      toast("You are logged out.", "info");
     },
   });
 }

@@ -110,7 +110,7 @@ export function SystemCheck() {
       <header className="flex items-center justify-between py-6">
         <Logo />
         <div className="flex items-center gap-3">
-          <span className="text-[13px] text-muted">Version {health?.version ?? "0.2.0"}</span>
+          <span className="text-[13px] text-muted">Version {health?.version ?? "0.2.1"}</span>
           <ThemeToggle />
         </div>
       </header>

@@ -90,7 +90,7 @@ function CreateSupervisor() {
           value={form.lead_password}
           onChange={(e) => set("lead_password")(e.target.value)}
           error={errors.lead_password}
-          hint="Share it privately. Invitation links replace this in phase 1.2."
+          hint="Share it privately. At first login they must set up two-step login before anything else."
         />
         <Button type="submit" loading={create.isPending}>
           Create supervisor workspace

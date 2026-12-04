@@ -6,6 +6,7 @@ import { buttonClass } from "../lib/buttonClass";
 import { homeFor } from "../lib/roles";
 import { ME_KEY, useMe } from "../lib/session";
 import { Logo } from "./SpectrumMark";
+import { Toaster } from "./Toaster";
 
 /** Logging out in one tab logs out every other open tab too. */
 export function AuthSync() {
@@ -22,7 +23,12 @@ export function AuthSync() {
     }
     return () => channel?.close();
   }, [client]);
-  return <Outlet />;
+  return (
+    <>
+      <Outlet />
+      <Toaster />
+    </>
+  );
 }
 
 export function AppIndex() {

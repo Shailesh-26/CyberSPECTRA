@@ -1,10 +1,16 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Copy, Link2 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useState, type FormEvent } from "react";
 import { Navigate } from "react-router";
 
 import { AppShell } from "../components/AppShell";
 import { CapabilitySpectrum } from "../components/CapabilitySpectrum";
 import { RequireWorkspace } from "../components/RequireWorkspace";
 import { Logo } from "../components/SpectrumMark";
-import { Button } from "../components/ui";
+import { Button, FormAlert, Skeleton, TextField } from "../components/ui";
+import { ApiError, api, type Me } from "../lib/api";
+import { toast } from "../lib/toast";
 import { ROLE_LABEL, SECTORS, SIZE_BANDS, homeFor, labelOf } from "../lib/roles";
 import { useLogout, useMe } from "../lib/session";
 
@@ -14,6 +20,46 @@ function Detail({ label, value }: { label: string; value: string }) {
       <dt className="text-[13px] text-muted">{label}</dt>
       <dd className="m-0 mt-0.5 text-[15px]">{value}</dd>
     </div>
+  );
+}
+
+
+function SupervisorLinkCard({ me }: { me: Me }) {
+  const membership = me.memberships.find((m) => m.organisation.kind === "entity")!;
+  const orgId = membership.organisation.id;
+  const client = useQueryClient();
+  const links = useQuery({ queryKey: ["links", orgId], queryFn: () => api.org.links(orgId) });
+  const [code, setCode] = useState("");
+  const [error, setError] = useState<string>();
+  const link = useMutation({
+    mutationFn: () => api.org.link(orgId, code),
+    onSuccess: (r) => { toast(`Linked to ${r.organisation.name}.`); setCode(""); client.invalidateQueries({ queryKey: ["links", orgId] }); },
+    onError: (e) => setError(e instanceof ApiError ? e.message : "Try again."),
+  });
+  const isAdmin = membership.role === "entity_admin";
+  return (
+    <section className="mt-12 border-t border-line pt-8" aria-labelledby="sup-h">
+      <h3 id="sup-h" className="text-[15px] font-medium">Supervisors</h3>
+      {links.isPending ? <Skeleton className="mt-4 h-12 w-full max-w-[480px]" /> : (
+        <ul className="mt-3 space-y-2">
+          {(links.data ?? []).length === 0 && <li className="text-[14.5px] text-muted">Not linked to a supervisor yet.</li>}
+          {(links.data ?? []).map((l) => (
+            <li key={l.organisation.id} className="flex max-w-[480px] items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3">
+              <Link2 size={18} className="text-accent" aria-hidden />
+              <span className="flex-1 text-[14.5px] font-medium">{l.organisation.name}</span>
+              <span className="text-[13px] text-muted">since {new Date(l.linked_at).toLocaleDateString()}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {isAdmin && (
+        <form noValidate className="mt-5 flex max-w-[480px] items-end gap-2" onSubmit={(e: FormEvent) => { e.preventDefault(); setError(undefined); if (!code.trim()) return setError("Enter the code your supervisor gave you."); link.mutate(); }}>
+          <TextField label="Link code from your supervisor" placeholder="CS-ABCD-EFGH" maxLength={20} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} className="flex-1" invalid={Boolean(error)} />
+          <Button type="submit" loading={link.isPending}>Link</Button>
+        </form>
+      )}
+      <div className="max-w-[480px]"><AnimatePresence>{error && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-3"><FormAlert message={error} /></motion.div>}</AnimatePresence></div>
+    </section>
   );
 }
 
@@ -53,6 +99,8 @@ export function EntityHome() {
                   <Detail label="Your role" value={ROLE_LABEL[membership.role]} />
                 </dl>
               </section>
+
+              <SupervisorLinkCard me={me} />
 
               <section className="mt-12 border-t border-line pt-8" aria-labelledby="next-h">
                 <h3 id="next-h" className="text-[15px] font-medium">
@@ -94,8 +142,8 @@ export function SupervisorHome() {
                   No entities linked yet
                 </h3>
                 <p className="mt-2 max-w-[58ch] text-[15px] leading-relaxed text-muted">
-                  Inviting entities with a link code arrives in phase 1.2. Their findings, peer comparison and review queue
-                  follow in phases 5 to 7.
+                  Open Entities in the sidebar to create a link code for an entity. Their findings, peer comparison and
+                  review queue follow in phases 5 to 7.
                 </p>
               </section>
             </div>
@@ -104,6 +152,63 @@ export function SupervisorHome() {
       }}
     </RequireWorkspace>
   );
+}
+
+
+function EntitiesContent({ me }: { me: Me }) {
+  const membership = me.memberships.find((m) => m.organisation.kind === "supervisor")!;
+  const orgId = membership.organisation.id;
+  const links = useQuery({ queryKey: ["links", orgId], queryFn: () => api.org.links(orgId) });
+  const [code, setCode] = useState<{ code: string; expires_at: string }>();
+  const create = useMutation({ mutationFn: () => api.org.linkCode(orgId), onSuccess: (r) => { setCode(r); toast("Link code created."); } });
+  const lead = membership.role === "lead_examiner";
+  return (
+    <div className="grid max-w-[1100px] gap-10 xl:grid-cols-[1fr_360px]">
+      <section aria-labelledby="ent-h">
+        <h2 id="ent-h" className="text-[17px] font-semibold">Entities you supervise</h2>
+        {links.isPending ? <div className="mt-4 space-y-2">{[0, 1].map((i) => <Skeleton key={i} className="h-16 w-full" />)}</div> : (links.data ?? []).length === 0 ? (
+          <div className="mt-4 rounded-xl border border-dashed border-line px-5 py-8">
+            <p className="text-[15px] font-medium">No entities linked yet</p>
+            <p className="mt-1.5 text-[14px] text-muted">Create a link code and give it to the entity&apos;s admin. They enter it on their overview page.</p>
+          </div>
+        ) : (
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[520px] border-collapse text-left text-[14.5px]">
+              <thead><tr className="border-b border-line text-[13px] text-muted"><th className="py-2 pr-4 font-medium">Entity</th><th className="py-2 pr-4 font-medium">Sector</th><th className="py-2 pr-4 font-medium">Size</th><th className="py-2 font-medium">Linked</th></tr></thead>
+              <tbody>
+                {(links.data ?? []).map((l) => (
+                  <tr key={l.organisation.id} className="border-b border-line">
+                    <td className="py-3 pr-4 font-medium">{l.organisation.name}</td>
+                    <td className="py-3 pr-4 text-muted">{labelOf(SECTORS, l.organisation.sector)}</td>
+                    <td className="py-3 pr-4 text-muted">{labelOf(SIZE_BANDS, l.organisation.size_band)}</td>
+                    <td className="py-3 text-muted">{new Date(l.linked_at).toLocaleDateString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+      <section aria-labelledby="code-h">
+        <h2 id="code-h" className="text-[17px] font-semibold">Link an entity</h2>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-muted">Each code works once and expires after 7 days.</p>
+        {lead ? <Button className="mt-4" loading={create.isPending} onClick={() => create.mutate()}>Create link code</Button> : <p className="mt-4 text-[14px] text-muted">Only a lead examiner can create link codes.</p>}
+        <AnimatePresence>
+          {code && (
+            <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="mt-4 rounded-xl border border-line bg-surface p-5">
+              <p className="font-mono text-[26px] font-semibold tracking-wider">{code.code}</p>
+              <p className="mt-1 text-[13px] text-muted">Expires {new Date(code.expires_at).toLocaleString()}</p>
+              <Button variant="secondary" className="mt-3" onClick={() => navigator.clipboard.writeText(code.code).then(() => toast("Code copied."))}><Copy size={15} aria-hidden /> Copy code</Button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </section>
+    </div>
+  );
+}
+
+export function SupervisorEntities() {
+  return <RequireWorkspace workspace="supervisor">{(me) => <AppShell me={me} workspace="supervisor" title="Entities"><EntitiesContent me={me} /></AppShell>}</RequireWorkspace>;
 }
 
 export function NoWorkspace() {

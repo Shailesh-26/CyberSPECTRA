@@ -1,0 +1,7 @@
+# gitleaks settings: use the default rules, and ignore the obviously fake values used by tests and CI.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test-only placeholder secrets"
+regexes = ['''ci-only-''', '''test-secret-key-for-automated-tests-only''', '''change-me''']

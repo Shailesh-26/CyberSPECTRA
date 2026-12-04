@@ -58,6 +58,11 @@ def test_password_containing_email_name_is_rejected(api, signup_body):
     assert api.post("/api/v1/auth/signup", signup_body).status_code == 422
 
 
+def test_short_email_names_do_not_block_passwords(api, signup_body):
+    r = api.post("/api/v1/auth/signup", {**signup_body, "email": "c@c.example", "password": "Correct-Horse-42"})
+    assert r.status_code == 201
+
+
 def test_validation_errors_never_echo_the_password(api, signup_body):
     signup_body["email"] = "not-an-email"
     signup_body["password"] = "Secret-Value-Xyz-77"

@@ -8,6 +8,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
 from app.db.session import SessionLocal
+from tests.conftest import login_with_mfa
 
 
 def signup(make_api, body, email, org):
@@ -47,7 +48,7 @@ def test_admin_area_is_invisible_to_normal_users(make_api, signup_body):
 
 def test_admin_creates_a_supervisor_whose_lead_can_log_in(make_api, platform_admin):
     admin = make_api()
-    assert admin.post("/api/v1/auth/login", platform_admin).status_code == 200
+    login_with_mfa(admin, platform_admin)
     r = admin.post("/api/v1/admin/supervisors", {
         "organisation_name": "National Supervisor", "lead_full_name": "Dr. Meera Iyer",
         "lead_email": "meera@supervisor.example", "lead_password": "Lead-Examiner-77"})
@@ -55,8 +56,13 @@ def test_admin_creates_a_supervisor_whose_lead_can_log_in(make_api, platform_adm
     assert r.json()["kind"] == "supervisor"
 
     lead = make_api()
-    me = lead.post("/api/v1/auth/login", {"email": "meera@supervisor.example", "password": "Lead-Examiner-77"}).json()
-    assert me["memberships"][0]["role"] == "lead_examiner"
+    result = lead.post("/api/v1/auth/login", {"email": "meera@supervisor.example", "password": "Lead-Examiner-77"}).json()
+    assert result["status"] == "ok"
+    assert result["me"]["memberships"][0]["role"] == "lead_examiner"
+    # Supervisors must set up MFA before they can use anything else.
+    assert result["me"]["user"]["mfa_setup_required"] is True
+    org_id = result["me"]["memberships"][0]["organisation"]["id"]
+    assert lead.get(f"/api/v1/organisations/{org_id}").status_code == 403
 
     page = admin.get("/api/v1/admin/organisations?limit=10").json()
     assert page["total"] == 1 and page["items"][0]["name"] == "National Supervisor"
@@ -66,7 +72,7 @@ def test_admin_creates_a_supervisor_whose_lead_can_log_in(make_api, platform_adm
 def test_audit_chain_verifies_and_cannot_be_edited(make_api, signup_body, platform_admin):
     signup(make_api, signup_body, "asha@a.example", "Bank A")
     admin = make_api()
-    admin.post("/api/v1/auth/login", platform_admin)
+    login_with_mfa(admin, platform_admin)
     result = admin.get("/api/v1/admin/audit/verify").json()
     assert result["ok"] is True and result["checked"] >= 2
     with SessionLocal() as db, pytest.raises(DBAPIError):

@@ -88,6 +88,26 @@
   interpolate-size: allow-keywords;
 }
 
+/* Anchor links glide instead of jumping, and stop below the floating header. */
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Theme change: the new theme is revealed as a circle growing from the toggle (see lib/theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
 @layer base {
   html {
     background: var(--bg);
@@ -140,6 +160,14 @@
 }
 
 @layer components {
+  /* Frosted glass, used sparingly: floating header, dialogs, panels over the animated background. */
+  .glass {
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  }
+
   .display-wide {
     font-stretch: 125%;
     font-weight: 640;
@@ -203,6 +231,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .enter,
   .spectrum-reveal,
   .absorption-line,

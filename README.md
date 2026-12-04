@@ -15,7 +15,7 @@ range of financial exposure with budget-aware recommendations.
 
 ## Status
 
-Version **0.2.0**, Phase 1.1 (accounts, roles, landing page, themes). See [PROJECT_STATE.md](PROJECT_STATE.md) for what is built and tested.
+Version **0.2.1**, Phase 1.2 (two-step login, password reset, invitations, supervisor links, sessions, CI, UI makeover). See [PROJECT_STATE.md](PROJECT_STATE.md) for what is built and tested.
 
 ## Stack
 
@@ -38,7 +38,7 @@ cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-copy .env.example .env          # then edit .env: database passwords
+copy .env.example .env          # then edit .env: database passwords and SECRET_KEY
 alembic upgrade head            # creates the tables
 python -m app.scripts.create_admin   # creates the platform admin (no default accounts exist)
 ```
@@ -59,6 +59,9 @@ npm run dev
 Saving a backend file (or .env) restarts the API automatically; saving a frontend file updates the browser instantly.
 
 Open http://localhost:5173. API docs: http://localhost:8000/api/docs. System status: http://localhost:5173/system
+
+Continuous integration: every push to GitHub runs the backend tests, frontend lint and build, dependency audits
+and a gitleaks secret scan (`.github/workflows/ci.yml`).
 
 Tests: `pytest` (backend, needs TEST_DATABASE_URL), `npm run lint` and `npm run build` (frontend),
 Postman collection in `docs/testing/`.

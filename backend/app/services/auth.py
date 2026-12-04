@@ -12,6 +12,7 @@ from app.core.csrf import CSRF_COOKIE
 from app.core.rate_limit import client_ip
 from app.core.security import hash_token, new_token
 from app.models.accounts import AuthSession, Membership, User, utcnow
+from app.models.enums import OrgKind
 
 SESSION_COOKIE = "cs_session"
 
@@ -50,6 +51,20 @@ def start_session(db: Session, user: User, request: Request, response: Response)
     return session
 
 
+def revoke_sessions(db: Session, user_id, keep: AuthSession | None = None) -> int:
+    """Logs the user out everywhere (except `keep`). Returns how many sessions were revoked."""
+    now = utcnow()
+    count = 0
+    for session in db.scalars(
+        select(AuthSession).where(AuthSession.user_id == user_id, AuthSession.revoked_at.is_(None))
+    ):
+        if keep is not None and session.id == keep.id:
+            continue
+        session.revoked_at = now
+        count += 1
+    return count
+
+
 def clear_cookies(response: Response) -> None:
     response.delete_cookie(SESSION_COOKIE, path="/")
     response.delete_cookie(CSRF_COOKIE, path="/")
@@ -72,15 +87,36 @@ def find_session(db: Session, token: str | None) -> AuthSession | None:
     return session
 
 
-def me_payload(db: Session, user: User) -> MeOut:
-    memberships = db.scalars(
+def active_memberships(db: Session, user: User) -> list[Membership]:
+    rows = db.scalars(
         select(Membership).options(selectinload(Membership.organisation)).where(Membership.user_id == user.id)
     ).all()
+    return [m for m in rows if m.organisation.deleted_at is None]
+
+
+def requires_mfa(db: Session, user: User) -> bool:
+    """Supervisors and platform admins must use two-factor authentication."""
+    if user.is_platform_admin:
+        return True
+    return any(m.organisation.kind == OrgKind.SUPERVISOR for m in active_memberships(db, user))
+
+
+def me_payload(db: Session, user: User) -> MeOut:
+    memberships = active_memberships(db, user)
+    required = user.is_platform_admin or any(m.organisation.kind == OrgKind.SUPERVISOR for m in memberships)
+    enabled = user.mfa_enabled_at is not None
     return MeOut(
-        user=UserOut(id=user.id, email=user.email, full_name=user.full_name, is_platform_admin=user.is_platform_admin),
+        user=UserOut(
+            id=user.id,
+            email=user.email,
+            full_name=user.full_name,
+            is_platform_admin=user.is_platform_admin,
+            mfa_enabled=enabled,
+            mfa_required=required,
+            mfa_setup_required=required and not enabled,
+        ),
         memberships=[
             MembershipOut(organisation=OrganisationOut.model_validate(m.organisation, from_attributes=True), role=m.role)
             for m in memberships
-            if m.organisation.deleted_at is None
         ],
     )

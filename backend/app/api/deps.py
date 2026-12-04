@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.models.accounts import AuthSession, User
-from app.services.auth import SESSION_COOKIE, find_session
+from app.services.auth import SESSION_COOKIE, find_session, requires_mfa
 
 DB = Annotated[Session, Depends(get_db)]
 
@@ -19,8 +19,18 @@ def current_session(request: Request, db: DB) -> AuthSession:
     return session
 
 
-def current_user(session: Annotated[AuthSession, Depends(current_session)]) -> User:
+def session_user(session: Annotated[AuthSession, Depends(current_session)]) -> User:
+    """Logged in, but MFA setup may still be pending. Only for the MFA setup and logout routes."""
     return session.user
+
+
+def current_user(user: Annotated[User, Depends(session_user)], db: DB) -> User:
+    """Logged in and fully set up. Supervisors and admins without MFA are stopped here."""
+    if user.mfa_enabled_at is None and requires_mfa(db, user):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Set up two-factor authentication to continue."
+        )
+    return user
 
 
 def platform_admin(user: Annotated[User, Depends(current_user)]) -> User:
@@ -30,5 +40,7 @@ def platform_admin(user: Annotated[User, Depends(current_user)]) -> User:
     return user
 
 
+CurrentSession = Annotated[AuthSession, Depends(current_session)]
+SessionUser = Annotated[User, Depends(session_user)]
 CurrentUser = Annotated[User, Depends(current_user)]
 PlatformAdmin = Annotated[User, Depends(platform_admin)]

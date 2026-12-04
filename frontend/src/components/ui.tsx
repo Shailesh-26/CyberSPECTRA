@@ -28,6 +28,8 @@ type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
   error?: string;
   /** Changing this number replays the shake animation (wrong password). */
   shakeKey?: number;
+  /** Red border without a message (the message is shown elsewhere). */
+  invalid?: boolean;
 };
 
 const inputClass = (error?: string) =>
@@ -35,7 +37,7 @@ const inputClass = (error?: string) =>
     error ? "border-fault" : "border-line"
   }`;
 
-export function TextField({ label, hint, error, shakeKey, className = "", ...rest }: FieldProps) {
+export function TextField({ label, hint, error, shakeKey, invalid, className = "", ...rest }: FieldProps) {
   const id = useId();
   return (
     <div className={className}>
@@ -46,9 +48,9 @@ export function TextField({ label, hint, error, shakeKey, className = "", ...res
         key={shakeKey}
         id={id}
         {...rest}
-        aria-invalid={error ? true : undefined}
+        aria-invalid={error || invalid ? true : undefined}
         aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
-        className={`${inputClass(error)} ${shakeKey ? "shake" : ""}`}
+        className={`${inputClass(error || (invalid ? " " : undefined))} ${shakeKey ? "shake" : ""}`}
       />
       {error ? (
         <p id={`${id}-error`} className="mt-1.5 text-[13.5px] text-fault">
@@ -65,7 +67,7 @@ export function TextField({ label, hint, error, shakeKey, className = "", ...res
   );
 }
 
-export function PasswordField({ label, hint, error, shakeKey, className = "", ...rest }: FieldProps) {
+export function PasswordField({ label, hint, error, shakeKey, invalid, className = "", ...rest }: FieldProps) {
   const id = useId();
   const [visible, setVisible] = useState(false);
   return (
@@ -78,9 +80,9 @@ export function PasswordField({ label, hint, error, shakeKey, className = "", ..
           id={id}
           type={visible ? "text" : "password"}
           {...rest}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={error || invalid ? true : undefined}
           aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
-          className={`${inputClass(error)} pr-11`}
+          className={`${inputClass(error || (invalid ? " " : undefined))} pr-11`}
         />
         <button
           type="button"

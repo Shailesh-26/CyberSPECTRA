@@ -30,8 +30,57 @@ export type Organisation = {
 };
 
 export type Me = {
-  user: { id: string; email: string; full_name: string; is_platform_admin: boolean };
+  user: {
+    id: string;
+    email: string;
+    full_name: string;
+    is_platform_admin: boolean;
+    mfa_enabled: boolean;
+    mfa_required: boolean;
+    mfa_setup_required: boolean;
+  };
   memberships: { organisation: Organisation; role: Role }[];
+};
+
+export type LoginResult = { status: "ok" | "mfa_required"; me: Me | null };
+
+export type SessionInfo = {
+  id: string;
+  created_at: string;
+  last_seen_at: string;
+  expires_at: string;
+  ip: string | null;
+  user_agent: string | null;
+  current: boolean;
+};
+
+export type Member = {
+  user_id: string;
+  full_name: string;
+  email: string;
+  role: Role;
+  joined_at: string;
+  mfa_enabled: boolean;
+};
+
+export type Invitation = {
+  id: string;
+  kind: "team" | "entity_link";
+  email: string | null;
+  role: Role | null;
+  created_at: string;
+  expires_at: string;
+};
+
+export type LinkedOrganisation = { organisation: Organisation; linked_at: string };
+
+export type InvitePreview = {
+  organisation_name: string;
+  organisation_kind: OrgKind;
+  role: Role;
+  email: string;
+  expires_at: string;
+  account_exists: boolean;
 };
 
 export type SignupInput = {
@@ -117,8 +166,50 @@ export const api = {
   health: () => request<HealthResponse>("GET", "/api/health", undefined, 6000),
   me: async (): Promise<Me | null> => (await request<{ me: Me | null }>("GET", "/api/v1/auth/session")).me,
   signup: (input: SignupInput) => request<Me>("POST", "/api/v1/auth/signup", input),
-  login: (email: string, password: string) => request<Me>("POST", "/api/v1/auth/login", { email, password }),
+  login: (email: string, password: string) => request<LoginResult>("POST", "/api/v1/auth/login", { email, password }),
+  verifyMfa: (input: { code?: string; recovery_code?: string }) =>
+    request<LoginResult>("POST", "/api/v1/auth/mfa/verify", input),
   logout: () => request<void>("POST", "/api/v1/auth/logout"),
+  forgotPassword: (email: string) => request<{ detail: string }>("POST", "/api/v1/auth/password/forgot", { email }),
+  resetPassword: (token: string, password: string) =>
+    request<{ detail: string }>("POST", "/api/v1/auth/password/reset", { token, password }),
+  changePassword: (current_password: string, new_password: string) =>
+    request<{ detail: string }>("POST", "/api/v1/auth/password/change", { current_password, new_password }),
+  mfa: {
+    setup: () => request<{ secret: string; otpauth_uri: string }>("POST", "/api/v1/auth/mfa/setup"),
+    enable: (code: string) => request<{ recovery_codes: string[] }>("POST", "/api/v1/auth/mfa/enable", { code }),
+    disable: (password: string, code: string) =>
+      request<{ detail: string }>("POST", "/api/v1/auth/mfa/disable", { password, code }),
+    newRecoveryCodes: (password: string) =>
+      request<{ recovery_codes: string[] }>("POST", "/api/v1/auth/mfa/recovery-codes", { password }),
+  },
+  sessions: {
+    list: () => request<SessionInfo[]>("GET", "/api/v1/auth/sessions"),
+    revoke: (id: string) => request<void>("DELETE", `/api/v1/auth/sessions/${encodeURIComponent(id)}`),
+    revokeOthers: () => request<{ detail: string }>("POST", "/api/v1/auth/sessions/revoke-others"),
+  },
+  org: {
+    members: (orgId: string) => request<Member[]>("GET", `/api/v1/organisations/${orgId}/members`),
+    invitations: (orgId: string) => request<Invitation[]>("GET", `/api/v1/organisations/${orgId}/invitations`),
+    invite: (orgId: string, email: string, role: Role) =>
+      request<{ id: string; email: string; role: Role; link: string; expires_at: string }>(
+        "POST",
+        `/api/v1/organisations/${orgId}/invitations`,
+        { email, role },
+      ),
+    revokeInvitation: (orgId: string, id: string) =>
+      request<void>("DELETE", `/api/v1/organisations/${orgId}/invitations/${id}`),
+    linkCode: (orgId: string) =>
+      request<{ id: string; code: string; expires_at: string }>("POST", `/api/v1/organisations/${orgId}/link-codes`),
+    links: (orgId: string) => request<LinkedOrganisation[]>("GET", `/api/v1/organisations/${orgId}/links`),
+    link: (orgId: string, code: string) =>
+      request<LinkedOrganisation>("POST", `/api/v1/organisations/${orgId}/link`, { code }),
+  },
+  invitations: {
+    preview: (token: string) => request<InvitePreview>("POST", "/api/v1/invitations/preview", { token }),
+    accept: (token: string, full_name?: string, password?: string) =>
+      request<Me>("POST", "/api/v1/invitations/accept", { token, full_name, password }),
+  },
   admin: {
     organisations: (offset = 0, limit = 10) =>
       request<OrganisationPage>("GET", `/api/v1/admin/organisations?limit=${limit}&offset=${offset}`),

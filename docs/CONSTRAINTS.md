@@ -5,7 +5,7 @@ Items not in the file but needed for this project are added under "Added by buil
 
 Status key: **Done** (with phase) | **Planned** (phase) | **Adapted** (applies in a changed form) | **N/A** (reason given)
 
-Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Schema, seed simulator |
+Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2 MFA, reset, invitations, links, sessions, CI, UI makeover | 2 Schema, seed simulator |
 3 Universal upload | 4 Log Lens | 5 Execution gaps, evidence explorer | 6 Negative space, benchmarking, anomaly ML |
 7 Review, audit trail, risk ranking | 8 Risk engine (FAIR) | 9 Optimiser, what-if, ROSI |
 10 Framework mapping, reports | 11 RAG assistant | 12 Offline package, deployment, full audit, evaluation
@@ -38,20 +38,20 @@ Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Sch
 | Changing button or element values in DevTools | The server never trusts the client: prices, roles, IDs and states are re-checked server-side | Done 1.1 |
 | Negative or fake payment, reusing a coupon | N/A: CyberSPECTRA has no payments or coupons. Same idea applied to budgets and amounts: server rejects negative or impossible values | Adapted 9 |
 | Changing own role after login (mass assignment) | Strict request schemas: role, organisation and status fields are never accepted from the user | Done 1.1 (unknown fields rejected) |
-| MFA / 2FA | TOTP (authenticator app) with recovery codes; mandatory for supervisors and admins | Planned 1.2 |
+| MFA / 2FA | TOTP (RFC 6238, verified against official test vectors) with 8 single-use recovery codes; secrets encrypted at rest; codes cannot be replayed; mandatory for supervisors and admins | Done 1.2 |
 | SQL injection | SQLAlchemy parameterised queries only; no string-built SQL; DuckDB queries parameterised | Done 0 (approach), Planned all |
-| XSS | React escaping, no raw HTML rendering, Content Security Policy, sanitised file names and log content | Done 1.1 (React escaping, no raw HTML); CSP 1.2; logs 4 |
+| XSS | React escaping, no raw HTML rendering, Content Security Policy, sanitised file names and log content | Done 1.2 (escaping, CSP); logs Planned 4 |
 | Malicious file uploads | Allow-list of types, content sniffing (not just extension), size limits, random stored names, never executed, zip-bomb and row limits, CSV formula-injection protection on export | Planned 3 |
-| .env leaked from GitHub | .env in .gitignore; gitleaks scan of the full history before every push from Phase 1 | Done 0 (.gitignore), Planned 1 (gitleaks) |
+| .env leaked from GitHub | .env in .gitignore; gitleaks scans the full history on every push (GitHub Actions) | Done 1.2 |
 | Forged JWT | Adapted: no JWT at all. Random 256-bit session tokens, stored hashed, revocable, in an HttpOnly cookie (not localStorage) | Done 1.1 |
 | Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Done 1.1 (login, sign-up); upload and assistant later |
 | RLS bypass | App connects as a non-owner database role without BYPASSRLS; RLS policies tested directly | Planned 2 |
-| Predicting a password reset token | Cryptographically random token, stored hashed, single use, expires in 15 minutes | Planned 1.2 |
+| Predicting a password reset token | 256-bit random token, stored hashed, single use, expires in 15 minutes, older links cancelled, token kept after # so it never reaches logs | Done 1.2 |
 | Brute force, account lockout | Temporary lockout after 5 failures, per-email and per-IP limits, logged in the audit log | Done 1.1 |
 | CSRF | SameSite cookies plus a CSRF token on state-changing requests, and an Origin check | Done 1.1 |
 | Cookie flags | HttpOnly, Secure (in production), SameSite=Lax/Strict | Done 1.1 |
 | HTTPS | Render provides TLS; HSTS header enabled in production | Done 0 (HSTS code), Planned 12 |
-| Security headers, clickjacking | nosniff, frame DENY, referrer policy, COOP, permissions policy; CSP | Done 0; CSP Planned 1.2 |
+| Security headers, clickjacking | nosniff, frame DENY, referrer policy, COOP, permissions policy; CSP on the API and in the built website; no-store caching | Done 1.2 |
 | CORS | Allow-list only | Done 0 |
 | Debug mode off in production | API docs and stack traces off when ENVIRONMENT=production | Done 0 |
 | SSRF | No user-supplied URLs are fetched; threat-feed URLs are fixed in configuration | Planned 8 |
@@ -59,12 +59,12 @@ Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Sch
 | Path traversal | Uploaded files saved under generated names; user paths never joined into file paths | Planned 3 |
 | Command injection | No shell commands built from user input | Planned all |
 | Hashing vs encryption, salting | Passwords hashed with Argon2id (salted automatically); session tokens SHA-256 hashed | Done 1.1 |
-| Encryption in transit / at rest | TLS in transit; managed database encryption at rest; pseudonymised analyst names and IPs on ingest | Planned 3, 12 |
+| Encryption in transit / at rest | TLS in transit; MFA secrets encrypted at rest (Fernet); managed database encryption; pseudonymised analyst names and IPs on ingest | Done 1.2 (MFA secrets); rest Planned 3, 12 |
 | Audit logs | Append-only (database trigger), hash-chained log of logins, sign-ups and admin actions; chain verification page | Done 1.1; uploads and decisions added later |
 | Log and monitor suspicious activity | Failed logins, lockouts and unknown-email attempts logged and shown to admins | Done 1.1 (basic) |
 | Webhook signature verification | N/A: no incoming webhooks planned | N/A |
 | Default credentials | No default accounts; the first admin is created by a one-time script with a strong password | Done 1.1 |
-| Dependency vulnerabilities | npm audit and pip-audit in every phase; Dependabot on GitHub | npm audit clean 1.1; pip-audit and Dependabot Planned 1.2 |
+| Dependency vulnerabilities | npm audit and pip-audit in CI on every push; Dependabot weekly | Done 1.2 (both clean) |
 | Clean production logs | Structured JSON logs without passwords, tokens or bodies | Done 1.1 |
 | Data privacy (GDPR / DPDP Act 2023) | Data minimisation, pseudonymisation, export and delete for own account | Planned 3, 12 |
 | Magic links, passkeys, SSO | Not in the core scope; considered for the future roadmap | N/A (future) |
@@ -96,7 +96,7 @@ Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Sch
 | Structured logging, error tracking | Done 1.1 (JSON request logs with request IDs) |
 | API versioning (/api/v1) | Done 1.1 |
 | Database migrations (Alembic), indexing, normalisation, soft deletes | Done 1.1 for accounts tables; more in 2 |
-| Race conditions, concurrency control, optimistic locking (version column), pessimistic locking (SELECT FOR UPDATE on review decisions), two users editing one finding | Done 1.1 (simultaneous sign-ups, audit chain lock); review locking Planned 7 |
+| Race conditions, concurrency control, optimistic locking (version column), pessimistic locking (SELECT FOR UPDATE on review decisions), two users editing one finding | Done 1.2 (sign-ups, invitations and link codes locked with SELECT FOR UPDATE, MFA challenge locked); review locking Planned 7 |
 | Pagination, selecting only needed columns, fixing N+1 queries | Done 1.1 (paginated admin list, eager-loaded memberships) |
 | Background jobs (analysis runs off the request path), progress shown to the user | Planned 3, 5 |
 | Idempotency keys | Planned 3 |
@@ -105,8 +105,8 @@ Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Sch
 | Streaming AI responses token by token | Planned 11 |
 | Server-Sent Events for analysis progress | Planned 5 |
 | Docker, reverse proxy (nginx), offline package | Planned 12 |
-| CI/CD (GitHub Actions: tests, lint, gitleaks, audit on every push) | Planned 1 |
-| Branching strategy (main + one branch per phase), code review via pull requests | Planned 1 |
+| CI/CD (GitHub Actions: tests, lint, gitleaks, audit on every push) | Done 1.2 |
+| Branching strategy (main + one branch per phase), code review via pull requests | Planned 2 (CI already runs on pull requests) |
 | Feature flags (APP_MODE online/offline is the first one) | Done 0 (mode), more Planned 11 |
 | Staging environment (a second Render service) | Planned 12 |
 | Graceful shutdown, stateless services | Planned 12 |
@@ -126,22 +126,22 @@ Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Sch
 | Self-hosted fonts, limited weights | Done 0 (Mona Sans bundled) |
 | Skeleton loading screens | Done 1.1 |
 | Prevent duplicate API calls, debounce search | Done 1.1 (shared query cache, no 4xx retries); search Planned 5 |
-| Optimistic updates, undo toasts | Planned 7 |
+| Optimistic updates, undo toasts | Done 1.2 (device logout is optimistic; undo toast in the findings demo) |
 | Stale-while-revalidate data fetching | Done 1.1 (TanStack Query) |
 | Split JavaScript by page, lazy-load below-the-fold content | Done 1.1 (each page loads its own code) |
 | Virtualise long lists (alerts tables with thousands of rows) | Planned 4, 5 |
 | Run independent requests in parallel | Planned 1 onward |
-| Command menu (Ctrl+K), shortcut hints | Planned 7 |
-| View transitions | Planned 1 |
+| Command menu (Ctrl+K), shortcut hints | Done 1.2 (Ctrl+K, Ctrl+B with hints) |
+| View transitions | Done 1.2 (theme change reveal) |
 | Tabular numbers in tables and figures | Planned 4 (note: Mona Sans draws a slashed zero in tabular mode; review before use) |
 | Balanced headlines | Done 0 |
 | Images in WebP or AVIF, BlurHash placeholders | Planned 1 (landing images) |
 | Gzip or Brotli compression, browser caching of static files | Planned 12 |
 | Hit slop (large tap targets), safe-area insets | Done 1.1 (40 px minimum targets) |
-| One-time code autofill | Planned 1 (MFA field uses autocomplete="one-time-code") |
+| One-time code autofill | Done 1.2 |
 | Amazon safe triangle (menus) | Planned 1 (navigation menus) |
 | Interruptible animations | Planned 1 onward |
-| Swipe-to-dismiss sheets, predictive back | Adapted: mobile sheets only if used |
+| Swipe-to-dismiss sheets, predictive back | Done 1.2 (mobile drawer swipes closed) |
 | Server rendering or pre-rendering | Adapted: landing page pre-rendered at build time; the app itself is client-side |
 | OpenTelemetry tracing, real-user monitoring | Planned 12 (optional) |
 
@@ -165,12 +165,12 @@ screenshots.
 | Entrances start at scale 0.97 and opacity 0, never scale 0; no purple gradients | Done 0 |
 | Buttons scale to 0.97 while pressed (150 ms ease-out) | Done 0 |
 | Wrong password: shake (0, -10, 10, -6, 6, -3, 0 px over 360 ms) and turn red | Done 1.1 |
-| Steppers slide in the direction of travel | Planned 3 (upload wizard) |
+| Steppers slide in the direction of travel | Done 1.2 (MFA setup, login code step) |
 | Accordions animate height with interpolate-size: allow-keywords | Done 1.1 (enabled globally, used when accordions appear) |
 | Animate transform, never top or left | Done 0 |
 | Theme switch disables transitions while switching | Done 1.1 |
-| Tooltips: delay only the first one | Planned 1 |
-| Flicks and drags hand off to a spring with the release velocity | Planned when drag interactions exist |
+| Tooltips: delay only the first one | Done 1.2 |
+| Flicks and drags hand off to a spring with the release velocity | Done 1.2 (drawer) |
 | Carousels: growing resistance past the ends, then spring back | Planned if a carousel is used (landing page) |
 
 ## 8. Concurrency (item 7 of the file)

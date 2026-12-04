@@ -12,10 +12,7 @@ export function HeroSpectrum() {
   const hasGap = selected in GAPS;
 
   return (
-    <section aria-labelledby="spectrum-title" className="mt-14 sm:mt-20">
-      <h2 id="spectrum-title" className="sr-only">
-        The eight capabilities CyberSPECTRA assesses
-      </h2>
+    <div>
       <div className="spectrum-reveal flex h-36 items-end gap-0 sm:h-44" role="group" aria-label="Capability bands">
         {CAPABILITIES.map((item, index) => {
           const active = index === selected;
@@ -85,6 +82,6 @@ export function HeroSpectrum() {
           </motion.div>
         </AnimatePresence>
       </div>
-    </section>
+    </div>
   );
 }

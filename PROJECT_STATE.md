@@ -1,6 +1,6 @@
 # PROJECT_STATE - CyberSPECTRA
 
-Last updated: 2026-12-04, Phase 1.1 (v0.2.0) delivered (status: AWAITING OWNER TEST).
+Last updated: 2026-12-04, Phase 1.2 (v0.2.1) delivered (status: AWAITING OWNER TEST).
 
 Working agreement: phase by phase; each phase ships as a zip with a test checklist and Git commands; nothing new is built until the owner says the current phase passed. Planning items (workflow, modules, roles, colour scheme) are agreed before Phase 1.
 
@@ -100,12 +100,35 @@ Design direction (owner's request, prototypes shown 2026-12-04, awaiting verdict
 - Pages are lazy-loaded per route; theme saved in localStorage key cs-theme; logout broadcast to other tabs
 - Deployment note for Phase 12: serve the built website from the same origin as the API (cookies are SameSite)
 
+## Phase 1.2 implementation notes
+- MFA: TOTP (RFC 6238) in app/core/totp.py, 30 s steps, +-1 step drift, replay blocked via users.mfa_last_step;
+  secret encrypted with Fernet (key from SECRET_KEY); 8 recovery codes (10 chars, SHA-256 hashed, single use)
+- Login with MFA: password step returns {status: "mfa_required"} and sets cs_mfa cookie (5 min, path /api/v1/auth);
+  POST /auth/mfa/verify creates the session; 5 attempts per challenge
+- Mandatory MFA for platform admins and anyone in a supervisor organisation: until set up, every route except
+  /auth/session, /auth/me, /auth/logout and /auth/mfa/* answers 403; the website redirects to /setup-mfa
+- Password reset: /auth/password/forgot (same answer for any email, 5/15 min per IP, 3/h per email), link
+  APP_URL/reset-password#token=..., /auth/password/reset revokes every session; /auth/password/change keeps current
+- Email: SMTP if SMTP_HOST is set; otherwise development prints emails in the backend terminal; production never logs tokens
+- Invitations: team invites (7 days, single use, row-locked on accept, roles limited by inviter: entity_admin ->
+  entity roles, lead_examiner -> supervisor roles); link codes CS-XXXX-XXXX (lead examiner creates, entity admin
+  redeems, 10 attempts/hour/user) -> supervision_links
+- Devices: /auth/sessions list, DELETE one, revoke-others
+- CI: .github/workflows/ci.yml (backend tests on PostgreSQL 17 service, pip-audit, frontend lint/build, npm audit,
+  gitleaks over full history); Dependabot weekly
+- UI: SignalField canvas background (landing hero, auth pages, CTA), live HeroPreview with 3D tilt, glass floating
+  header with scroll spy, smooth anchor scrolling, scroll-linked steps, interactive bento demos (findings with undo,
+  exact budget optimiser maximising net benefit, tamper-evident chain, online/offline switch, Log Lens), rich footer,
+  circular theme reveal (View Transitions API), collapsible sidebar (Ctrl+B, remembered), swipe-to-close drawer,
+  user menu, logout confirmation dialog, Ctrl+K command menu, toasts, tooltips (only the first one waits)
+- Design styles chosen: minimalism base + bento grid + glass (sparingly) + spatial depth; not neumorphism or maximalism
+
 ## Phase plan
 | Phase | Version | Scope | Status |
 | --- | --- | --- | --- |
 | 0 | v0.1 | Foundation: tools, folders, FastAPI health check, PostgreSQL connection, React system check page, Git | Done (owner confirmed 2026-12-04) |
-| 1.1 | v0.2.0 | Accounts, sessions, CSRF, rate limits, lockout, roles, admin, audit chain, landing page, themes | Delivered, awaiting owner test |
-| 1.2 | v0.2.1 | MFA, password reset, invitations (entity links to supervisor, teammates), session list, CSP, CI with gitleaks and pip-audit | Planned |
+| 1.1 | v0.2.0 | Accounts, sessions, CSRF, rate limits, lockout, roles, admin, audit chain, landing page, themes | Done (owner confirmed 2026-12-04) |
+| 1.2 | v0.2.1 | MFA, password reset, invitations, supervisor link codes, device list, CSP, CI (tests, gitleaks, audits), UI makeover | Delivered, awaiting owner test |
 | 2 | v0.3 | Database schema (Alembic) and seed simulator | Planned |
 | 3 | v0.4 | Universal upload: format detection, field mapping, data quality report | Planned |
 | 4 | v0.5 | Log Lens auto dashboards | Planned |
@@ -139,7 +162,7 @@ CyberSPECTRA/
       core/security_headers.py
       db/session.py           SQLAlchemy engine and connection check
       api/routes/health.py    GET /api/health
-    tests/                    37 tests (health, auth, access)
+    tests/                    62 tests (health, auth, access, mfa, passwords and sessions, invitations)
     requirements.txt, requirements-dev.txt, .env.example, pytest.ini
   frontend/
     src/
@@ -154,6 +177,9 @@ CyberSPECTRA/
 ```
 
 ## Known notes
+- Bugs found by tests in 1.2: email-name password rule blocked short names (now only for names of 4+ characters);
+  MFA setup could show a different secret than stored when called twice (now reuses the pending secret)
+- gitleaks could not be downloaded in the builder's environment; it runs in CI on the first push
 - Mona Sans draws a slashed zero with tabular numbers; review before using tabular-nums
 - pytest shows one StarletteDeprecationWarning about httpx in the test client. Harmless; tests still pass.
 
@@ -172,4 +198,11 @@ CyberSPECTRA/
 | 1.1 | Builder: Alembic upgrade, downgrade, upgrade | Pass |
 | 1.1 | Builder: Postman via Newman, 19 requests, 33 assertions | Pass |
 | 1.1 | Builder: browser end-to-end (sign-up, wrong password, relogin, admin, supervisor, guards), both themes, mobile | Pass |
-| 1.1 | Owner: docs/testing/phase-1.1.md (33 tests) | Pending |
+| 1.1 | Owner: docs/testing/phase-1.1.md | Pass (owner confirmed; asked for a UI makeover, done in 1.2) |
+| 1.2 | Builder: pytest 62 tests (MFA incl. RFC vectors and replay, reset, sessions, invitations, link codes, races) | Pass |
+| 1.2 | Builder: invitation and sign-up race tests repeated 5 times | Pass |
+| 1.2 | Builder: migration 0002 upgrade, downgrade, upgrade | Pass |
+| 1.2 | Builder: Postman via Newman, 34 requests, 57 assertions | Pass |
+| 1.2 | Builder: pip-audit and npm audit | No known vulnerabilities |
+| 1.2 | Builder: browser end-to-end (landing demos, smooth scroll, theme reveal, invite and join, admin TOTP login, mandatory MFA setup, link code, reset), no console errors | Pass |
+| 1.2 | Owner: docs/testing/phase-1.2.md (45 tests) | Pending |

@@ -6,6 +6,7 @@ import { Button, FormAlert, PasswordField, SelectField, TextField } from "../com
 import { ApiError, api, type SignupInput } from "../lib/api";
 import { SECTORS, SIZE_BANDS, homeFor } from "../lib/roles";
 import { ME_KEY, useMe } from "../lib/session";
+import { toast } from "../lib/toast";
 import { AuthLayout } from "./AuthLayout";
 
 const EMPTY: SignupInput = { full_name: "", email: "", password: "", organisation_name: "", sector: "", size_band: "" };
@@ -34,6 +35,7 @@ export function Signup() {
     mutationFn: () => api.signup(form),
     onSuccess: (result) => {
       client.setQueryData(ME_KEY, result);
+      toast(`Workspace created for ${result.memberships[0]?.organisation.name}.`);
       navigate(homeFor(result), { replace: true });
     },
     onError: (err) => {

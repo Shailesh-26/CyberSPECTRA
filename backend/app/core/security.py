@@ -41,7 +41,9 @@ def password_problem(password: str, email: str | None = None) -> str | None:
         return "Use a mix of different characters."
     if password.lower() in COMMON_PASSWORDS:
         return "This password is too common. Choose another."
-    if email and email.split("@")[0] and email.split("@")[0].lower() in password.lower():
+    local = email.split("@")[0].lower() if email else ""
+    # Only meaningful for real names: a one-letter email name would block almost every password.
+    if len(local) >= 4 and local in password.lower():
         return "Do not include your email name in the password."
     return None
 

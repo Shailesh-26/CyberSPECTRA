@@ -19,6 +19,19 @@ class Settings(BaseSettings):
     test_database_url: str | None = None
     cors_origins: str = "http://localhost:5173"
 
+    # Secret used to encrypt MFA secrets. Required. Generate one with:
+    #   python -c "import secrets; print(secrets.token_urlsafe(48))"
+    secret_key: str | None = None
+    # Address of the website, used in links inside emails (password reset, invitations).
+    app_url: str = "http://localhost:5173"
+
+    # Email (optional). Without SMTP_HOST, development prints emails in the backend terminal.
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_user: str | None = None
+    smtp_password: str | None = None
+    smtp_from: str = "CyberSPECTRA <no-reply@cyberspectra.local>"
+
     # Sessions
     session_hours: int = 12
     # Lock an account for this many minutes after this many wrong passwords in a row.

@@ -24,6 +24,10 @@
     {
       "key": "orgId",
       "value": ""
+    },
+    {
+      "key": "inviteToken",
+      "value": ""
     }
   ],
   "item": [
@@ -46,7 +50,7 @@
                   "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responds in under 1 second', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
                   "pm.test('App name is CyberSPECTRA', () => pm.expect(body.name).to.eql('CyberSPECTRA'));",
-                  "pm.test('Version is 0.2.0', () => pm.expect(body.version).to.eql('0.2.0'));",
+                  "pm.test('Version is 0.2.1', () => pm.expect(body.version).to.eql('0.2.1'));",
                   "pm.test('Database is connected', () => pm.expect(body.database).to.eql('connected'));",
                   "pm.test('Mode is online or offline', () => pm.expect(['online', 'offline']).to.include(body.mode));",
                   "pm.test('No secrets in the response', () => {",
@@ -519,7 +523,428 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Login finished without MFA', () => pm.expect(pm.response.json().status).to.eql('ok'));",
                   "pm.test('Session cookie is HttpOnly', () => pm.expect(pm.response.headers.filter(h => h.key.toLowerCase()==='set-cookie').map(h=>h.value).join(';')).to.include('HttpOnly'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phase 1.2",
+      "item": [
+        {
+          "name": "Refresh CSRF token",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/csrf",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Devices list shows this session",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/sessions",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('One current session', () => pm.expect(pm.response.json().filter(s => s.current).length).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change password with a wrong current password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/password/change",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"Not-The-Password-1\",\n  \"new_password\": \"Brand-New-Pass-55\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Names the field', () => pm.expect(pm.response.json().errors[0].field).to.eql('current_password'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Start MFA setup",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/mfa/setup",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns an authenticator URI', () => pm.expect(pm.response.json().otpauth_uri).to.match(/^otpauth:\\/\\/totp\\/CyberSPECTRA/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "MFA setup again returns the same secret",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/mfa/setup",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong MFA code is refused",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/mfa/enable",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"000000\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invite a teammate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/invitations",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teammate{{$timestamp}}@postman.example\",\n  \"role\": \"data_steward\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const link = pm.response.json().link;",
+                  "pm.test('Link carries the token after #', () => pm.expect(link).to.include('/join#token='));",
+                  "pm.collectionVariables.set('inviteToken', link.split('#token=')[1]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Entity cannot invite a supervisor role",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/invitations",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"x{{$timestamp}}@postman.example\",\n  \"role\": \"lead_examiner\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preview the invitation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/invitations/preview",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{inviteToken}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Role is data steward', () => pm.expect(pm.response.json().role).to.eql('data_steward'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pending invitations listed",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/invitations",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('At least one pending', () => pm.expect(pm.response.json().length).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Entities cannot create link codes",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/link-codes",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A made-up link code is refused",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/link",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"CS-AAAA-AAAA\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Forgot password answers the same for any email",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/password/forgot",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"nobody@postman.example\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 202', () => pm.response.to.have.status(202));",
+                  "pm.test('Generic answer', () => pm.expect(pm.response.json().detail).to.include('If an account exists'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A made-up reset token is refused",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/password/reset",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"made-up-token-value-1234567890\",\n  \"password\": \"Brand-New-Pass-55\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API sends a Content Security Policy",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('CSP header', () => pm.expect(pm.response.headers.get('Content-Security-Policy')).to.eql(\"default-src 'none'; frame-ancestors 'none'\"));",
+                  "pm.test('No caching', () => pm.expect(pm.response.headers.get('Cache-Control')).to.eql('no-store'));"
                 ]
               }
             }

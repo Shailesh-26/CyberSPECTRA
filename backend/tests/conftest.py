@@ -10,7 +10,9 @@ from pathlib import Path
 import pytest
 from sqlalchemy import create_engine, text
 
-from app.core.config import Settings, get_settings
+os.environ.setdefault("SECRET_KEY", "test-secret-key-for-automated-tests-only-0123456789")
+
+from app.core.config import Settings, get_settings  # noqa: E402
 
 TEST_URL = os.environ.get("TEST_DATABASE_URL") or Settings().test_database_url
 
@@ -21,7 +23,10 @@ if TEST_URL:
     os.environ["DATABASE_URL"] = TEST_URL
     get_settings.cache_clear()
 
-TABLES = "audit_events, auth_sessions, memberships, users, organisations"
+TABLES = (
+    "audit_events, auth_sessions, memberships, mfa_recovery_codes, mfa_challenges, password_reset_tokens, "
+    "invitations, supervision_links, users, organisations"
+)
 
 
 @pytest.fixture(scope="session")
@@ -102,18 +107,47 @@ def signup_body() -> dict:
     return dict(SIGNUP)
 
 
+class Totp:
+    """Produces valid authenticator codes for a secret, each one newer than the last (codes cannot be reused)."""
+
+    def __init__(self, secret: str) -> None:
+        self.secret = secret
+        self.offset = -1
+
+    def next(self) -> str:
+        from app.core import totp
+
+        if self.offset > 1:
+            raise RuntimeError("Only three logins per 30 seconds can be simulated in one test.")
+        code = totp.code_at(self.secret, totp.current_step() + self.offset)
+        self.offset += 1
+        return code
+
+
 @pytest.fixture
 def platform_admin(db_clean) -> dict:
-    """Creates a platform admin directly in the database and returns its login."""
+    """Creates a platform admin with MFA already on, and returns its login plus a code generator."""
+    from app.core import totp
+    from app.core.crypto import encrypt
     from app.core.security import hash_password
     from app.db.session import SessionLocal
-    from app.models.accounts import User
+    from app.models.accounts import User, utcnow
 
+    secret = totp.new_secret()
     login = {"email": "admin@cyberspectra.example", "password": "Admin-Strong-Pass-9"}
     with SessionLocal() as db:
         db.add(
             User(email=login["email"], full_name="Platform Admin", password_hash=hash_password(login["password"]),
-                 is_platform_admin=True)
+                 is_platform_admin=True, mfa_secret_enc=encrypt(secret), mfa_enabled_at=utcnow())
         )
         db.commit()
-    return login
+    return {**login, "totp": Totp(secret)}
+
+
+def login_with_mfa(client: Api, account: dict):
+    """Logs in an account that has MFA on (password step, then code step)."""
+    first = client.post("/api/v1/auth/login", {"email": account["email"], "password": account["password"]})
+    assert first.status_code == 200 and first.json()["status"] == "mfa_required", first.text
+    second = client.post("/api/v1/auth/mfa/verify", {"code": account["totp"].next()})
+    assert second.status_code == 200, second.text
+    return second
