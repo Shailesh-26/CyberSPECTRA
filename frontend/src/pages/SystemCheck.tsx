@@ -4,7 +4,8 @@ import type { LucideIcon } from "lucide-react";
 
 import { api, type HealthResponse } from "../lib/api";
 import { CapabilitySpectrum } from "../components/CapabilitySpectrum";
-import { SpectrumMark } from "../components/SpectrumMark";
+import { Logo } from "../components/SpectrumMark";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { StatusPill, type CheckState } from "../components/StatusPill";
 
 type Result =
@@ -107,25 +108,23 @@ export function SystemCheck() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1080px] flex-col px-5 sm:px-8">
       <header className="flex items-center justify-between py-6">
-        <div className="flex items-center gap-2.5">
-          <SpectrumMark />
-          <span className="text-[17px] font-semibold tracking-[-0.01em]" style={{ fontStretch: "112%" }}>
-            CyberSPECTRA
-          </span>
+        <Logo />
+        <div className="flex items-center gap-3">
+          <span className="text-[13px] text-muted">Version {health?.version ?? "0.2.0"}</span>
+          <ThemeToggle />
         </div>
-        <span className="text-[13px] text-graphite">Version {health?.version ?? "0.1.0"}</span>
       </header>
 
       <main className="flex-1 pt-10 pb-16 sm:pt-16">
-        <h1 className="display-wide max-w-[17ch] text-balance text-[clamp(2rem,5.2vw,3.6rem)] leading-[1.04] text-ink">
+        <h1 className="display-wide max-w-[17ch] text-balance text-[clamp(2rem,5.2vw,3.6rem)] leading-[1.04] text-text">
           AI-Integrated SOC Supervisory Analytics and Cyber Risk Optimization System
         </h1>
-        <p className="mt-5 text-[15px] text-graphite">
+        <p className="mt-5 text-[15px] text-muted">
           SPECTRA: Supervisory Platform for Evidence-based Cyber Threat and Risk Analytics
         </p>
-        <p className="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-graphite">
-          This is the Phase 0 foundation. The page below confirms that the website, the API and the database can
-          reach each other before any features are built on top of them.
+        <p className="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-muted">
+          This page confirms that the website, the API and the database can
+          reach each other before you use the app.
         </p>
 
         <section className="mt-12" aria-labelledby="spectrum-heading">
@@ -133,23 +132,22 @@ export function SystemCheck() {
             Capability spectrum
           </h2>
           <CapabilitySpectrum absorptionLines={failed.map((row) => row.linePosition)} />
-          <p className="mt-4 max-w-[64ch] text-[14px] leading-relaxed text-graphite">
-            Each band is one of the eight capabilities CyberSPECTRA will assess. A dark line marks missing
-            evidence. For now, a line appears for every system check that fails.
+          <p className="mt-4 max-w-[64ch] text-[14px] leading-relaxed text-muted">
+            On this page, a line appears in the spectrum for every system check that fails.
           </p>
         </section>
 
         <section
-          className="mt-12 rounded-[14px] border border-rule bg-paper"
+          className="mt-12 rounded-[14px] border border-line bg-surface"
           aria-labelledby="checks-heading"
           aria-busy={result.phase === "checking"}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
             <div>
               <h2 id="checks-heading" className="text-[17px] font-semibold">
                 System checks
               </h2>
-              <p className="mt-0.5 text-[13.5px] text-graphite" aria-live="polite">
+              <p className="mt-0.5 text-[13.5px] text-muted" aria-live="polite">
                 {result.phase === "checking"
                   ? "Running checks."
                   : failed.length === 0
@@ -161,20 +159,20 @@ export function SystemCheck() {
               type="button"
               onClick={() => setRunCount((count) => count + 1)}
               disabled={result.phase === "checking"}
-              className="inline-flex items-center gap-2 rounded-lg bg-cobalt px-4 py-2 text-[14px] font-medium text-white hover:bg-cobalt-deep disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-[14px] font-medium text-accent-ink hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               <RefreshCw size={16} strokeWidth={2.2} aria-hidden />
               Run checks again
             </button>
           </div>
 
-          <ul className="m-0 list-none divide-y divide-rule p-0">
+          <ul className="m-0 list-none divide-y divide-line p-0">
             {rows.map((row) => (
               <li key={row.key} className="grid grid-cols-[auto_1fr] gap-x-4 px-5 py-4 sm:grid-cols-[auto_1fr_auto] sm:px-6">
-                <row.icon size={20} strokeWidth={1.8} className="mt-0.5 text-graphite" aria-hidden />
+                <row.icon size={20} strokeWidth={1.8} className="mt-0.5 text-muted" aria-hidden />
                 <div className="min-w-0">
                   <p className="text-[15px] font-medium">{row.name}</p>
-                  <p className="mt-0.5 text-[14px] leading-relaxed text-graphite">{row.detail}</p>
+                  <p className="mt-0.5 text-[14px] leading-relaxed text-muted">{row.detail}</p>
                   {row.state === "fault" && row.fix && (
                     <p className="mt-2 max-w-[70ch] text-[13.5px] leading-relaxed text-fault">{row.fix}</p>
                   )}
@@ -188,8 +186,8 @@ export function SystemCheck() {
         </section>
       </main>
 
-      <footer className="border-t border-rule py-6 text-[13px] text-graphite">
-        CyberSPECTRA major project. Phase 0: foundation.
+      <footer className="border-t border-line py-6 text-[13px] text-muted">
+        CyberSPECTRA system status.
       </footer>
     </div>
   );

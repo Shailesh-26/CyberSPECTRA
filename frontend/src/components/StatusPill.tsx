@@ -3,7 +3,7 @@ import { CircleCheck, CircleX, LoaderCircle } from "lucide-react";
 export type CheckState = "checking" | "ok" | "fault";
 
 const STYLES: Record<CheckState, string> = {
-  checking: "bg-mist text-graphite",
+  checking: "bg-surface-2 text-muted",
   ok: "bg-ok-soft text-ok",
   fault: "bg-fault-soft text-fault",
 };

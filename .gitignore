@@ -21,6 +21,10 @@ backend/data/raw/
 *.duckdb
 *.parquet
 
+# Personal notes (keep them outside the repo, this is a safety net)
+thoughts.md
+notes/
+
 # Editors and OS
 .DS_Store
 Thumbs.db

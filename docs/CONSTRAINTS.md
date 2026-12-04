@@ -15,57 +15,57 @@ Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Sch
 | Situation | How it is handled | Status |
 | --- | --- | --- |
 | Search with a typo | Fuzzy matching (PostgreSQL pg_trgm similarity) | Planned 5 |
-| Search with an emoji or another language | Unicode NFC normalisation, UTF-8 everywhere, no crash; results simply match or not | Planned 1, 5 |
-| Empty search or form field | Server-side validation with a clear message; empty search shows the default list | Planned 1 |
-| Pasting a whole paragraph | Max lengths on every field, enforced on the server | Planned 1 |
-| Trailing or leading spaces | Trimmed on the server before saving or searching | Planned 1 |
-| Double tap on a button | Button disabled while a request runs, plus idempotency keys on create/submit endpoints | Planned 1, 3 |
-| Very long username | Length limit on the server; long names truncate in the UI with the full name on hover | Planned 1 |
+| Search with an emoji or another language | Unicode NFC normalisation, UTF-8 everywhere, no crash; results simply match or not | Done 1.1 (forms); search Planned 5 |
+| Empty search or form field | Server-side validation with a clear message; empty search shows the default list | Done 1.1 (forms); search Planned 5 |
+| Pasting a whole paragraph | Max lengths on every field, enforced on the server | Done 1.1 |
+| Trailing or leading spaces | Trimmed on the server before saving or searching | Done 1.1 |
+| Double tap on a button | Button disabled while a request runs, plus idempotency keys on create/submit endpoints | Done 1.1 (disable + unique email); idempotency keys Planned 3 |
+| Very long username | Length limit on the server; long names truncate in the UI with the full name on hover | Done 1.1 |
 | File larger than allowed | Size checked in the browser and again on the server (streamed, rejected early) | Planned 3 |
 | Dashes in a phone number | Adapted: phone is optional; if collected, normalised with the country code (libphonenumber) | Planned 1 |
-| App open in two tabs | Session shared through the cookie; logout in one tab logs out the other (BroadcastChannel); edits use version checks | Planned 1, 7 |
+| App open in two tabs | Session shared through the cookie; logout in one tab logs out the other (BroadcastChannel); edits use version checks | Done 1.1 (logout sync); version checks Planned 7 |
 | Delete account, sign up again at once | Soft delete; email released for reuse; old data stays unreachable | Planned 1 |
 | Negative age, future birthday or dates | Server-side range checks on every date and number (e.g. a submission period cannot be in the future) | Planned 1, 3 |
-| Tapping before the page loads | Actions disabled until data is ready; skeleton loaders | Planned 1 |
+| Tapping before the page loads | Actions disabled until data is ready; skeleton loaders | Done 1.1 |
 
 ## 2. Security attacks and protections
 
 | Item | How it is handled | Status |
 | --- | --- | --- |
-| Admin pages without auth | Every route checked on the server by role; hidden links are not protection | Planned 1 |
-| Changing an ID in the URL (IDOR/BOLA) | Every query is scoped to the user's organisation; PostgreSQL row-level security as a second wall | Planned 1, 2 |
+| Admin pages without auth | Every route checked on the server by role; hidden links are not protection | Done 1.1 (admin returns 404 to non-admins) |
+| Changing an ID in the URL (IDOR/BOLA) | Every query is scoped to the user's organisation; PostgreSQL row-level security as a second wall | Done 1.1 (scoped queries, 404); RLS Planned 2 |
 | API keys visible in the browser (Ctrl+Shift+I / F12) | No secrets in frontend code; all keys stay on the server; source maps off in production | Done 0 (structure), checked every phase |
-| Changing button or element values in DevTools | The server never trusts the client: prices, roles, IDs and states are re-checked server-side | Planned 1 |
+| Changing button or element values in DevTools | The server never trusts the client: prices, roles, IDs and states are re-checked server-side | Done 1.1 |
 | Negative or fake payment, reusing a coupon | N/A: CyberSPECTRA has no payments or coupons. Same idea applied to budgets and amounts: server rejects negative or impossible values | Adapted 9 |
-| Changing own role after login (mass assignment) | Strict request schemas: role, organisation and status fields are never accepted from the user | Planned 1 |
-| MFA / 2FA | TOTP (authenticator app) with recovery codes; mandatory for supervisors and admins | Planned 1 |
+| Changing own role after login (mass assignment) | Strict request schemas: role, organisation and status fields are never accepted from the user | Done 1.1 (unknown fields rejected) |
+| MFA / 2FA | TOTP (authenticator app) with recovery codes; mandatory for supervisors and admins | Planned 1.2 |
 | SQL injection | SQLAlchemy parameterised queries only; no string-built SQL; DuckDB queries parameterised | Done 0 (approach), Planned all |
-| XSS | React escaping, no raw HTML rendering, Content Security Policy, sanitised file names and log content | Planned 1, 4 |
+| XSS | React escaping, no raw HTML rendering, Content Security Policy, sanitised file names and log content | Done 1.1 (React escaping, no raw HTML); CSP 1.2; logs 4 |
 | Malicious file uploads | Allow-list of types, content sniffing (not just extension), size limits, random stored names, never executed, zip-bomb and row limits, CSV formula-injection protection on export | Planned 3 |
 | .env leaked from GitHub | .env in .gitignore; gitleaks scan of the full history before every push from Phase 1 | Done 0 (.gitignore), Planned 1 (gitleaks) |
-| Forged JWT | Long random secret from the environment, algorithm pinned, short expiry, refresh token rotation, HttpOnly cookie (not localStorage) | Planned 1 |
-| Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Planned 1 |
+| Forged JWT | Adapted: no JWT at all. Random 256-bit session tokens, stored hashed, revocable, in an HttpOnly cookie (not localStorage) | Done 1.1 |
+| Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Done 1.1 (login, sign-up); upload and assistant later |
 | RLS bypass | App connects as a non-owner database role without BYPASSRLS; RLS policies tested directly | Planned 2 |
-| Predicting a password reset token | Cryptographically random token, stored hashed, single use, expires in 15 minutes | Planned 1 |
-| Brute force, account lockout | Progressive delays and temporary lockout after repeated failures; alert in the audit log | Planned 1 |
-| CSRF | SameSite cookies plus a CSRF token on state-changing requests | Planned 1 |
-| Cookie flags | HttpOnly, Secure (in production), SameSite=Lax/Strict | Planned 1 |
+| Predicting a password reset token | Cryptographically random token, stored hashed, single use, expires in 15 minutes | Planned 1.2 |
+| Brute force, account lockout | Temporary lockout after 5 failures, per-email and per-IP limits, logged in the audit log | Done 1.1 |
+| CSRF | SameSite cookies plus a CSRF token on state-changing requests, and an Origin check | Done 1.1 |
+| Cookie flags | HttpOnly, Secure (in production), SameSite=Lax/Strict | Done 1.1 |
 | HTTPS | Render provides TLS; HSTS header enabled in production | Done 0 (HSTS code), Planned 12 |
-| Security headers, clickjacking | nosniff, frame DENY, referrer policy, COOP, permissions policy; CSP added in Phase 1 | Done 0, Planned 1 (CSP) |
+| Security headers, clickjacking | nosniff, frame DENY, referrer policy, COOP, permissions policy; CSP | Done 0; CSP Planned 1.2 |
 | CORS | Allow-list only | Done 0 |
 | Debug mode off in production | API docs and stack traces off when ENVIRONMENT=production | Done 0 |
 | SSRF | No user-supplied URLs are fetched; threat-feed URLs are fixed in configuration | Planned 8 |
-| Open redirects | Redirects only to internal paths | Planned 1 |
+| Open redirects | Redirects only to internal paths | Done 1.1 (login return path must start with /app) |
 | Path traversal | Uploaded files saved under generated names; user paths never joined into file paths | Planned 3 |
 | Command injection | No shell commands built from user input | Planned all |
-| Hashing vs encryption, salting | Passwords hashed with Argon2id (salted automatically); sensitive fields encrypted where needed | Planned 1 |
+| Hashing vs encryption, salting | Passwords hashed with Argon2id (salted automatically); session tokens SHA-256 hashed | Done 1.1 |
 | Encryption in transit / at rest | TLS in transit; managed database encryption at rest; pseudonymised analyst names and IPs on ingest | Planned 3, 12 |
-| Audit logs | Append-only, hash-chained log of logins, uploads, decisions and role changes | Planned 1 (basic), 7 (hash chain) |
-| Log and monitor suspicious activity | Failed logins, permission denials, rate-limit hits logged and shown to admins | Planned 1, 7 |
+| Audit logs | Append-only (database trigger), hash-chained log of logins, sign-ups and admin actions; chain verification page | Done 1.1; uploads and decisions added later |
+| Log and monitor suspicious activity | Failed logins, lockouts and unknown-email attempts logged and shown to admins | Done 1.1 (basic) |
 | Webhook signature verification | N/A: no incoming webhooks planned | N/A |
-| Default credentials | No default accounts; the first admin is created by a one-time script with a strong password | Planned 1 |
-| Dependency vulnerabilities | npm audit and pip-audit in every phase; Dependabot on GitHub | Planned 1 |
-| Clean production logs | Structured JSON logs without passwords, tokens or personal data | Planned 1 |
+| Default credentials | No default accounts; the first admin is created by a one-time script with a strong password | Done 1.1 |
+| Dependency vulnerabilities | npm audit and pip-audit in every phase; Dependabot on GitHub | npm audit clean 1.1; pip-audit and Dependabot Planned 1.2 |
+| Clean production logs | Structured JSON logs without passwords, tokens or bodies | Done 1.1 |
 | Data privacy (GDPR / DPDP Act 2023) | Data minimisation, pseudonymisation, export and delete for own account | Planned 3, 12 |
 | Magic links, passkeys, SSO | Not in the core scope; considered for the future roadmap | N/A (future) |
 | Penetration test | OWASP ZAP scan and a manual checklist of every item above | Planned 12 |
@@ -91,13 +91,13 @@ Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Sch
 | API documentation | Done 0 (Swagger at /api/docs in development) |
 | Semantic versioning, Git tags per phase | Done 0 |
 | Accessibility, mobile responsiveness | Done 0 (keyboard focus, reduced motion, responsive); checked every phase |
-| Authentication, authorisation, RBAC, row-level security, session management, token expiry and refresh | Planned 1, 2 |
-| Input validation and data validation on the server, HTTP status codes, error handling | Planned 1 |
-| Structured logging, error tracking | Planned 1 |
-| API versioning (/api/v1) | Planned 1 |
-| Database migrations (Alembic), indexing, normalisation, soft deletes | Planned 2 |
-| Race conditions, concurrency control, optimistic locking (version column), pessimistic locking (SELECT FOR UPDATE on review decisions), two users editing one finding | Planned 2, 7 |
-| Pagination, selecting only needed columns, fixing N+1 queries | Planned 2 onward |
+| Authentication, authorisation, RBAC, row-level security, session management, token expiry and refresh | Done 1.1 (except RLS: Planned 2) |
+| Input validation and data validation on the server, HTTP status codes, error handling | Done 1.1 |
+| Structured logging, error tracking | Done 1.1 (JSON request logs with request IDs) |
+| API versioning (/api/v1) | Done 1.1 |
+| Database migrations (Alembic), indexing, normalisation, soft deletes | Done 1.1 for accounts tables; more in 2 |
+| Race conditions, concurrency control, optimistic locking (version column), pessimistic locking (SELECT FOR UPDATE on review decisions), two users editing one finding | Done 1.1 (simultaneous sign-ups, audit chain lock); review locking Planned 7 |
+| Pagination, selecting only needed columns, fixing N+1 queries | Done 1.1 (paginated admin list, eager-loaded memberships) |
 | Background jobs (analysis runs off the request path), progress shown to the user | Planned 3, 5 |
 | Idempotency keys | Planned 3 |
 | Caching and cache invalidation (in-process first; Redis only if measurements show a need) | Planned 6 |
@@ -124,11 +124,11 @@ Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Sch
 | Item | Status |
 | --- | --- |
 | Self-hosted fonts, limited weights | Done 0 (Mona Sans bundled) |
-| Skeleton loading screens | Planned 1 |
-| Prevent duplicate API calls, debounce search | Planned 1, 5 |
+| Skeleton loading screens | Done 1.1 |
+| Prevent duplicate API calls, debounce search | Done 1.1 (shared query cache, no 4xx retries); search Planned 5 |
 | Optimistic updates, undo toasts | Planned 7 |
-| Stale-while-revalidate data fetching | Planned 1 (TanStack Query) |
-| Split JavaScript by page, lazy-load below-the-fold content | Planned 1 |
+| Stale-while-revalidate data fetching | Done 1.1 (TanStack Query) |
+| Split JavaScript by page, lazy-load below-the-fold content | Done 1.1 (each page loads its own code) |
 | Virtualise long lists (alerts tables with thousands of rows) | Planned 4, 5 |
 | Run independent requests in parallel | Planned 1 onward |
 | Command menu (Ctrl+K), shortcut hints | Planned 7 |
@@ -137,7 +137,7 @@ Phases: 0 Foundation | 1 Auth, organisations, roles, workspaces, landing | 2 Sch
 | Balanced headlines | Done 0 |
 | Images in WebP or AVIF, BlurHash placeholders | Planned 1 (landing images) |
 | Gzip or Brotli compression, browser caching of static files | Planned 12 |
-| Hit slop (large tap targets), safe-area insets | Planned 1 |
+| Hit slop (large tap targets), safe-area insets | Done 1.1 (40 px minimum targets) |
 | One-time code autofill | Planned 1 (MFA field uses autocomplete="one-time-code") |
 | Amazon safe triangle (menus) | Planned 1 (navigation menus) |
 | Interruptible animations | Planned 1 onward |
@@ -164,11 +164,11 @@ screenshots.
 | --- | --- |
 | Entrances start at scale 0.97 and opacity 0, never scale 0; no purple gradients | Done 0 |
 | Buttons scale to 0.97 while pressed (150 ms ease-out) | Done 0 |
-| Wrong password: shake (0, -10, 10, -6, 6, -3, 0 px over 360 ms) and turn red | Planned 1 |
+| Wrong password: shake (0, -10, 10, -6, 6, -3, 0 px over 360 ms) and turn red | Done 1.1 |
 | Steppers slide in the direction of travel | Planned 3 (upload wizard) |
-| Accordions animate height with interpolate-size: allow-keywords | Planned 1 onward |
+| Accordions animate height with interpolate-size: allow-keywords | Done 1.1 (enabled globally, used when accordions appear) |
 | Animate transform, never top or left | Done 0 |
-| Theme switch disables transitions while switching | Planned 1 (if a dark theme is chosen) |
+| Theme switch disables transitions while switching | Done 1.1 |
 | Tooltips: delay only the first one | Planned 1 |
 | Flicks and drags hand off to a spring with the release velocity | Planned when drag interactions exist |
 | Carousels: growing resistance past the ends, then spring back | Planned if a carousel is used (landing page) |

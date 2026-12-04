@@ -15,7 +15,15 @@ class Settings(BaseSettings):
     environment: Literal["development", "production"] = "development"
     app_mode: Literal["online", "offline"] = "online"
     database_url: str = "postgresql+psycopg://cyberspectra:change-me@localhost:5432/cyberspectra"
+    # Separate database used only by the automated tests. Its name must end in "_test".
+    test_database_url: str | None = None
     cors_origins: str = "http://localhost:5173"
+
+    # Sessions
+    session_hours: int = 12
+    # Lock an account for this many minutes after this many wrong passwords in a row.
+    lockout_threshold: int = 5
+    lockout_minutes: int = 15
 
     @field_validator("app_mode", "environment", mode="before")
     @classmethod
@@ -29,6 +37,11 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
+
+    @property
+    def cookie_secure(self) -> bool:
+        # Browsers only send Secure cookies over HTTPS; local development runs on plain http.
+        return self.is_production
 
 
 @lru_cache

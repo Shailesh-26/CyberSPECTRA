@@ -1,6 +1,6 @@
 # PROJECT_STATE - CyberSPECTRA
 
-Last updated: 2026-12-01, Phase 0 delivered (status: AWAITING OWNER TEST). Next phase starts only after the owner confirms.
+Last updated: 2026-12-04, Phase 1.1 (v0.2.0) delivered (status: AWAITING OWNER TEST).
 
 Working agreement: phase by phase; each phase ships as a zip with a test checklist and Git commands; nothing new is built until the owner says the current phase passed. Planning items (workflow, modules, roles, colour scheme) are agreed before Phase 1.
 
@@ -19,9 +19,9 @@ lower measured control effectiveness inside a FAIR Monte Carlo model, giving a r
 recommends investments under a budget. The traceable link from evidence to rupees is the research contribution.
 
 ## Stack (decided 2026-12-01)
-- Frontend: React 19 + Vite 8 + TypeScript 6 + Tailwind v4, lucide-react icons, Mona Sans (bundled, works offline)
-- Backend: Python 3.13 + FastAPI + SQLAlchemy 2 + Pydantic settings + psycopg 3
-- Database: PostgreSQL 17 (local) ; pgvector in the RAG phase ; DuckDB for large log analytics
+- Frontend: React 19 + Vite 8 + TypeScript 6 + Tailwind v4 + React Router 8 + TanStack Query 5 + Motion, lucide-react icons, Mona Sans (bundled)
+- Backend: Python 3.14 (owner's machine, verified working) + FastAPI + SQLAlchemy 2 + Alembic + Pydantic settings + psycopg 3 + argon2-cffi
+- Database: PostgreSQL 19 (owner installed; service postgresql-x64-19) ; pgvector in the RAG phase ; DuckDB for large log analytics
 - AI/ML (later phases): scikit-learn, sentence-transformers, NumPy Monte Carlo, PuLP/OR-Tools, Ollama local LLM
 - Testing: pytest, Postman collection, ESLint, tsc ; later Playwright, Locust, OWASP ZAP
 - Deployment: Render only (owner's choice) + local offline package (Docker, final phase)
@@ -36,16 +36,76 @@ recommends investments under a budget. The traceable link from evidence to rupee
 - Log Lens: a module where any log file can be uploaded, understood and turned into dashboards
 - Design: one typeface (Mona Sans) in two widths; no emojis (lucide icons only); no all-caps labels; sentence
   case copy; anti AI-slop and animation rules in docs/CONSTRAINTS.md
-- Colour scheme: NOT decided. Phase 0 uses placeholder tokens (all in frontend/src/styles/index.css). Owner picks
-  from screenshots (A instrument, B control room dark, C regulator green, D ink and crimson) or gives their own
+- Colour scheme: Light 1 (#F0EDE5 + #004643, amber #F9BC60 marks gaps) and Dark 1 (#222222 + #89E900, red #FB3640),
+  chosen 2026-12-04, may change. All tokens live in frontend/src/styles/index.css
 - Capability spectrum visual (eight bands = eight NCIIPC capabilities, dark lines = missing evidence): proposed,
   awaiting owner approval
+
+## Decisions agreed 2026-12-04
+Roles and access
+- Entities see preliminary self-check findings; only supervisor-confirmed findings are official
+- Entities sign up themselves; supervisor workspaces are created only by the platform admin
+- Peer benchmarks for entities: anonymous aggregates only, cohorts matched on sector, size band and reporting
+  period, minimum cohort size 5, never identities or raw data of other organisations
+- MFA mandatory for supervisors and admins, optional for others
+- Log Lens usable without a supervisor link (free entry point)
+- Keep it simple to use: role-based navigation shows only what that role needs
+
+Module A refinements (owner's proposals, adopted)
+- Missing evidence is a first-class outcome with three states:
+  1. Submission incomplete (export missing or failed to parse) -> ask the data steward to fix
+  2. No evidence expected (export complete, nothing met the policy criteria)
+  3. Potential execution gap (export complete, qualifying cases exist, linked records absent) -> examiner queue
+  Requires a submission manifest (which exports are expected per period) and policy rules (e.g. escalation criteria)
+- Expected Monitoring Coverage Registry per organisation: critical assets, expected log sources/tools per asset,
+  expected frequency, asset status (active/decommissioned). Negative space = expected vs received
+- Log Lens: recognise CSV, JSON, JSONL, Parquet and exported event-log formats; suggest mappings to the standard
+  SOC schema; show missing fields, invalid timestamps, duplicates; exploratory visuals for that dataset
+
+What AI is responsible for
+- Triage-grade prediction trained on Microsoft GUIDE (TP / BP / FP); used to flag closures whose recorded
+  disposition strongly disagrees with the model (possible mis-disposition)
+- Anomaly detection on operational patterns (closure times, escalation rates, workloads)
+- Text similarity for templated or copy-pasted investigation notes, where notes exist
+- Local RAG assistant: retrieves policies and frameworks, explains findings with citations
+- AI does NOT make final decisions (examiners do) and does NOT produce rupee figures (Monte Carlo does)
+
+Data provenance (three separate categories, always labelled, never mixed without saying which source supports a claim)
+- Real cybersecurity benchmarks: Microsoft GUIDE, WitFoo Precinct6 (start with the 2M version; labels come from
+  the vendor's correlation engine, not independent analysts)
+- Real non-security workflow benchmarks: BPI Challenge 2013 / 2014 (IT service management, not SOC data)
+- Controlled synthetic scenarios: the seed simulator
+- Every dataset, submission and finding stores its provenance category
+
+Demo data
+- Seed simulator built in Phase 2; the hosted site and the offline package both ship a demo workspace with
+  sample data and one-click demo accounts (read-only, reset regularly), whatever the mode
+
+Design direction (owner's request, prototypes shown 2026-12-04, awaiting verdict)
+- Dark: #222222 + #89E900 with #FB3640 as third (option 2 adds cyan #22D3EE)
+- Light: #F0EDE5 + #004643 with amber #F9BC60 (option 2: coral #E16162)
+- App will have both themes with a toggle
+- Owner wants smooth, immersive motion; follows the animation rules in docs/CONSTRAINTS.md
+
+## Phase 1.1 implementation notes
+- Sessions: opaque random token in HttpOnly cookie cs_session (SameSite=Lax, Secure in production), SHA-256 hash in
+  auth_sessions; 12 h lifetime; revoked on logout. No JWT.
+- CSRF: double-submit cookie cs_csrf + X-CSRF-Token header on POST/PUT/PATCH/DELETE, plus Origin allow-list check
+- Rate limits (in-memory, single instance): sign-up 5 per 10 min per IP; login 20 per min per IP and 10 per 15 min per email
+- Lockout: 5 wrong passwords -> 15 min lock (settings LOCKOUT_THRESHOLD / LOCKOUT_MINUTES)
+- Audit log: audit_events, SHA-256 hash chain (advisory lock serialises writers), DB trigger blocks UPDATE/DELETE;
+  GET /api/v1/admin/audit/verify
+- Admin: created only with `python -m app.scripts.create_admin`; admin endpoints answer 404 to everyone else
+- Website calls GET /api/v1/auth/session (200 with me or null) to avoid console 401s; /auth/me still answers 401
+- Pages are lazy-loaded per route; theme saved in localStorage key cs-theme; logout broadcast to other tabs
+- Deployment note for Phase 12: serve the built website from the same origin as the API (cookies are SameSite)
 
 ## Phase plan
 | Phase | Version | Scope | Status |
 | --- | --- | --- | --- |
-| 0 | v0.1 | Foundation: tools, folders, FastAPI health check, PostgreSQL connection, React system check page, Git | Delivered, awaiting owner test |
-| 1 | v0.2 | Login, organisations, roles, supervisor and entity workspaces, landing page | Planned (after workflow/roles agreed) |
+| 0 | v0.1 | Foundation: tools, folders, FastAPI health check, PostgreSQL connection, React system check page, Git | Done (owner confirmed 2026-12-04) |
+| 1.1 | v0.2.0 | Accounts, sessions, CSRF, rate limits, lockout, roles, admin, audit chain, landing page, themes | Delivered, awaiting owner test |
+| 1.2 | v0.2.1 | MFA, password reset, invitations (entity links to supervisor, teammates), session list, CSP, CI with gitleaks and pip-audit | Planned |
 | 2 | v0.3 | Database schema (Alembic) and seed simulator | Planned |
 | 3 | v0.4 | Universal upload: format detection, field mapping, data quality report | Planned |
 | 4 | v0.5 | Log Lens auto dashboards | Planned |
@@ -79,7 +139,7 @@ CyberSPECTRA/
       core/security_headers.py
       db/session.py           SQLAlchemy engine and connection check
       api/routes/health.py    GET /api/health
-    tests/test_health.py      9 tests
+    tests/                    37 tests (health, auth, access)
     requirements.txt, requirements-dev.txt, .env.example, pytest.ini
   frontend/
     src/
@@ -105,4 +165,11 @@ CyberSPECTRA/
 | 0 | Builder: Postman collection via Newman (11 assertions) | Pass |
 | 0 | Builder: frontend lint, typecheck, build, clean npm ci | Pass |
 | 0 | Builder: page screenshots, desktop and mobile, all-pass and failure states | Pass |
-| 0 | Owner: full checklist in docs/testing/phase-0.md | Pending |
+| 0 | Owner: pytest 9 passed, npm install + dev OK, /api/health 200, pushed to GitHub with tag v0.1.0 | Pass |
+| 0 | Owner: remaining checklist items | Pass (owner confirmed 2026-12-04) |
+| 1.1 | Builder: pytest 37 tests (auth, CSRF, IDOR, mass assignment, lockout, rate limits, race, audit trigger) | Pass |
+| 1.1 | Builder: race test repeated 5 times | Pass |
+| 1.1 | Builder: Alembic upgrade, downgrade, upgrade | Pass |
+| 1.1 | Builder: Postman via Newman, 19 requests, 33 assertions | Pass |
+| 1.1 | Builder: browser end-to-end (sign-up, wrong password, relogin, admin, supervisor, guards), both themes, mobile | Pass |
+| 1.1 | Owner: docs/testing/phase-1.1.md (33 tests) | Pending |

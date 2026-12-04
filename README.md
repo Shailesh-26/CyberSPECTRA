@@ -15,7 +15,7 @@ range of financial exposure with budget-aware recommendations.
 
 ## Status
 
-Version **0.1.0**, Phase 0 (foundation). See [PROJECT_STATE.md](PROJECT_STATE.md) for what is built and tested.
+Version **0.2.0**, Phase 1.1 (accounts, roles, landing page, themes). See [PROJECT_STATE.md](PROJECT_STATE.md) for what is built and tested.
 
 ## Stack
 
@@ -29,29 +29,39 @@ Version **0.1.0**, Phase 0 (foundation). See [PROJECT_STATE.md](PROJECT_STATE.md
 
 ## Run it locally (Windows, PowerShell)
 
-Requirements: Python 3.12 or 3.13, Node.js 20.19+ or 22.12+, PostgreSQL 17, Git.
+Requirements: Python 3.12 or newer, Node.js 20.19+ or 22.12+, PostgreSQL (17 or newer), Git.
 
-Backend (terminal 1):
+First time only (backend):
 
 ```powershell
 cd backend
-py -3.13 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-copy .env.example .env      # then edit .env and set your database password
-pytest
-uvicorn app.main:app --reload
+copy .env.example .env          # then edit .env: database passwords
+alembic upgrade head            # creates the tables
+python -m app.scripts.create_admin   # creates the platform admin (no default accounts exist)
 ```
 
-Frontend (terminal 2):
+Every time (two terminals):
 
 ```powershell
+# terminal 1
+cd backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload --reload-include .env
+
+# terminal 2
 cd frontend
-npm install
 npm run dev
 ```
 
-Open http://localhost:5173. API docs: http://localhost:8000/api/docs
+Saving a backend file (or .env) restarts the API automatically; saving a frontend file updates the browser instantly.
+
+Open http://localhost:5173. API docs: http://localhost:8000/api/docs. System status: http://localhost:5173/system
+
+Tests: `pytest` (backend, needs TEST_DATABASE_URL), `npm run lint` and `npm run build` (frontend),
+Postman collection in `docs/testing/`.
 
 ## Team
 
