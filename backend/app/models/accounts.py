@@ -23,6 +23,8 @@ class Organisation(Base):
     size_band: Mapped[str | None] = mapped_column(String(20))  # SizeBand
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Demo organisations hold only simulated data and are rebuilt by the seed simulator.
+    is_demo: Mapped[bool] = mapped_column(default=False, server_default=text("false"))
 
     memberships: Mapped[list["Membership"]] = relationship(back_populates="organisation")
 
@@ -45,6 +47,8 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     password_changed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Demo accounts: no usable password, entered only through the one-click demo login, read-only.
+    is_demo: Mapped[bool] = mapped_column(default=False, server_default=text("false"))
 
     # Two-factor authentication (TOTP). Secrets are stored encrypted (app.core.crypto).
     mfa_secret_enc: Mapped[str | None] = mapped_column(Text)

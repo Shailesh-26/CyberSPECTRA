@@ -35,7 +35,7 @@ function CapabilityTicker() {
 }
 
 /** Full-screen interactive signal field, with the form on a glass panel floating over it. */
-export function AuthLayout({ title, intro, children }: { title: string; intro?: ReactNode; children: ReactNode }) {
+export function AuthLayout({ title, intro, children, wide = false, above }: { title: string; intro?: ReactNode; children: ReactNode; wide?: boolean; above?: ReactNode }) {
   return (
     <div className="relative isolate min-h-dvh overflow-hidden">
       <div className="absolute inset-0 -z-10">
@@ -46,14 +46,24 @@ export function AuthLayout({ title, intro, children }: { title: string; intro?: 
           <Logo />
           <ThemeToggle />
         </div>
-        <div className="grid flex-1 items-center gap-12 py-10 lg:grid-cols-[480px_1fr] lg:gap-20">
-          <main className="glass enter rounded-[24px] p-6 shadow-2xl shadow-black/10 sm:p-9">
-            <h1 className="text-[28px] leading-tight font-semibold" style={{ fontStretch: "118%" }}>
-              {title}
-            </h1>
-            {intro && <div className="mt-2 text-[15px] leading-relaxed text-muted">{intro}</div>}
+        <div className={`grid flex-1 items-center gap-12 py-10 lg:gap-20 ${wide ? "lg:grid-cols-[540px_1fr]" : "lg:grid-cols-[480px_1fr]"}`}>
+          <motion.main
+            className="glass rounded-[24px] p-6 shadow-2xl shadow-black/10 sm:p-9"
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: "spring", duration: 0.7, bounce: 0.12 }}
+          >
+            {above}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={title} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
+                <h1 className="text-[28px] leading-tight font-semibold" style={{ fontStretch: "118%" }}>
+                  {title}
+                </h1>
+                {intro && <div className="mt-2 text-[15px] leading-relaxed text-muted">{intro}</div>}
+              </motion.div>
+            </AnimatePresence>
             <div className="mt-7">{children}</div>
-          </main>
+          </motion.main>
           <aside className="hidden lg:block" aria-hidden>
             <p className="display-wide max-w-[14ch] text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.05]">
               Every finding traces back to evidence.

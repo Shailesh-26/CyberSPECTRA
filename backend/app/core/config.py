@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     lockout_threshold: int = 5
     lockout_minutes: int = 15
 
+    # Demo workspace: one-click, read-only demo accounts (built by `python -m app.scripts.seed_demo`).
+    demo_enabled: bool = True
+    # Development only: wait this many milliseconds before answering data requests, to see loading skeletons.
+    dev_latency_ms: int = 0
+
     @field_validator("app_mode", "environment", mode="before")
     @classmethod
     def _lowercase(cls, value: str) -> str:

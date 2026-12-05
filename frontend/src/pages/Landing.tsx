@@ -1,9 +1,11 @@
 import { Link } from "react-router";
 
+import { DemoEntry } from "../components/DemoEntry";
 import { HeroSpectrum } from "../components/HeroSpectrum";
 import { SignalField } from "../components/SignalField";
 import { Bento } from "../components/landing/Bento";
 import { HeroPreview } from "../components/landing/HeroPreview";
+import { RotatingHeadline } from "../components/landing/RotatingHeadline";
 import { ScrollSteps } from "../components/landing/ScrollSteps";
 import { SiteFooter } from "../components/landing/SiteFooter";
 import { SiteHeader } from "../components/landing/SiteHeader";
@@ -30,10 +32,8 @@ export function Landing() {
           </div>
           <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 pt-32 pb-20 sm:px-8 sm:pt-40 lg:grid-cols-[1.05fr_1fr] lg:pb-28">
             <div className="enter min-w-0">
-              <h1 className="display-wide text-balance text-[clamp(2.3rem,5.4vw,4.3rem)] leading-[1.02]">
-                See where security operations fall short, and what it could cost.
-              </h1>
-              <p className="mt-6 max-w-[56ch] text-[17.5px] leading-relaxed text-muted">
+              <RotatingHeadline />
+              <p className="mt-5 max-w-[56ch] text-[17.5px] leading-relaxed text-muted">
                 CyberSPECTRA reads a SOC&apos;s own alert and case records, finds where reported controls and actual work
                 disagree, and turns each confirmed weakness into a rupee range with fixes that fit a budget.
               </p>
@@ -41,15 +41,24 @@ export function Landing() {
                 <Link to="/signup" className={`press ${buttonClass("primary")}`}>
                   Create an entity workspace
                 </Link>
-                <a href="#modules" className={`press ${buttonClass("secondary")}`}>
-                  Try the live demos
+                <a href="#demo" className={`press ${buttonClass("secondary")}`}>
+                  Open the live demo
                 </a>
               </div>
-              <p className="mt-6 text-[13.5px] text-faint">Move your pointer over the background and the preview.</p>
             </div>
             <div className="enter min-w-0 [animation-delay:120ms]">
               <HeroPreview />
             </div>
+          </div>
+        </section>
+
+        <section id="demo" className="border-t border-line">
+          <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <SectionHeading
+              title="Walk through a working SOC"
+              text="The demo holds six fictional entities with 90 days of simulated alerts, cases and log-source health. Some are run well, some are not. Open it as a supervisor or as one bank's CISO; nothing you do there changes anything."
+            />
+            <DemoEntry />
           </div>
         </section>
 

@@ -1,6 +1,6 @@
 # PROJECT_STATE - CyberSPECTRA
 
-Last updated: 2026-12-04, Phase 1.2 (v0.2.1) delivered (status: AWAITING OWNER TEST).
+Last updated: 2026-12-04, Phase 2 (v0.3.0) delivered (status: AWAITING OWNER TEST). Phase 1.2 confirmed by owner.
 
 Working agreement: phase by phase; each phase ships as a zip with a test checklist and Git commands; nothing new is built until the owner says the current phase passed. Planning items (workflow, modules, roles, colour scheme) are agreed before Phase 1.
 
@@ -123,13 +123,57 @@ Design direction (owner's request, prototypes shown 2026-12-04, awaiting verdict
   user menu, logout confirmation dialog, Ctrl+K command menu, toasts, tooltips (only the first one waits)
 - Design styles chosen: minimalism base + bento grid + glass (sparingly) + spatial depth; not neumorphism or maximalism
 
+## Phase 2 implementation notes
+- Owner feedback on 1.2 (all addressed in Phase 2): UI felt bland, forms static and the dropdown poor, wanted a
+  rotating headline, more premium motion, visible skeletons for a slow backend, README and mentor notes updated
+- Schema (migration 0003): datasets (provenance real_security / real_workflow / synthetic), submissions (monthly
+  manifest: received / missing / failed_parse), assets (criticality 1-4, active / decommissioned), log_sources,
+  coverage_expectations (Expected Monitoring Coverage Registry), log_source_days, analysts (pseudonymous handles),
+  escalation_policies, cases, alerts (MITRE tactic + technique), case_events (workflow log), seed_scenarios
+  (answer key). CHECK constraints on severities, statuses, counts, periods, closed >= opened
+- Row-level security: ENABLE + FORCE on all 12 tables; policy organisation_id = ANY(cs_visible_org_ids()), which reads
+  the transaction-local setting cs.org_ids; app/db/scoping.py re-applies it at the start of every transaction
+  (SQLAlchemy after_begin), so it cannot leak through pooled connections. No bypass switch exists. Superusers
+  bypass RLS, so the app must connect as a normal user; CI now creates one. 3 tests prove default-deny, cross-org
+  read denial and cross-org write denial
+- Access (app/services/access.py): members read their organisation; supervisor members read linked entities;
+  platform admins read no SOC records (only the answer-key summary); anything else 404
+- Seed simulator (app/seed/simulator.py, loader.py, scripts/seed_demo.py): deterministic (seeded RNG, seeded UUIDs);
+  profiles strong / typical / weak; plants missed_escalation, late_triage, bulk_closure, templated_note,
+  mis_disposition, silent_log_source, unmonitored_asset, missing_export, failed_export, and the decoy
+  decommissioned_silence (should_flag false). A missing case-events export really removes that month's events
+- Demo workspace: "Demo Sectoral Supervisor" + 6 fictional entities (Kaveri Cooperative Bank weak, Deccan Grid
+  typical, Nilgiri Telecom strong, Sahyadri Payments typical, Narmada Power Distribution weak, Godavari Metro Rail
+  strong), 90 days, about 96,000 rows, built in about 10 to 15 s. Demo accounts lead.examiner@ and ciso@
+  demo.cyberspectra.local: no usable password, one-click POST /auth/demo, read-only for every route (deps.py), MFA
+  exempt, no reset emails. Admin page shows the answer key and rebuilds the demo
+- Records API: /organisations/{id}/overview, cases (filters severity, status, disposition, escalated, flag =
+  missed_escalation / late_triage / no_triage, search, sort, limit <= 100), cases/{case_id} (timeline, alerts,
+  policy), alerts, coverage, submissions, datasets, datasets/sample (entity admin or data steward, once per
+  workspace, advisory lock), DELETE datasets/{id} (entity admin), /portfolio (supervisor)
+- Raw indicators (not findings): escalations skipped, late triage, closed without triage, silent and never-connected
+  expected sources, closure bursts (8+ closures by one analyst in 10 minutes), identical-note share, missing or
+  unreadable exports. Case flags use exactly the same definitions (tested)
+- UI/UX: new form kit (focus ring, icons, valid ticks, animated errors, Caps Lock warning, password strength with
+  checklist, custom searchable dropdown with full keyboard support, choice cards, segmented control, 6-box code
+  input with paste and auto-submit, button spinner then tick), 3-step sign-up with direction-aware slides and
+  review/edit, rotating landing headline (8 lines, word-by-word blur entrance, pause on hover, clickable progress
+  segments, no layout jump), live demo section, route progress bar, page entrance motion, count-up KPIs, stacked
+  alert chart with hover breakdown, sparklines, case drawer with animated timeline (swipe to close on touch),
+  coverage day strips, supervisor table that re-sorts with motion, skeletons shaped like the content on every
+  data view, DEV_LATENCY_MS to see them
+- Charts: severity is a one-hue sequential ramp (--sev-1..4, light low to dark critical; dark mode dim to bright);
+  legends always shown; signal colour reserved for gaps
+- Design styles in use: minimalism base, bento grid (KPI tiles and dashboard panels), glass (floating header and auth panels;
+  data panels stay solid for legibility), spatial depth (hero tilt, drawer, layered panels)
+
 ## Phase plan
 | Phase | Version | Scope | Status |
 | --- | --- | --- | --- |
 | 0 | v0.1 | Foundation: tools, folders, FastAPI health check, PostgreSQL connection, React system check page, Git | Done (owner confirmed 2026-12-04) |
 | 1.1 | v0.2.0 | Accounts, sessions, CSRF, rate limits, lockout, roles, admin, audit chain, landing page, themes | Done (owner confirmed 2026-12-04) |
-| 1.2 | v0.2.1 | MFA, password reset, invitations, supervisor link codes, device list, CSP, CI (tests, gitleaks, audits), UI makeover | Delivered, awaiting owner test |
-| 2 | v0.3 | Database schema (Alembic) and seed simulator | Planned |
+| 1.2 | v0.2.1 | MFA, password reset, invitations, supervisor link codes, device list, CSP, CI (tests, gitleaks, audits), UI makeover | Done (owner confirmed 2026-12-04) |
+| 2 | v0.3.0 | SOC records schema, RLS, seed simulator with answer key, demo workspace, dashboards, records browser, coverage view, UI/UX overhaul, branch workflow | Delivered, awaiting owner test |
 | 3 | v0.4 | Universal upload: format detection, field mapping, data quality report | Planned |
 | 4 | v0.5 | Log Lens auto dashboards | Planned |
 | 5 | v0.6 | Execution-gap detectors and evidence explorer | Planned |
@@ -162,7 +206,11 @@ CyberSPECTRA/
       core/security_headers.py
       db/session.py           SQLAlchemy engine and connection check
       api/routes/health.py    GET /api/health
-    tests/                    62 tests (health, auth, access, mfa, passwords and sessions, invitations)
+      models/soc.py           SOC records tables (RLS protected)
+      db/scoping.py           row-level security scope per transaction
+      seed/                   simulator and loader; scripts/seed_demo.py
+      services/access.py, services/records.py, api/routes/records.py, api/routes/demo.py
+    tests/                    81 tests (health, auth, access, mfa, passwords and sessions, invitations, records)
     requirements.txt, requirements-dev.txt, .env.example, pytest.ini
   frontend/
     src/
@@ -180,7 +228,8 @@ CyberSPECTRA/
 - Bugs found by tests in 1.2: email-name password rule blocked short names (now only for names of 4+ characters);
   MFA setup could show a different secret than stored when called twice (now reuses the pending secret)
 - gitleaks could not be downloaded in the builder's environment; it runs in CI on the first push
-- Mona Sans draws a slashed zero with tabular numbers; review before using tabular-nums
+- Mona Sans draws a slashed zero with tabular numbers, so tabular-nums is not used (decided in Phase 2)
+- The coverage page counts silence in the last 30 days; the overview indicator counts the whole period, so the two can differ
 - pytest shows one StarletteDeprecationWarning about httpx in the test client. Harmless; tests still pass.
 
 ## Test log
@@ -205,4 +254,10 @@ CyberSPECTRA/
 | 1.2 | Builder: Postman via Newman, 34 requests, 57 assertions | Pass |
 | 1.2 | Builder: pip-audit and npm audit | No known vulnerabilities |
 | 1.2 | Builder: browser end-to-end (landing demos, smooth scroll, theme reveal, invite and join, admin TOTP login, mandatory MFA setup, link code, reset), no console errors | Pass |
-| 1.2 | Owner: docs/testing/phase-1.2.md (45 tests) | Pending |
+| 1.2 | Owner: docs/testing/phase-1.2.md (45 tests) | Pass (owner confirmed 2026-12-04) |
+| 2 | Builder: pytest 81 tests (RLS default-deny, cross-org read and write, simulator determinism and answer key, demo read-only, IDOR on every records route, admin least privilege, input validation, indicator/flag agreement) | Pass |
+| 2 | Builder: migration 0003 upgrade, downgrade, upgrade | Pass |
+| 2 | Builder: Postman Phase 2 folder via Newman, 16 requests, 27 assertions | Pass |
+| 2 | Builder: pip-audit and npm audit | No known vulnerabilities |
+| 2 | Builder: browser end-to-end (landing, demo personas, dashboards, records, case drawer, coverage, supervisor drill-in, 3-step sign-up, sample data, admin code boxes, skeletons with 1.5 s latency), both themes, mobile, no console errors | Pass |
+| 2 | Owner: docs/testing/phase-2.md (47 tests + merge steps) | Pending |

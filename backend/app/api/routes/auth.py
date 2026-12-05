@@ -270,7 +270,7 @@ def forgot_password(body: ForgotPasswordIn, request: Request, db: DB) -> Message
     enforce(f"forgot-ip:{ip}", limit=5, window_seconds=900, message=TOO_MANY)
     enforce(f"forgot-email:{email}", limit=3, window_seconds=3600, message=TOO_MANY)
     user = db.scalar(select(User).where(User.email == email, User.deleted_at.is_(None)))
-    if user:
+    if user and not user.is_demo:
         now = utcnow()
         # Older links stop working as soon as a new one is requested.
         for old in db.scalars(

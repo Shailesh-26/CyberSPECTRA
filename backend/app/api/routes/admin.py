@@ -1,8 +1,9 @@
-"""Platform admin only: create supervisor workspaces, list organisations, read the audit log."""
+"""Platform admin only: create supervisor workspaces, list organisations, read the audit log, rebuild the demo."""
 
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Request, status
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
@@ -15,10 +16,13 @@ from app.api.schemas import (
     OrganisationPage,
 )
 from app.core.errors import FieldError
-from app.core.rate_limit import client_ip
+from app.core.rate_limit import client_ip, enforce
+from app.db.scoping import scope_to
 from app.core.security import hash_password, password_problem
 from app.models.accounts import Membership, Organisation, User
 from app.models.audit import AuditEvent
+from app.models.soc import Dataset, SeedScenario
+from app.seed.loader import seed_demo
 from app.models.enums import OrgKind, Role
 from app.services import audit
 
@@ -87,3 +91,59 @@ def list_audit(db: DB, _: PlatformAdmin, limit: Annotated[int, Query(ge=1, le=20
 def verify_audit(db: DB, _: PlatformAdmin) -> AuditVerifyOut:
     ok, checked, broken = audit.verify_chain(db)
     return AuditVerifyOut(ok=ok, checked=checked, first_broken_id=broken)
+
+
+# ---------------------------------------------------------------- demo workspace
+
+
+class ScenarioCount(BaseModel):
+    kind: str
+    should_flag: bool
+    count: int
+
+
+class DemoInfoOut(BaseModel):
+    ready: bool
+    organisations: int
+    rows: int
+    period_end: str | None
+    scenarios: list[ScenarioCount]
+
+
+class DemoResetIn(BaseModel):
+    seed: int = Field(default=2026, ge=0, le=2**31)
+    days: int = Field(default=90, ge=14, le=180)
+
+
+def _demo_info(db) -> DemoInfoOut:
+    demo_orgs = list(db.scalars(select(Organisation.id).where(Organisation.is_demo.is_(True))))
+    scope_to(db, demo_orgs)
+    datasets = list(db.scalars(select(Dataset).where(Dataset.organisation_id.in_(demo_orgs or [None]))))
+    scenarios = db.execute(
+        select(SeedScenario.kind, SeedScenario.should_flag, func.count())
+        .where(SeedScenario.organisation_id.in_(demo_orgs or [None]))
+        .group_by(SeedScenario.kind, SeedScenario.should_flag)
+        .order_by(SeedScenario.kind)
+    ).all()
+    return DemoInfoOut(
+        ready=bool(datasets),
+        organisations=len(demo_orgs),
+        rows=sum(sum(d.row_counts.values()) for d in datasets),
+        period_end=max((d.period_end for d in datasets), default=None) and str(max(d.period_end for d in datasets)),
+        scenarios=[ScenarioCount(kind=k, should_flag=f, count=n) for k, f, n in scenarios],
+    )
+
+
+@router.get("/demo", response_model=DemoInfoOut, summary="Demo workspace status and its answer key summary")
+def demo_info(db: DB, _: PlatformAdmin) -> DemoInfoOut:
+    return _demo_info(db)
+
+
+@router.post("/demo/reset", response_model=DemoInfoOut, summary="Rebuild the demo workspace")
+def demo_reset(body: DemoResetIn, request: Request, db: DB, admin: PlatformAdmin) -> DemoInfoOut:
+    enforce("demo-reset", limit=3, window_seconds=600, message="The demo was rebuilt recently. Wait a few minutes.")
+    seed_demo(db, seed=body.seed, days=body.days)
+    audit.record(db, "admin.demo_reset", actor_user_id=admin.id, ip=client_ip(request),
+                 detail={"seed": body.seed, "days": body.days})
+    db.commit()
+    return _demo_info(db)

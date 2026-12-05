@@ -95,7 +95,9 @@ def active_memberships(db: Session, user: User) -> list[Membership]:
 
 
 def requires_mfa(db: Session, user: User) -> bool:
-    """Supervisors and platform admins must use two-factor authentication."""
+    """Supervisors and platform admins must use two-factor authentication (demo accounts are read-only, so exempt)."""
+    if user.is_demo:
+        return False
     if user.is_platform_admin:
         return True
     return any(m.organisation.kind == OrgKind.SUPERVISOR for m in active_memberships(db, user))
@@ -103,7 +105,9 @@ def requires_mfa(db: Session, user: User) -> bool:
 
 def me_payload(db: Session, user: User) -> MeOut:
     memberships = active_memberships(db, user)
-    required = user.is_platform_admin or any(m.organisation.kind == OrgKind.SUPERVISOR for m in memberships)
+    required = not user.is_demo and (
+        user.is_platform_admin or any(m.organisation.kind == OrgKind.SUPERVISOR for m in memberships)
+    )
     enabled = user.mfa_enabled_at is not None
     return MeOut(
         user=UserOut(
@@ -114,6 +118,7 @@ def me_payload(db: Session, user: User) -> MeOut:
             mfa_enabled=enabled,
             mfa_required=required,
             mfa_setup_required=required and not enabled,
+            is_demo=user.is_demo,
         ),
         memberships=[
             MembershipOut(organisation=OrganisationOut.model_validate(m.organisation, from_attributes=True), role=m.role)

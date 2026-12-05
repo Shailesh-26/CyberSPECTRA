@@ -28,6 +28,18 @@
     {
       "key": "inviteToken",
       "value": ""
+    },
+    {
+      "key": "supId",
+      "value": ""
+    },
+    {
+      "key": "entityId",
+      "value": ""
+    },
+    {
+      "key": "caseId",
+      "value": ""
     }
   ],
   "item": [
@@ -50,7 +62,7 @@
                   "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responds in under 1 second', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
                   "pm.test('App name is CyberSPECTRA', () => pm.expect(body.name).to.eql('CyberSPECTRA'));",
-                  "pm.test('Version is 0.2.1', () => pm.expect(body.version).to.eql('0.2.1'));",
+                  "pm.test('Version is 0.3.0', () => pm.expect(body.version).to.eql('0.3.0'));",
                   "pm.test('Database is connected', () => pm.expect(body.database).to.eql('connected'));",
                   "pm.test('Mode is online or offline', () => pm.expect(['online', 'offline']).to.include(body.mode));",
                   "pm.test('No secrets in the response', () => {",
@@ -945,6 +957,379 @@
                 "exec": [
                   "pm.test('CSP header', () => pm.expect(pm.response.headers.get('Content-Security-Policy')).to.eql(\"default-src 'none'; frame-ancestors 'none'\"));",
                   "pm.test('No caching', () => pm.expect(pm.response.headers.get('Cache-Control')).to.eql('no-store'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phase 2",
+      "item": [
+        {
+          "name": "Get CSRF token",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/csrf",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Demo is built and ready",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/demo",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Ready (run python -m app.scripts.seed_demo first)', () => pm.expect(pm.response.json().ready).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Demo login with an unknown persona is rejected",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/demo",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": \"admin\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Demo login as supervisor",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/demo",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": \"supervisor\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const me = pm.response.json().me;",
+                  "pm.test('Demo account', () => pm.expect(me.user.is_demo).to.eql(true));",
+                  "pm.test('No MFA setup forced', () => pm.expect(me.user.mfa_setup_required).to.eql(false));",
+                  "pm.collectionVariables.set('supId', me.memberships[0].organisation.id);",
+                  "pm.collectionVariables.set('csrf', pm.cookies.get('cs_csrf'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Portfolio lists six entities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{supId}}/portfolio",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const e = pm.response.json().entities;",
+                  "pm.test('Six entities with data', () => { pm.expect(e.length).to.eql(6); pm.expect(e.every(x => x.has_data)).to.eql(true); });",
+                  "pm.collectionVariables.set('entityId', e[0].organisation.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Linked entity overview",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/overview",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const o = pm.response.json();",
+                  "pm.test('Read as supervisor', () => pm.expect(o.relation).to.eql('supervisor'));",
+                  "pm.test('Labelled synthetic', () => pm.expect(o.datasets[0].provenance).to.eql('synthetic'));",
+                  "pm.test('Daily series present', () => pm.expect(o.daily.length).to.be.above(13));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cases filtered by indicator",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases?flag=missed_escalation&limit=5",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const page = pm.response.json();",
+                  "pm.test('At most 5 rows, none escalated', () => { pm.expect(page.items.length).to.be.at.most(5); pm.expect(page.items.every(c => c.escalated_at === null && c.severity >= 3)).to.eql(true); });",
+                  "if (page.items.length) pm.collectionVariables.set('caseId', page.items[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "One case with its timeline",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases/{{caseId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has events or explains why not', () => pm.expect(pm.response.json()).to.have.property('events'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Coverage registry",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/coverage",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('30 days and assets', () => { const c = pm.response.json(); pm.expect(c.days.length).to.eql(30); pm.expect(c.assets.length).to.be.above(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Too-large page size is rejected",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases?limit=1000",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search text is never SQL",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases?q=' OR '1'='1",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200, nothing matched', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().total).to.eql(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Random organisation ID is not found",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/00000000-0000-4000-8000-000000000000/overview",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Demo cannot change anything",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{supId}}/link-codes",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Says read-only', () => pm.expect(pm.response.json().detail).to.include('read-only'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Demo cannot read the answer key",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/demo",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Demo can log out",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/logout",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "After logout, records are closed",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/overview",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', () => pm.response.to.have.status(401));"
                 ]
               }
             }

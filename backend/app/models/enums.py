@@ -39,3 +39,25 @@ class SizeBand(StrEnum):
     MEDIUM = "medium"  # 250 to 999
     LARGE = "large"  # 1,000 to 9,999
     VERY_LARGE = "very_large"  # 10,000 or more
+
+
+class Provenance(StrEnum):
+    """Where a dataset came from. Always shown next to any number derived from it."""
+
+    REAL_SECURITY = "real_security"  # Microsoft GUIDE, WitFoo Precinct6
+    REAL_WORKFLOW = "real_workflow"  # BPI Challenge 2013 / 2014 (IT service management, not SOC data)
+    SYNTHETIC = "synthetic"  # seed simulator
+
+
+class ExportKind(StrEnum):
+    """The exports an entity is expected to submit for each reporting period."""
+
+    ALERTS = "alerts"
+    CASES = "cases"
+    CASE_EVENTS = "case_events"
+    ASSET_INVENTORY = "asset_inventory"
+    LOG_SOURCE_HEALTH = "log_source_health"
+
+
+SEVERITY_LABEL = {1: "low", 2: "medium", 3: "high", 4: "critical"}
+CRITICALITY_LABEL = {1: "low", 2: "medium", 3: "high", 4: "crown jewel"}
