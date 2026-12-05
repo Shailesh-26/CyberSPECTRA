@@ -12,10 +12,19 @@ from app.services.auth import SESSION_COOKIE, find_session, requires_mfa
 DB = Annotated[Session, Depends(get_db)]
 
 
+DEMO_ALLOWED_WRITES = {"/api/v1/auth/logout"}
+
+
 def current_session(request: Request, db: DB) -> AuthSession:
     session = find_session(db, request.cookies.get(SESSION_COOKIE))
     if session is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Log in to continue.")
+    # Demo accounts are read-only: every change is refused here, whatever the route.
+    if session.user.is_demo and request.method not in ("GET", "HEAD", "OPTIONS") and request.url.path not in DEMO_ALLOWED_WRITES:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="The demo is read-only. Create your own workspace to make changes.",
+        )
     return session
 
 

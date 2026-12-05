@@ -5,7 +5,7 @@ Items not in the file but needed for this project are added under "Added by buil
 
 Status key: **Done** (with phase) | **Planned** (phase) | **Adapted** (applies in a changed form) | **N/A** (reason given)
 
-Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2 MFA, reset, invitations, links, sessions, CI, UI makeover | 2 Schema, seed simulator |
+Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2 MFA, reset, invitations, links, sessions, CI, UI makeover | 2 Schema, RLS, seed simulator, demo, UI/UX overhaul |
 3 Universal upload | 4 Log Lens | 5 Execution gaps, evidence explorer | 6 Negative space, benchmarking, anomaly ML |
 7 Review, audit trail, risk ranking | 8 Risk engine (FAIR) | 9 Optimiser, what-if, ROSI |
 10 Framework mapping, reports | 11 RAG assistant | 12 Offline package, deployment, full audit, evaluation
@@ -14,9 +14,9 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 
 | Situation | How it is handled | Status |
 | --- | --- | --- |
-| Search with a typo | Fuzzy matching (PostgreSQL pg_trgm similarity) | Planned 5 |
-| Search with an emoji or another language | Unicode NFC normalisation, UTF-8 everywhere, no crash; results simply match or not | Done 1.1 (forms); search Planned 5 |
-| Empty search or form field | Server-side validation with a clear message; empty search shows the default list | Done 1.1 (forms); search Planned 5 |
+| Search with a typo | Fuzzy matching (PostgreSQL pg_trgm similarity) | Planned 5 (records search is exact substring for now) |
+| Search with an emoji or another language | Unicode NFC normalisation, UTF-8 everywhere, no crash; results simply match or not | Done 1.1 (forms); Done 2 (records search) |
+| Empty search or form field | Server-side validation with a clear message; empty search shows the default list | Done 1.1 (forms); Done 2 (records search) |
 | Pasting a whole paragraph | Max lengths on every field, enforced on the server | Done 1.1 |
 | Trailing or leading spaces | Trimmed on the server before saving or searching | Done 1.1 |
 | Double tap on a button | Button disabled while a request runs, plus idempotency keys on create/submit endpoints | Done 1.1 (disable + unique email); idempotency keys Planned 3 |
@@ -25,27 +25,27 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Dashes in a phone number | Adapted: phone is optional; if collected, normalised with the country code (libphonenumber) | Planned 1 |
 | App open in two tabs | Session shared through the cookie; logout in one tab logs out the other (BroadcastChannel); edits use version checks | Done 1.1 (logout sync); version checks Planned 7 |
 | Delete account, sign up again at once | Soft delete; email released for reuse; old data stays unreachable | Planned 1 |
-| Negative age, future birthday or dates | Server-side range checks on every date and number (e.g. a submission period cannot be in the future) | Planned 1, 3 |
-| Tapping before the page loads | Actions disabled until data is ready; skeleton loaders | Done 1.1 |
+| Negative age, future birthday or dates | Server-side range checks on every date and number (e.g. a submission period cannot be in the future) | Done 2 (database CHECK constraints: periods, severities, counts, closed after opened; days 14 to 120); uploads Planned 3 |
+| Tapping before the page loads | Actions disabled until data is ready; skeleton loaders | Done 1.1; Done 2 (skeleton shaped like the content on every data view; DEV_LATENCY_MS to see them) |
 
 ## 2. Security attacks and protections
 
 | Item | How it is handled | Status |
 | --- | --- | --- |
 | Admin pages without auth | Every route checked on the server by role; hidden links are not protection | Done 1.1 (admin returns 404 to non-admins) |
-| Changing an ID in the URL (IDOR/BOLA) | Every query is scoped to the user's organisation; PostgreSQL row-level security as a second wall | Done 1.1 (scoped queries, 404); RLS Planned 2 |
+| Changing an ID in the URL (IDOR/BOLA) | Every query is scoped to the user's organisation; PostgreSQL row-level security as a second wall | Done 1.1 (scoped queries, 404); Done 2 (RLS on every SOC table, tested) |
 | API keys visible in the browser (Ctrl+Shift+I / F12) | No secrets in frontend code; all keys stay on the server; source maps off in production | Done 0 (structure), checked every phase |
 | Changing button or element values in DevTools | The server never trusts the client: prices, roles, IDs and states are re-checked server-side | Done 1.1 |
 | Negative or fake payment, reusing a coupon | N/A: CyberSPECTRA has no payments or coupons. Same idea applied to budgets and amounts: server rejects negative or impossible values | Adapted 9 |
 | Changing own role after login (mass assignment) | Strict request schemas: role, organisation and status fields are never accepted from the user | Done 1.1 (unknown fields rejected) |
 | MFA / 2FA | TOTP (RFC 6238, verified against official test vectors) with 8 single-use recovery codes; secrets encrypted at rest; codes cannot be replayed; mandatory for supervisors and admins | Done 1.2 |
-| SQL injection | SQLAlchemy parameterised queries only; no string-built SQL; DuckDB queries parameterised | Done 0 (approach), Planned all |
+| SQL injection | SQLAlchemy parameterised queries only; no string-built SQL; DuckDB queries parameterised | Done 2 (records search tested with SQL and LIKE wildcards: treated as text); checked every phase |
 | XSS | React escaping, no raw HTML rendering, Content Security Policy, sanitised file names and log content | Done 1.2 (escaping, CSP); logs Planned 4 |
 | Malicious file uploads | Allow-list of types, content sniffing (not just extension), size limits, random stored names, never executed, zip-bomb and row limits, CSV formula-injection protection on export | Planned 3 |
 | .env leaked from GitHub | .env in .gitignore; gitleaks scans the full history on every push (GitHub Actions) | Done 1.2 |
 | Forged JWT | Adapted: no JWT at all. Random 256-bit session tokens, stored hashed, revocable, in an HttpOnly cookie (not localStorage) | Done 1.1 |
-| Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Done 1.1 (login, sign-up); upload and assistant later |
-| RLS bypass | App connects as a non-owner database role without BYPASSRLS; RLS policies tested directly | Planned 2 |
+| Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Done 1.1 (login, sign-up); Done 2 (demo login, sample data, demo rebuild, page size max 100); upload and assistant later |
+| RLS bypass | RLS enabled and FORCED (applies to the table owner too); the app must connect as a non-superuser (superusers always bypass); CI creates a normal user; tests prove no rows without a scope, no rows of another organisation even when asked by ID, and no writes into another organisation; scope set per transaction so it cannot leak through pooled connections | Done 2 |
 | Predicting a password reset token | 256-bit random token, stored hashed, single use, expires in 15 minutes, older links cancelled, token kept after # so it never reaches logs | Done 1.2 |
 | Brute force, account lockout | Temporary lockout after 5 failures, per-email and per-IP limits, logged in the audit log | Done 1.1 |
 | CSRF | SameSite cookies plus a CSRF token on state-changing requests, and an Origin check | Done 1.1 |
@@ -91,13 +91,13 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | API documentation | Done 0 (Swagger at /api/docs in development) |
 | Semantic versioning, Git tags per phase | Done 0 |
 | Accessibility, mobile responsiveness | Done 0 (keyboard focus, reduced motion, responsive); checked every phase |
-| Authentication, authorisation, RBAC, row-level security, session management, token expiry and refresh | Done 1.1 (except RLS: Planned 2) |
+| Authentication, authorisation, RBAC, row-level security, session management, token expiry and refresh | Done 1.1; RLS Done 2 |
 | Input validation and data validation on the server, HTTP status codes, error handling | Done 1.1 |
 | Structured logging, error tracking | Done 1.1 (JSON request logs with request IDs) |
 | API versioning (/api/v1) | Done 1.1 |
-| Database migrations (Alembic), indexing, normalisation, soft deletes | Done 1.1 for accounts tables; more in 2 |
+| Database migrations (Alembic), indexing, normalisation, soft deletes | Done 1.1 (accounts); Done 2 (12 SOC tables, indexes on organisation and time, unique and CHECK constraints) |
 | Race conditions, concurrency control, optimistic locking (version column), pessimistic locking (SELECT FOR UPDATE on review decisions), two users editing one finding | Done 1.2 (sign-ups, invitations and link codes locked with SELECT FOR UPDATE, MFA challenge locked); review locking Planned 7 |
-| Pagination, selecting only needed columns, fixing N+1 queries | Done 1.1 (paginated admin list, eager-loaded memberships) |
+| Pagination, selecting only needed columns, fixing N+1 queries | Done 1.1 (admin list); Done 2 (cases and alerts paginated server-side, joins instead of per-row queries) |
 | Background jobs (analysis runs off the request path), progress shown to the user | Planned 3, 5 |
 | Idempotency keys | Planned 3 |
 | Caching and cache invalidation (in-process first; Redis only if measurements show a need) | Planned 6 |
@@ -106,7 +106,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Server-Sent Events for analysis progress | Planned 5 |
 | Docker, reverse proxy (nginx), offline package | Planned 12 |
 | CI/CD (GitHub Actions: tests, lint, gitleaks, audit on every push) | Done 1.2 |
-| Branching strategy (main + one branch per phase), code review via pull requests | Planned 2 (CI already runs on pull requests) |
+| Branching strategy (main + one branch per phase), code review via pull requests | Done 2 (phase-2 branch, pull request, merge after CI is green; steps in docs/testing/phase-2.md) |
 | Feature flags (APP_MODE online/offline is the first one) | Done 0 (mode), more Planned 11 |
 | Staging environment (a second Render service) | Planned 12 |
 | Graceful shutdown, stateless services | Planned 12 |
@@ -124,23 +124,23 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Item | Status |
 | --- | --- |
 | Self-hosted fonts, limited weights | Done 0 (Mona Sans bundled) |
-| Skeleton loading screens | Done 1.1 |
-| Prevent duplicate API calls, debounce search | Done 1.1 (shared query cache, no 4xx retries); search Planned 5 |
+| Skeleton loading screens | Done 1.1; Done 2 (every data view, shaped like its content) |
+| Prevent duplicate API calls, debounce search | Done 1.1 (shared query cache, no 4xx retries); Done 2 (300 ms search debounce, previous page kept while the next loads) |
 | Optimistic updates, undo toasts | Done 1.2 (device logout is optimistic; undo toast in the findings demo) |
 | Stale-while-revalidate data fetching | Done 1.1 (TanStack Query) |
 | Split JavaScript by page, lazy-load below-the-fold content | Done 1.1 (each page loads its own code) |
 | Virtualise long lists (alerts tables with thousands of rows) | Planned 4, 5 |
-| Run independent requests in parallel | Planned 1 onward |
+| Run independent requests in parallel | Done 2 (page sections fetch independently and in parallel) |
 | Command menu (Ctrl+K), shortcut hints | Done 1.2 (Ctrl+K, Ctrl+B with hints) |
 | View transitions | Done 1.2 (theme change reveal) |
-| Tabular numbers in tables and figures | Planned 4 (note: Mona Sans draws a slashed zero in tabular mode; review before use) |
+| Tabular numbers in tables and figures | Adapted 2: not used, because Mona Sans draws a slashed zero in tabular mode; numbers are right-aligned instead |
 | Balanced headlines | Done 0 |
 | Images in WebP or AVIF, BlurHash placeholders | Planned 1 (landing images) |
 | Gzip or Brotli compression, browser caching of static files | Planned 12 |
 | Hit slop (large tap targets), safe-area insets | Done 1.1 (40 px minimum targets) |
 | One-time code autofill | Done 1.2 |
 | Amazon safe triangle (menus) | Planned 1 (navigation menus) |
-| Interruptible animations | Planned 1 onward |
+| Interruptible animations | Done 2 (spring-based motion; dropdowns, steppers and drawers can be reversed mid-way) |
 | Swipe-to-dismiss sheets, predictive back | Done 1.2 (mobile drawer swipes closed) |
 | Server rendering or pre-rendering | Adapted: landing page pre-rendered at build time; the app itself is client-side |
 | OpenTelemetry tracing, real-user monitoring | Planned 12 (optional) |
@@ -155,8 +155,9 @@ fading in on scroll, dithering, purple gradients, gradient text, glossy blobs, f
 emoji icons, everything pill-shaped, everything centred. Every card must say something useful; give the page
 one thing worth looking at.
 
-Status: Done 0 (the Phase 0 page follows all of these). Colour scheme still to be chosen by the owner from
-screenshots.
+Status: Done 0 and checked every phase. Colour scheme chosen 2026-12-04 (Light 1 / Dark 1). Phase 2: sections no
+longer fade in on scroll (only data marks such as bars animate the first time they are seen); no pulsing dots
+(spinners show activity); identity on charts is never colour alone (legends, labels, icons).
 
 ## 7. Animation rules
 
@@ -165,8 +166,8 @@ screenshots.
 | Entrances start at scale 0.97 and opacity 0, never scale 0; no purple gradients | Done 0 |
 | Buttons scale to 0.97 while pressed (150 ms ease-out) | Done 0 |
 | Wrong password: shake (0, -10, 10, -6, 6, -3, 0 px over 360 ms) and turn red | Done 1.1 |
-| Steppers slide in the direction of travel | Done 1.2 (MFA setup, login code step) |
-| Accordions animate height with interpolate-size: allow-keywords | Done 1.1 (enabled globally, used when accordions appear) |
+| Steppers slide in the direction of travel | Done 1.2 (MFA setup, login code step); Done 2 (3-step sign-up, back goes the other way) |
+| Accordions animate height with interpolate-size: allow-keywords | Done 1.1; Done 2 (field errors, password checklist and alerts open and close with height animation) |
 | Animate transform, never top or left | Done 0 |
 | Theme switch disables transitions while switching | Done 1.1 |
 | Tooltips: delay only the first one | Done 1.2 |
@@ -180,6 +181,16 @@ Two examiners opening the same finding: each finding has a version number; savin
 (SELECT ... FOR UPDATE) so only one wins. Role checks apply on every write. Planned 2 and 7.
 
 ## Added by builder
+
+- Demo accounts are read-only, enforced on the server for every route (only logout may write); no usable
+  password; no password-reset emails; MFA exempt because they can change nothing. Done 2
+- Platform admins cannot read any organisation's SOC records (least privilege); they see only the demo answer
+  key summary. Done 2
+- Every dataset carries a provenance label (real security, real workflow, synthetic) shown next to its numbers.
+  Done 2
+- The simulator's answer key (planted weaknesses and decoys) is readable only by platform admins, so it cannot
+  leak into what entities or supervisors see. Done 2
+- Creating sample data is serialised per organisation (advisory lock), so a double click cannot create two. Done 2
 
 - CSV formula injection when exporting findings to CSV (cells starting with =, +, -, @ are escaped). Planned 10
 - Upload row and column limits plus parsing timeouts, so a hostile log file cannot exhaust memory. Planned 3

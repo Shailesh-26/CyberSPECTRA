@@ -5,6 +5,7 @@ import { Link, Navigate, Outlet } from "react-router";
 import { buttonClass } from "../lib/buttonClass";
 import { homeFor } from "../lib/roles";
 import { ME_KEY, useMe } from "../lib/session";
+import { RouteProgress } from "./RouteProgress";
 import { Logo } from "./SpectrumMark";
 import { Toaster } from "./Toaster";
 
@@ -25,6 +26,7 @@ export function AuthSync() {
   }, [client]);
   return (
     <>
+      <RouteProgress />
       <Outlet />
       <Toaster />
     </>

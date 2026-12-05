@@ -1,4 +1,4 @@
-"""Database connection. Tables arrive in the following phases; for now we only check the connection."""
+"""Database connection, sessions and the connection check."""
 
 from collections.abc import Iterator
 
@@ -40,3 +40,7 @@ def check_database() -> bool:
         return True
     except Exception:
         return False
+
+
+# Registers the row-level security hook on every database session (see app/db/scoping.py).
+from app.db import scoping as _scoping  # noqa: E402,F401

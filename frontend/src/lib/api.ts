@@ -27,6 +27,7 @@ export type Organisation = {
   sector: string | null;
   size_band: string | null;
   created_at: string;
+  is_demo?: boolean;
 };
 
 export type Me = {
@@ -38,6 +39,7 @@ export type Me = {
     mfa_enabled: boolean;
     mfa_required: boolean;
     mfa_setup_required: boolean;
+    is_demo?: boolean;
   };
   memberships: { organisation: Organisation; role: Role }[];
 };
@@ -103,6 +105,167 @@ export type AuditEvent = {
   ip: string | null;
   detail: Record<string, unknown>;
 };
+
+export type Provenance = "real_security" | "real_workflow" | "synthetic";
+
+export type Dataset = {
+  id: string;
+  name: string;
+  provenance: Provenance;
+  source: string;
+  profile: string | null;
+  seed: number | null;
+  period_start: string;
+  period_end: string;
+  row_counts: Record<string, number>;
+  created_at: string;
+};
+
+export type Indicators = {
+  alerts: number;
+  cases: number;
+  open_cases: number;
+  dispositions: { true_positive: number; benign_positive: number; false_positive: number };
+  qualifying: number;
+  qualifying_without_escalation: number;
+  late_triage: number;
+  closed_without_triage: number;
+  median_triage_minutes: number | null;
+  p90_triage_minutes: number | null;
+  silent_sources: number;
+  unmonitored_expected: number;
+  missing_exports: number;
+  failed_exports: number;
+  closure_bursts: number;
+  top_identical_note_share: number;
+};
+
+export type DailyAlerts = { day: string; low: number; medium: number; high: number; critical: number };
+
+export type Submission = {
+  period: string;
+  export_kind: string;
+  status: "received" | "missing" | "failed_parse";
+  row_count: number;
+  received_at: string | null;
+};
+
+export type Overview = {
+  organisation: Organisation;
+  relation: "member" | "supervisor";
+  has_data: boolean;
+  datasets: Dataset[];
+  window_start: string | null;
+  window_end: string | null;
+  indicators: Indicators;
+  daily: DailyAlerts[];
+  tactics: { tactic: string; count: number }[];
+  submissions: Submission[];
+};
+
+export type CaseRow = {
+  id: string;
+  external_id: string;
+  title: string;
+  severity: number;
+  status: "open" | "closed";
+  disposition: "true_positive" | "benign_positive" | "false_positive" | null;
+  asset_name: string | null;
+  asset_criticality: number | null;
+  analyst: string | null;
+  opened_at: string;
+  triaged_at: string | null;
+  escalated_at: string | null;
+  closed_at: string | null;
+  alert_count: number;
+};
+
+export type AlertRow = {
+  id: string;
+  external_id: string;
+  detected_at: string;
+  detector: string;
+  rule_name: string;
+  tactic: string;
+  technique: string | null;
+  severity: number;
+  asset_name: string | null;
+  case_external_id: string | null;
+  case_id: string | null;
+};
+
+export type Page<T> = { items: T[]; total: number; limit: number; offset: number };
+
+export type CaseDetail = {
+  case: CaseRow;
+  closure_note: string | null;
+  asset_type: string | null;
+  policy: string | null;
+  events: { occurred_at: string; action: string; analyst: string | null; detail: string | null }[];
+  alerts: AlertRow[];
+};
+
+export type CoverageSource = {
+  source_type: string;
+  expected_frequency: string;
+  required_by: string | null;
+  log_source_id: string | null;
+  state: "reporting" | "silent" | "never_connected" | "retired";
+  last_event_day: string | null;
+  daily: (number | null)[];
+};
+
+export type Coverage = {
+  days: string[];
+  assets: {
+    id: string;
+    name: string;
+    asset_type: string;
+    criticality: number;
+    status: string;
+    decommissioned_on: string | null;
+    owner_team: string | null;
+    sources: CoverageSource[];
+  }[];
+};
+
+export type Portfolio = {
+  supervisor: Organisation;
+  entities: { organisation: Organisation; linked_at: string; has_data: boolean; indicators: Indicators | null; last_30_days: number[] }[];
+};
+
+export type DemoInfo = {
+  ready: boolean;
+  organisations: number;
+  rows: number;
+  period_end: string | null;
+  scenarios: { kind: string; should_flag: boolean; count: number }[];
+};
+
+export type CaseQuery = {
+  limit?: number;
+  offset?: number;
+  severity?: number[];
+  status?: string;
+  disposition?: string;
+  escalated?: string;
+  flag?: string;
+  q?: string;
+  sort?: string;
+};
+
+export type AlertQuery = { limit?: number; offset?: number; severity?: number[]; tactic?: string; in_case?: string; q?: string };
+
+function query(params: Record<string, string | number | number[] | undefined>): string {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === "") continue;
+    if (Array.isArray(value)) value.forEach((v) => search.append(key, String(v)));
+    else search.set(key, String(value));
+  }
+  const text = search.toString();
+  return text ? `?${text}` : "";
+}
 
 export class ApiError extends Error {
   constructor(
@@ -210,7 +373,26 @@ export const api = {
     accept: (token: string, full_name?: string, password?: string) =>
       request<Me>("POST", "/api/v1/invitations/accept", { token, full_name, password }),
   },
+  demo: {
+    status: () => request<{ enabled: boolean; ready: boolean }>("GET", "/api/v1/auth/demo"),
+    login: (persona: "supervisor" | "entity") => request<LoginResult>("POST", "/api/v1/auth/demo", { persona }),
+  },
+  records: {
+    overview: (orgId: string) => request<Overview>("GET", `/api/v1/organisations/${orgId}/overview`),
+    cases: (orgId: string, q: CaseQuery) => request<Page<CaseRow>>("GET", `/api/v1/organisations/${orgId}/cases${query(q)}`),
+    case: (orgId: string, caseId: string) => request<CaseDetail>("GET", `/api/v1/organisations/${orgId}/cases/${caseId}`),
+    alerts: (orgId: string, q: AlertQuery) => request<Page<AlertRow>>("GET", `/api/v1/organisations/${orgId}/alerts${query(q)}`),
+    coverage: (orgId: string) => request<Coverage>("GET", `/api/v1/organisations/${orgId}/coverage`),
+    datasets: (orgId: string) => request<Dataset[]>("GET", `/api/v1/organisations/${orgId}/datasets`),
+    createSample: (orgId: string, profile: string, days: number) =>
+      request<Dataset>("POST", `/api/v1/organisations/${orgId}/datasets/sample`, { profile, days }, 60000),
+    deleteDataset: (orgId: string, datasetId: string) =>
+      request<void>("DELETE", `/api/v1/organisations/${orgId}/datasets/${datasetId}`),
+    portfolio: (orgId: string) => request<Portfolio>("GET", `/api/v1/organisations/${orgId}/portfolio`),
+  },
   admin: {
+    demo: () => request<DemoInfo>("GET", "/api/v1/admin/demo"),
+    resetDemo: (seed: number, days: number) => request<DemoInfo>("POST", "/api/v1/admin/demo/reset", { seed, days }, 120000),
     organisations: (offset = 0, limit = 10) =>
       request<OrganisationPage>("GET", `/api/v1/admin/organisations?limit=${limit}&offset=${offset}`),
     createSupervisor: (input: {

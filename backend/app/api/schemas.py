@@ -61,6 +61,7 @@ class OrganisationOut(BaseModel):
     sector: Sector | None
     size_band: SizeBand | None
     created_at: datetime
+    is_demo: bool = False
 
 
 class MembershipOut(BaseModel):
@@ -78,6 +79,8 @@ class UserOut(BaseModel):
     mfa_required: bool
     # True when MFA is required but not set up yet: only the MFA setup screens are allowed.
     mfa_setup_required: bool
+    # Demo accounts can look at everything in the demo workspace but change nothing.
+    is_demo: bool = False
 
 
 class MeOut(BaseModel):
@@ -239,3 +242,12 @@ class AuditVerifyOut(BaseModel):
     ok: bool
     checked: int
     first_broken_id: int | None
+
+
+class DemoLoginIn(StrictModel):
+    persona: Literal["supervisor", "entity"]
+
+
+class DemoStatusOut(BaseModel):
+    enabled: bool
+    ready: bool

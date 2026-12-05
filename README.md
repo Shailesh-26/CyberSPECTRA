@@ -15,7 +15,27 @@ range of financial exposure with budget-aware recommendations.
 
 ## Status
 
-Version **0.2.1**, Phase 1.2 (two-step login, password reset, invitations, supervisor links, sessions, CI, UI makeover). See [PROJECT_STATE.md](PROJECT_STATE.md) for what is built and tested.
+Version **0.3.0**, Phase 2: the SOC records schema (12 tables) protected by PostgreSQL row-level security, a
+reproducible seed simulator with an answer key of planted weaknesses, a one-click read-only demo workspace, entity and
+supervisor dashboards, a records browser with case timelines, the expected-coverage view, and a UI/UX overhaul
+(animated forms, custom dropdowns, rotating headline, skeletons everywhere). See [PROJECT_STATE.md](PROJECT_STATE.md)
+for what is built and tested.
+
+## What you can do in v0.3.0
+
+- **Try it without an account:** the Live demo section on the home page (or the login page) opens a read-only
+  workspace as a supervisor or as a bank's CISO. Six fictional entities, 90 days of simulated records each.
+- **Entity workspace:** sign up in three steps, fill the workspace with labelled synthetic records, see the
+  dashboard (alerts per day, triage times, escalations skipped, dispositions, ATT&CK tactics, raw indicators,
+  monthly submission manifest), browse and filter every alert and case, open a case's full timeline, and see
+  which critical assets' log sources went silent or were never connected.
+- **Supervisor workspace:** linked entities side by side with raw indicators, then any entity's dashboard,
+  records and coverage.
+- **Platform admin:** create supervisor workspaces, read the audit chain, see the simulator's answer key and
+  rebuild the demo.
+
+Every number shown next to data says where the data came from: **real security**, **real workflow** or
+**synthetic**.
 
 ## Stack
 
@@ -41,7 +61,11 @@ pip install -r requirements-dev.txt
 copy .env.example .env          # then edit .env: database passwords and SECRET_KEY
 alembic upgrade head            # creates the tables
 python -m app.scripts.create_admin   # creates the platform admin (no default accounts exist)
+python -m app.scripts.seed_demo      # builds the demo workspace (about 15 seconds)
 ```
+
+The database user in `DATABASE_URL` must **not** be a PostgreSQL superuser: superusers bypass row-level
+security. Check in pgAdmin with `SELECT rolsuper FROM pg_roles WHERE rolname = 'cyberspectra';` (must be false).
 
 Every time (two terminals):
 
@@ -64,7 +88,27 @@ Continuous integration: every push to GitHub runs the backend tests, frontend li
 and a gitleaks secret scan (`.github/workflows/ci.yml`).
 
 Tests: `pytest` (backend, needs TEST_DATABASE_URL), `npm run lint` and `npm run build` (frontend),
-Postman collection in `docs/testing/`.
+Postman collection and per-phase checklists in `docs/testing/`.
+
+Useful settings in `backend/.env`: `DEMO_ENABLED` (one-click demo on or off), `DEV_LATENCY_MS` (development only:
+slow data requests down to see the loading skeletons).
+
+## Seed simulator
+
+`python -m app.scripts.seed_demo [--seed 2026] [--days 90] [--end YYYY-MM-DD]`
+
+Same seed and end date always give the same records. For each entity it generates assets (some retired), log
+sources, the expected monitoring coverage registry, daily event counts, pseudonymous analysts on shifts,
+escalation policies, alerts with MITRE ATT&CK tactics, cases grouped from alerts, every workflow step, and the
+monthly submission manifest. A profile (strong, typical, weak) sets how often it plants known weaknesses
+(missed escalations, late triage, backlog closed in a burst with one note, pasted notes, attacks closed as false
+positives, silent or never-connected log sources, missing or unreadable exports) and decoys that must not be
+flagged. The answer key is stored in `seed_scenarios` so later detectors can be scored for precision and recall.
+
+## Branches
+
+From Phase 2 each phase is built on its own branch (`phase-2`, `phase-3`, ...) and merged into `main` through a
+pull request once the GitHub checks are green. Tags (`v0.3.0`) mark each finished phase on `main`.
 
 ## Team
 

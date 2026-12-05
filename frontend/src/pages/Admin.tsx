@@ -6,6 +6,7 @@ import { AppShell } from "../components/AppShell";
 import { RequireWorkspace } from "../components/RequireWorkspace";
 import { Button, FormAlert, PasswordField, Skeleton, TextField } from "../components/ui";
 import { ApiError, api } from "../lib/api";
+import { toast } from "../lib/toast";
 
 const PAGE = 10;
 const EMPTY = { organisation_name: "", lead_full_name: "", lead_email: "", lead_password: "" };
@@ -253,5 +254,86 @@ function AuditContent() {
             )}
           </section>
     </>
+  );
+}
+
+export function AdminDemo() {
+  return (
+    <RequireWorkspace workspace="admin">
+      {(me) => (
+        <AppShell me={me} workspace="admin" title="Demo workspace">
+          <DemoContent />
+        </AppShell>
+      )}
+    </RequireWorkspace>
+  );
+}
+
+const KIND_TEXT: Record<string, string> = {
+  missed_escalation: "Case closed without the required escalation",
+  late_triage: "Triage started after the policy limit",
+  bulk_closure: "Backlog closed in a burst with one note",
+  templated_note: "Closure note pasted into most cases",
+  mis_disposition: "Strong attack signs closed as false positive",
+  silent_log_source: "Expected log source went silent",
+  unmonitored_asset: "Expected log source never connected",
+  missing_export: "Monthly export never arrived",
+  failed_export: "Monthly export arrived unreadable",
+  decommissioned_silence: "Retired asset stopped sending (decoy)",
+};
+
+// Rendered only after the admin check, so its requests never run for other users.
+function DemoContent() {
+  const client = useQueryClient();
+  const info = useQuery({ queryKey: ["admin", "demo"], queryFn: api.admin.demo });
+  const [seed, setSeed] = useState("2026");
+  const [error, setError] = useState<string>();
+  const reset = useMutation({
+    mutationFn: () => api.admin.resetDemo(Number(seed) || 0, 90),
+    onSuccess: (data) => {
+      client.setQueryData(["admin", "demo"], data);
+      client.invalidateQueries({ queryKey: ["demo-status"] });
+      toast("Demo workspace rebuilt.");
+    },
+    onError: (e) => setError(e instanceof ApiError ? e.message : "The rebuild failed."),
+  });
+  const max = Math.max(1, ...(info.data?.scenarios.map((s) => s.count) ?? [1]));
+  return (
+    <div className="max-w-[900px]">
+      <h2 className="text-[18px] font-semibold">Simulated records and their answer key</h2>
+      <p className="mt-1.5 max-w-[68ch] text-[14.5px] leading-relaxed text-muted">
+        The seed simulator plants known weaknesses (and decoys that must not be flagged) in six fictional entities. This answer
+        key is visible only here. In phases 5 and 6 every detector is scored against it for precision and recall.
+      </p>
+      {info.isPending ? (
+        <div className="mt-6 space-y-2">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-8 w-full" />)}</div>
+      ) : info.data && (
+        <>
+          <dl className="mt-6 grid gap-4 sm:grid-cols-3">
+            {[["Status", info.data.ready ? "Ready" : "Not built"], ["Records", info.data.rows.toLocaleString("en-IN")], ["Records up to", info.data.period_end ?? "None"]].map(([k, v]) => (
+              <div key={k} className="rounded-[14px] border border-line bg-surface p-4"><dt className="text-[13px] text-muted">{k}</dt><dd className="m-0 mt-1 text-[20px] font-semibold">{v}</dd></div>
+            ))}
+          </dl>
+          <ul className="mt-6 space-y-2.5">
+            {info.data.scenarios.map((s) => (
+              <li key={`${s.kind}-${s.should_flag}`} className="grid items-center gap-3 sm:grid-cols-[1fr_200px_60px]">
+                <span className="text-[14px]">{KIND_TEXT[s.kind] ?? s.kind}{!s.should_flag && <span className="ml-2 text-[12.5px] text-muted">must not be flagged</span>}</span>
+                <span className="h-2 rounded-full bg-surface-2"><span className={`block h-full rounded-full ${s.should_flag ? "bg-accent" : "bg-muted"}`} style={{ width: `${(s.count / max) * 100}%` }} /></span>
+                <span className="text-right text-[14px]">{s.count}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <section className="mt-10 border-t border-line pt-8">
+        <h3 className="text-[16px] font-semibold">Rebuild</h3>
+        <p className="mt-1.5 text-[14px] text-muted">Deletes the demo records and generates them again up to today. Accounts and links stay. Takes about 10 seconds.</p>
+        <form className="mt-4 flex items-end gap-2" noValidate onSubmit={(e: FormEvent) => { e.preventDefault(); setError(undefined); reset.mutate(); }}>
+          <TextField label="Seed" inputMode="numeric" maxLength={9} value={seed} onChange={(e) => setSeed(e.target.value.replace(/\D/g, ""))} className="w-40" />
+          <Button type="submit" loading={reset.isPending} className="h-[46px]">Rebuild demo</Button>
+        </form>
+        <div className="mt-3 max-w-[480px]"><FormAlert message={error} /></div>
+      </section>
+    </div>
   );
 }

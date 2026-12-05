@@ -10,6 +10,7 @@ import { Logo } from "../SpectrumMark";
 import { ThemeToggle } from "../ThemeToggle";
 
 const SECTIONS = [
+  { id: "demo", label: "Live demo" },
   { id: "capabilities", label: "Capabilities" },
   { id: "how", label: "How it works" },
   { id: "modules", label: "Modules" },

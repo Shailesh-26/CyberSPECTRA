@@ -1,6 +1,6 @@
 import {
   Bot, Boxes, Building2, ChartNoAxesCombined, FileSearch, FileText, Gauge, Inbox, LayoutDashboard, ListChecks, LogOut,
-  Menu, Moon, PanelLeftClose, PanelLeftOpen, Radar, ScrollText, Search, ShieldCheck, Upload, UserRound, Users, Wallet,
+  FlaskConical, Menu, Moon, PanelLeftClose, Table2, PanelLeftOpen, Radar, ScrollText, Search, ShieldCheck, Upload, UserRound, Users, Wallet,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -23,11 +23,12 @@ type NavItem = { label: string; icon: LucideIcon; to?: string; phase?: string };
 const NAV: Record<Workspace, NavItem[]> = {
   entity: [
     { label: "Overview", icon: LayoutDashboard, to: "/app/entity" },
+    { label: "Records", icon: Table2, to: "/app/entity/records" },
+    { label: "Assets and coverage", icon: Boxes, to: "/app/entity/coverage" },
     { label: "Team", icon: Users, to: "/app/entity/team" },
     { label: "Submissions", icon: Upload, phase: "3" },
     { label: "Log Lens", icon: FileSearch, phase: "4" },
     { label: "Findings", icon: ListChecks, phase: "5" },
-    { label: "Assets and coverage", icon: Boxes, phase: "6" },
     { label: "Risk", icon: Gauge, phase: "8" },
     { label: "Investment planner", icon: Wallet, phase: "9" },
     { label: "Compliance", icon: ShieldCheck, phase: "10" },
@@ -47,6 +48,7 @@ const NAV: Record<Workspace, NavItem[]> = {
   ],
   admin: [
     { label: "Workspaces", icon: Users, to: "/app/admin" },
+    { label: "Demo workspace", icon: FlaskConical, to: "/app/admin/demo" },
     { label: "Audit log", icon: ScrollText, to: "/app/admin/audit" },
   ],
 };
@@ -257,7 +259,16 @@ export function AppShell({ me, workspace, title, children }: { me: Me; workspace
             <UserMenu me={me} subtitle={`${roleLabel}, ${subtitle}`} onLogout={() => setConfirmLogout(true)} />
           </div>
         </header>
-        <main key={title} className="enter px-4 py-8 sm:px-8 sm:py-10">{children}</main>
+        {me.user.is_demo && (
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-surface-2/60 px-4 py-2.5 text-[13.5px] sm:px-8">
+            <span className="flex items-center gap-2"><FlaskConical size={15} className="text-accent" aria-hidden /> You are in the read-only demo. Every record here is simulated.</span>
+            <NavLink to="/signup" onClick={(e) => { e.preventDefault(); logout.mutateAsync().finally(() => navigate("/signup")); }} className="font-medium underline decoration-accent decoration-2 underline-offset-4">Create your own workspace</NavLink>
+          </div>
+        )}
+        <motion.main key={title} className="px-4 py-8 sm:px-8 sm:py-10"
+          initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.2, 0.7, 0.1, 1] }}>
+          {children}
+        </motion.main>
       </div>
 
       <Dialog open={confirmLogout} onClose={() => setConfirmLogout(false)} title="Log out of CyberSPECTRA?">

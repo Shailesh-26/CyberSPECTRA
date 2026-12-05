@@ -1,11 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Copy, Link2 } from "lucide-react";
+import { Copy, Link2, Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type FormEvent } from "react";
 import { Navigate } from "react-router";
 
 import { AppShell } from "../components/AppShell";
 import { CapabilitySpectrum } from "../components/CapabilitySpectrum";
+import { Dialog } from "../components/Dialog";
+import { OrgOverview } from "../components/records/Overview";
+import { PortfolioTable } from "../components/records/Portfolio";
+import { ProvenanceBadge } from "../components/records/ProvenanceBadge";
 import { RequireWorkspace } from "../components/RequireWorkspace";
 import { Logo } from "../components/SpectrumMark";
 import { Button, FormAlert, Skeleton, TextField } from "../components/ui";
@@ -36,7 +40,7 @@ function SupervisorLinkCard({ me }: { me: Me }) {
     onSuccess: (r) => { toast(`Linked to ${r.organisation.name}.`); setCode(""); client.invalidateQueries({ queryKey: ["links", orgId] }); },
     onError: (e) => setError(e instanceof ApiError ? e.message : "Try again."),
   });
-  const isAdmin = membership.role === "entity_admin";
+  const isAdmin = membership.role === "entity_admin" && !me.user.is_demo;
   return (
     <section className="mt-12 border-t border-line pt-8" aria-labelledby="sup-h">
       <h3 id="sup-h" className="text-[15px] font-medium">Supervisors</h3>
@@ -69,29 +73,20 @@ export function EntityHome() {
       {(me) => {
         const membership = me.memberships.find((m) => m.organisation.kind === "entity")!;
         const org = membership.organisation;
+        const canManage = !me.user.is_demo && (membership.role === "entity_admin" || membership.role === "data_steward");
         return (
           <AppShell me={me} workspace="entity" title="Overview">
-            <div className="max-w-[1000px]">
-              <h2 className="text-[26px] leading-tight font-semibold" style={{ fontStretch: "115%" }}>
-                Welcome, {me.user.full_name.split(" ")[0]}
-              </h2>
-              <p className="mt-2 max-w-[62ch] text-[15.5px] leading-relaxed text-muted">
-                Your workspace for {org.name} is ready. The capability spectrum below fills in once your first SOC data
-                export has been analysed.
-              </p>
+            <div className="max-w-[1240px]">
+              <OrgOverview orgId={org.id} base="/app/entity" canManage={canManage} />
 
-              <section className="mt-10" aria-labelledby="spectrum-h">
-                <h3 id="spectrum-h" className="mb-4 text-[15px] font-medium">
-                  Capability spectrum
-                </h3>
-                <CapabilitySpectrum absorptionLines={[]} height="h-16 sm:h-20" />
-                <p className="mt-4 text-[14px] text-muted">No submissions analysed yet, so no gaps are shown.</p>
+              <section className="mt-12 border-t border-line pt-8" aria-labelledby="spectrum-h">
+                <h3 id="spectrum-h" className="mb-1 text-[15px] font-medium">Capability spectrum</h3>
+                <p className="mb-4 text-[14px] text-muted">Fills in when reviewed findings arrive (phase 5). Each dark line will be a confirmed gap.</p>
+                <CapabilitySpectrum absorptionLines={[]} height="h-14 sm:h-16" />
               </section>
 
               <section className="mt-12 border-t border-line pt-8" aria-labelledby="org-h">
-                <h3 id="org-h" className="text-[15px] font-medium">
-                  Organisation
-                </h3>
+                <h3 id="org-h" className="text-[15px] font-medium">Organisation</h3>
                 <dl className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   <Detail label="Name" value={org.name} />
                   <Detail label="Sector" value={labelOf(SECTORS, org.sector)} />
@@ -101,23 +96,45 @@ export function EntityHome() {
               </section>
 
               <SupervisorLinkCard me={me} />
-
-              <section className="mt-12 border-t border-line pt-8" aria-labelledby="next-h">
-                <h3 id="next-h" className="text-[15px] font-medium">
-                  What comes next
-                </h3>
-                <ol className="mt-4 list-decimal space-y-3 pl-5 text-[15px] leading-relaxed text-muted marker:text-faint">
-                  <li>Upload an alert or case export and map its fields (phase 3).</li>
-                  <li>Explore the data in Log Lens (phase 4).</li>
-                  <li>Review findings and record your critical assets and expected log sources (phases 5 and 6).</li>
-                  <li>See your exposure in rupees and plan fixes for your budget (phases 8 and 9).</li>
-                </ol>
-              </section>
+              <DatasetsCard orgId={org.id} canDelete={!me.user.is_demo && membership.role === "entity_admin"} />
             </div>
           </AppShell>
         );
       }}
     </RequireWorkspace>
+  );
+}
+
+function DatasetsCard({ orgId, canDelete }: { orgId: string; canDelete: boolean }) {
+  const client = useQueryClient();
+  const datasets = useQuery({ queryKey: ["datasets", orgId], queryFn: () => api.records.datasets(orgId) });
+  const [confirm, setConfirm] = useState<string | null>(null);
+  const remove = useMutation({
+    mutationFn: (id: string) => api.records.deleteDataset(orgId, id),
+    onSuccess: () => { setConfirm(null); toast("Dataset removed with every record in it."); client.invalidateQueries({ predicate: (q) => q.queryKey.includes(orgId) }); },
+  });
+  if (!datasets.data?.length) return null;
+  return (
+    <section className="mt-12 border-t border-line pt-8" aria-labelledby="data-h">
+      <h3 id="data-h" className="text-[15px] font-medium">Datasets</h3>
+      <ul className="mt-4 space-y-2">
+        {datasets.data.map((d) => (
+          <li key={d.id} className="flex flex-wrap items-center gap-3 rounded-[14px] border border-line bg-surface px-4 py-3">
+            <ProvenanceBadge provenance={d.provenance} />
+            <span className="flex-1 text-[14.5px] font-medium">{d.name}</span>
+            <span className="text-[13px] text-muted">{Object.values(d.row_counts).reduce((a, b) => a + b, 0).toLocaleString("en-IN")} rows</span>
+            {canDelete && <Button variant="ghost" onClick={() => setConfirm(d.id)}><Trash2 size={15} aria-hidden /> Remove</Button>}
+          </li>
+        ))}
+      </ul>
+      <Dialog open={confirm !== null} onClose={() => setConfirm(null)} title="Remove this dataset?">
+        <p className="text-[15px] leading-relaxed text-muted">Every alert, case, event and coverage record in it is deleted. This cannot be undone.</p>
+        <div className="mt-6 flex justify-end gap-2">
+          <Button variant="secondary" onClick={() => setConfirm(null)}>Keep it</Button>
+          <Button loading={remove.isPending} onClick={() => confirm && remove.mutate(confirm)} className="!bg-fault !text-white hover:opacity-90"><Trash2 size={15} aria-hidden /> Remove dataset</Button>
+        </div>
+      </Dialog>
+    </section>
   );
 }
 
@@ -128,29 +145,32 @@ export function SupervisorHome() {
         const membership = me.memberships.find((m) => m.organisation.kind === "supervisor")!;
         return (
           <AppShell me={me} workspace="supervisor" title="Overview">
-            <div className="max-w-[1000px]">
-              <h2 className="text-[26px] leading-tight font-semibold" style={{ fontStretch: "115%" }}>
-                {membership.organisation.name}
-              </h2>
-              <p className="mt-2 max-w-[62ch] text-[15.5px] leading-relaxed text-muted">
-                Signed in as {ROLE_LABEL[membership.role].toLowerCase()}. Entities you supervise will appear here, ranked by
-                the evidence of weakness in their submissions.
+            <div className="max-w-[1240px]">
+              <h2 className="text-[26px] leading-tight font-semibold" style={{ fontStretch: "115%" }}>{membership.organisation.name}</h2>
+              <p className="mt-2 mb-7 max-w-[70ch] text-[15.5px] leading-relaxed text-muted">
+                Signed in as {ROLE_LABEL[membership.role].toLowerCase()}. Your linked entities side by side. Open one to see its
+                dashboard, records and coverage. Ranking by reviewed findings follows in phase 7.
               </p>
-
-              <section className="mt-10 rounded-[12px] border border-dashed border-line px-6 py-10" aria-labelledby="empty-h">
-                <h3 id="empty-h" className="text-[17px] font-semibold">
-                  No entities linked yet
-                </h3>
-                <p className="mt-2 max-w-[58ch] text-[15px] leading-relaxed text-muted">
-                  Open Entities in the sidebar to create a link code for an entity. Their findings, peer comparison and
-                  review queue follow in phases 5 to 7.
-                </p>
-              </section>
+              <PortfolioTable orgId={membership.organisation.id} />
+              <EmptyPortfolio orgId={membership.organisation.id} />
             </div>
           </AppShell>
         );
       }}
     </RequireWorkspace>
+  );
+}
+
+function EmptyPortfolio({ orgId }: { orgId: string }) {
+  const portfolio = useQuery({ queryKey: ["portfolio", orgId], queryFn: () => api.records.portfolio(orgId) });
+  if (!portfolio.data || portfolio.data.entities.length) return null;
+  return (
+    <section className="rounded-[18px] border border-dashed border-line px-6 py-10" aria-labelledby="empty-h">
+      <h3 id="empty-h" className="text-[17px] font-semibold">No entities linked yet</h3>
+      <p className="mt-2 max-w-[58ch] text-[15px] leading-relaxed text-muted">
+        Open Entities in the sidebar to create a link code for an entity. Once linked, its records appear here.
+      </p>
+    </section>
   );
 }
 
@@ -161,7 +181,7 @@ function EntitiesContent({ me }: { me: Me }) {
   const links = useQuery({ queryKey: ["links", orgId], queryFn: () => api.org.links(orgId) });
   const [code, setCode] = useState<{ code: string; expires_at: string }>();
   const create = useMutation({ mutationFn: () => api.org.linkCode(orgId), onSuccess: (r) => { setCode(r); toast("Link code created."); } });
-  const lead = membership.role === "lead_examiner";
+  const lead = membership.role === "lead_examiner" && !me.user.is_demo;
   return (
     <div className="grid max-w-[1100px] gap-10 xl:grid-cols-[1fr_360px]">
       <section aria-labelledby="ent-h">

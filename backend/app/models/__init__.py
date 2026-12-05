@@ -12,8 +12,34 @@ from app.models.accounts import (
     User,
 )
 from app.models.audit import AuditEvent
+from app.models.soc import (
+    Alert,
+    Analyst,
+    Asset,
+    Case,
+    CaseEvent,
+    CoverageExpectation,
+    Dataset,
+    EscalationPolicy,
+    LogSource,
+    LogSourceDay,
+    SeedScenario,
+    Submission,
+)
 
 __all__ = [
+    "Alert",
+    "Analyst",
+    "Asset",
+    "Case",
+    "CaseEvent",
+    "CoverageExpectation",
+    "Dataset",
+    "EscalationPolicy",
+    "LogSource",
+    "LogSourceDay",
+    "SeedScenario",
+    "Submission",
     "AuditEvent",
     "AuthSession",
     "Invitation",

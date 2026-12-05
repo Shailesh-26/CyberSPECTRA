@@ -24,6 +24,8 @@ if TEST_URL:
     get_settings.cache_clear()
 
 TABLES = (
+    "seed_scenarios, case_events, alerts, cases, escalation_policies, analysts, log_source_days, "
+    "coverage_expectations, log_sources, assets, submissions, datasets, "
     "audit_events, auth_sessions, memberships, mfa_recovery_codes, mfa_challenges, password_reset_tokens, "
     "invitations, supervision_links, users, organisations"
 )
