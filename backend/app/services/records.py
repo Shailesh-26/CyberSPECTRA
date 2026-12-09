@@ -14,8 +14,16 @@ SEVERITY = {1: "low", 2: "medium", 3: "high", 4: "critical"}
 
 
 def window(db: Session, org_id: uuid.UUID) -> tuple[date, date] | None:
+    # An uploaded asset inventory describes the present, not a period of activity, so it does not stretch the window.
     row = db.execute(
-        text("SELECT min(period_start), max(period_end) FROM datasets WHERE organisation_id = :o"), {"o": org_id}
+        text(
+            """
+            SELECT min(period_start), max(period_end) FROM datasets d
+            WHERE organisation_id = :o AND NOT EXISTS (
+              SELECT 1 FROM uploads u WHERE u.dataset_id = d.id AND u.export_kind = 'asset_inventory')
+            """
+        ),
+        {"o": org_id},
     ).one()
     return (row[0], row[1]) if row[0] else None
 
@@ -180,16 +188,39 @@ def tactics(db: Session, org_id: uuid.UUID) -> list[dict]:
 
 
 def submissions(db: Session, org_id: uuid.UUID) -> list[dict]:
+    """The monthly manifest: for every month with any data, each expected export is received, unreadable or missing.
+
+    Several datasets can cover the same month (for example two uploads), so their rows are combined here.
+    """
     rows = db.execute(
         text(
             """
-            SELECT period, export_kind, status, row_count, received_at
-            FROM submissions WHERE organisation_id = :o ORDER BY period, export_kind
+            SELECT period, export_kind,
+                   CASE WHEN bool_or(status = 'received') THEN 'received'
+                        WHEN bool_or(status = 'failed_parse') THEN 'failed_parse' ELSE 'missing' END AS status,
+                   sum(row_count) FILTER (WHERE status = 'received') AS row_count,
+                   max(received_at) AS received_at
+            FROM submissions WHERE organisation_id = :o GROUP BY 1, 2
             """
         ),
         {"o": org_id},
-    ).mappings()
-    return [dict(r) for r in rows]
+    ).mappings().all()
+    found = {(r["period"], r["export_kind"]): dict(r) for r in rows}
+    activity = {r["period"] for r in rows if r["export_kind"] != "asset_inventory"}
+    inventories = sorted((r["period"], r) for r in rows if r["export_kind"] == "asset_inventory" and r["status"] == "received")
+    out = []
+    for month in sorted(activity or {r["period"] for r in rows}):
+        for kind in ("alerts", "cases", "case_events", "asset_inventory", "log_source_health"):
+            row = found.get((month, kind))
+            if row is None and kind == "asset_inventory":
+                # An inventory stays valid until a newer one arrives, so it also covers later months.
+                earlier = [r for period, r in inventories if period <= month] or [r for _, r in inventories]
+                if earlier:
+                    row = {**earlier[-1], "period": month}
+            row = row or {"period": month, "export_kind": kind, "status": "missing", "row_count": 0, "received_at": None}
+            row["row_count"] = row["row_count"] or 0
+            out.append(row)
+    return out
 
 
 def coverage(db: Session, org_id: uuid.UUID, days: int = 30) -> dict:

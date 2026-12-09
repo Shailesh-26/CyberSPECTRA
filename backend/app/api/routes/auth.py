@@ -250,7 +250,14 @@ def logout(request: Request, response: Response, db: DB, session: CurrentSession
 def session_status(request: Request, db: DB) -> SessionOut:
     # The website calls this on every page load; answering 200 keeps the browser console clean for visitors.
     session = find_session(db, request.cookies.get(SESSION_COOKIE))
-    return SessionOut(me=me_payload(db, session.user) if session else None)
+    return SessionOut(me=me_payload(db, session.user) if session else None,
+                      idle_timeout_minutes=get_settings().session_idle_minutes)
+
+
+@router.get("/heartbeat", response_model=MessageOut, summary="Keeps an active session alive (the website calls it while you work)")
+def heartbeat(_: SessionUser) -> MessageOut:
+    # Finding the session already refreshed its last-seen time; nothing else to do.
+    return MessageOut(detail="ok")
 
 
 @router.get("/me", response_model=MeOut, summary="The logged-in user and their workspaces")

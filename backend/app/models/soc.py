@@ -147,8 +147,8 @@ class Analyst(Base):
     organisation_id: Mapped[uuid.UUID] = org_fk()
     dataset_id: Mapped[uuid.UUID] = dataset_fk()
     handle: Mapped[str] = mapped_column(String(20))
-    tier: Mapped[int] = mapped_column(SmallInteger)  # 1, 2, 3
-    shift: Mapped[str] = mapped_column(String(10))  # day, evening, night
+    tier: Mapped[int | None] = mapped_column(SmallInteger)  # 1, 2, 3 (unknown for uploaded data)
+    shift: Mapped[str | None] = mapped_column(String(10))  # day, evening, night (unknown for uploaded data)
 
 
 class EscalationPolicy(Base):
@@ -197,6 +197,7 @@ class Alert(Base):
     __table_args__ = (
         Index("ix_alerts_org_detected", "organisation_id", "detected_at"),
         Index("ix_alerts_case", "case_id"),
+        Index("ix_alerts_case_ref", "organisation_id", "case_ref"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
@@ -212,6 +213,8 @@ class Alert(Base):
     asset_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("assets.id", ondelete="SET NULL"))
     log_source_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("log_sources.id", ondelete="SET NULL"))
     case_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("cases.id", ondelete="SET NULL"))
+    # The case ID as written in an uploaded file, so alerts can be linked when the cases arrive later.
+    case_ref: Mapped[str | None] = mapped_column(String(40))
 
 
 class CaseEvent(Base):
@@ -265,3 +268,41 @@ RLS_TABLES = (
     "case_events",
     "seed_scenarios",
 )
+
+
+class Upload(Base):
+    """One uploaded file: where it is stored, what was detected, the field mapping, and what the import did.
+
+    The file itself lives under UPLOAD_DIR with a random name; only the cleaned original name is kept here.
+    Each successful import creates its own dataset, so one import can be removed without touching others.
+    """
+
+    __tablename__ = "uploads"
+    __table_args__ = (UniqueConstraint("organisation_id", "idempotency_key", name="uq_upload_idempotency"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    organisation_id: Mapped[uuid.UUID] = org_fk()
+    uploaded_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    original_name: Mapped[str] = mapped_column(String(200))
+    stored_name: Mapped[str] = mapped_column(String(80))
+    size_bytes: Mapped[int] = mapped_column(BigInteger)
+    sha256: Mapped[str] = mapped_column(String(64), index=True)
+    idempotency_key: Mapped[str | None] = mapped_column(String(80))
+    detected_format: Mapped[str] = mapped_column(String(20))  # csv, tsv, json, jsonl, parquet
+    encoding: Mapped[str | None] = mapped_column(String(20))
+    export_kind: Mapped[str | None] = mapped_column(String(30))
+    provenance: Mapped[str | None] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(20))  # profiled, importing, imported, failed, removed
+    row_count: Mapped[int] = mapped_column(Integer, default=0)
+    profile: Mapped[dict] = mapped_column(JSONType, default=dict)
+    mapping: Mapped[dict] = mapped_column(JSONType, default=dict)
+    result: Mapped[dict] = mapped_column(JSONType, default=dict)
+    progress: Mapped[int] = mapped_column(SmallInteger, default=0)
+    dataset_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("datasets.id", ondelete="SET NULL"))
+    error: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    imported_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+RLS_TABLES = (*RLS_TABLES, "uploads")

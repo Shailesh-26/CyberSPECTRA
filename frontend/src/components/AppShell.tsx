@@ -12,21 +12,20 @@ import { ROLE_LABEL, type Workspace } from "../lib/roles";
 import { useLogout } from "../lib/session";
 import { currentTheme, switchThemeFrom } from "../lib/theme";
 import { CommandMenu, type Command } from "./CommandMenu";
-import { Dialog } from "./Dialog";
+import { IdleGuard, LogoutDialog } from "./SessionDialogs";
 import { Logo, SpectrumMark } from "./SpectrumMark";
 import { ThemeToggle } from "./ThemeToggle";
 import { Tooltip } from "./Tooltip";
-import { Button } from "./ui";
 
 type NavItem = { label: string; icon: LucideIcon; to?: string; phase?: string };
 
 const NAV: Record<Workspace, NavItem[]> = {
   entity: [
     { label: "Overview", icon: LayoutDashboard, to: "/app/entity" },
+    { label: "Submissions", icon: Upload, to: "/app/entity/submissions" },
     { label: "Records", icon: Table2, to: "/app/entity/records" },
     { label: "Assets and coverage", icon: Boxes, to: "/app/entity/coverage" },
     { label: "Team", icon: Users, to: "/app/entity/team" },
-    { label: "Submissions", icon: Upload, phase: "3" },
     { label: "Log Lens", icon: FileSearch, phase: "4" },
     { label: "Findings", icon: ListChecks, phase: "5" },
     { label: "Risk", icon: Gauge, phase: "8" },
@@ -271,17 +270,8 @@ export function AppShell({ me, workspace, title, children }: { me: Me; workspace
         </motion.main>
       </div>
 
-      <Dialog open={confirmLogout} onClose={() => setConfirmLogout(false)} title="Log out of CyberSPECTRA?">
-        <p className="text-[15px] leading-relaxed text-muted">
-          You will need your password{me.user.mfa_enabled ? " and your authenticator code" : ""} to come back. Other open tabs will be logged out too.
-        </p>
-        <div className="mt-6 flex justify-end gap-2">
-          <Button variant="secondary" onClick={() => setConfirmLogout(false)}>Stay logged in</Button>
-          <Button loading={logout.isPending} onClick={() => logout.mutate()} className="!bg-fault !text-white hover:opacity-90">
-            <LogOut size={16} aria-hidden /> Log out
-          </Button>
-        </div>
-      </Dialog>
+      <LogoutDialog open={confirmLogout} onClose={() => setConfirmLogout(false)} me={me} subtitle={subtitle} roleLabel={roleLabel} />
+      <IdleGuard />
       <CommandMenu open={commands} onClose={() => setCommands(false)} commands={commandList} />
     </div>
   );

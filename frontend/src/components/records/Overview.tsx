@@ -31,25 +31,37 @@ export function Panel({ title, note, children, className = "", action }: { title
   );
 }
 
-function Kpi({ icon: Icon, label, value, format, note, children, index }: {
-  icon: LucideIcon; label: string; value: number; format?: (n: number) => string; note: React.ReactNode; children?: React.ReactNode; index: number;
+function Kpi({ icon: Icon, label, value, format, note, children, index, to, hint }: {
+  icon: LucideIcon; label: string; value: number; format?: (n: number) => string; note: React.ReactNode; children?: React.ReactNode;
+  index: number; to: string; hint: string;
 }) {
+  // The border lights up where the pointer is (a spotlight), and the whole tile opens the matching records.
+  const track = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
   return (
-    <motion.div
-      className="group relative overflow-hidden rounded-[18px] border border-line bg-surface p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-muted/50"
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.06, ease: [0.2, 0.7, 0.1, 1] }}
-    >
-      <div className="flex items-center gap-2 text-[13px] text-muted">
-        <Icon size={16} strokeWidth={1.9} className="text-accent" aria-hidden />
-        {label}
-      </div>
-      <p className="mt-3 text-[30px] leading-none font-semibold tracking-tight" style={{ fontStretch: "112%" }}>
-        <AnimatedNumber value={value} format={format} />
-      </p>
-      <div className="mt-2 text-[13px] leading-snug text-muted">{note}</div>
-      {children}
+    <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: index * 0.06, ease: [0.2, 0.7, 0.1, 1] }}>
+      <Link
+        to={to}
+        onPointerMove={track}
+        aria-label={`${label}: ${hint}`}
+        className="spotlight group relative block h-full overflow-hidden rounded-[18px] border border-line bg-surface p-5 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/5 active:scale-[0.99]"
+      >
+        <div className="flex items-center gap-2 text-[13px] text-muted">
+          <Icon size={16} strokeWidth={1.9} className="text-accent" aria-hidden />
+          <span className="flex-1">{label}</span>
+          <span className="flex items-center gap-1 text-[12px] opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100 -translate-x-1">
+            {hint} <ArrowUpRight size={14} aria-hidden />
+          </span>
+        </div>
+        <p className="mt-3 text-[30px] leading-none font-semibold tracking-tight" style={{ fontStretch: "112%" }}>
+          <AnimatedNumber value={value} format={format} />
+        </p>
+        <div className="mt-2 text-[13px] leading-snug text-muted">{note}</div>
+        {children}
+      </Link>
     </motion.div>
   );
 }
@@ -152,20 +164,23 @@ function OverviewBody({ o, base, heading }: { o: Overview; base: string; heading
             <h2 className="text-[26px] leading-tight font-semibold" style={{ fontStretch: "115%" }}>{o.organisation.name}</h2>
             <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-muted">
               <CalendarClock size={15} aria-hidden /> {day(o.window_start!)} to {day(o.window_end!)}
-              {o.datasets.map((d) => <ProvenanceBadge key={d.id} provenance={d.provenance} />)}
+              {[...new Set(o.datasets.map((d) => d.provenance))].map((p) => <ProvenanceBadge key={p} provenance={p} />)}
+              {o.datasets.length > 1 && <span className="text-[13px] text-faint">from {o.datasets.length} datasets</span>}
             </p>
           </div>
         </motion.div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi index={0} icon={BellRing} label="Alerts" value={i.alerts} note={`${num(Math.round(i.alerts / Math.max(1, o.daily.length)))} a day on average`}>
+        <Kpi index={0} icon={BellRing} label="Alerts" value={i.alerts} to={`${base}/records?tab=alerts`} hint="Browse alerts" note={`${num(Math.round(i.alerts / Math.max(1, o.daily.length)))} a day on average`}>
           <Sparkline values={last30} className="absolute right-4 bottom-5 opacity-80" width={96} height={28} />
         </Kpi>
-        <Kpi index={1} icon={FolderKanban} label="Cases" value={i.cases} note={<><span className="font-medium text-text">{num(i.open_cases)}</span> still open</>} />
+        <Kpi index={1} icon={FolderKanban} label="Cases" value={i.cases} to={`${base}/records`} hint="Browse cases" note={<><span className="font-medium text-text">{num(i.open_cases)}</span> still open</>} />
         <Kpi index={2} icon={Clock3} label="Median time to triage" value={i.median_triage_minutes ?? 0} format={(n) => minutes(n)}
+          to={`${base}/records?flag=late_triage`} hint="See late ones"
           note={<>1 in 10 waited over <span className="font-medium text-text">{minutes(i.p90_triage_minutes)}</span></>} />
         <Kpi index={3} icon={ShieldAlert} label="Escalations skipped" value={i.qualifying_without_escalation}
+          to={`${base}/records?flag=missed_escalation`} hint="See them"
           note={<>of <span className="font-medium text-text">{num(i.qualifying)}</span> cases that needed one</>} />
       </div>
 

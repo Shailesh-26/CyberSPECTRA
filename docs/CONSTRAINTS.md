@@ -5,8 +5,8 @@ Items not in the file but needed for this project are added under "Added by buil
 
 Status key: **Done** (with phase) | **Planned** (phase) | **Adapted** (applies in a changed form) | **N/A** (reason given)
 
-Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2 MFA, reset, invitations, links, sessions, CI, UI makeover | 2 Schema, RLS, seed simulator, demo, UI/UX overhaul |
-3 Universal upload | 4 Log Lens | 5 Execution gaps, evidence explorer | 6 Negative space, benchmarking, anomaly ML |
+Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2 MFA, reset, invitations, links, sessions, CI, UI makeover | 2 Schema, RLS, seed simulator, demo, UI/UX overhaul | 3 Universal upload, idle timeout |
+4 Log Lens | 5 Execution gaps, evidence explorer | 6 Negative space, benchmarking, anomaly ML |
 7 Review, audit trail, risk ranking | 8 Risk engine (FAIR) | 9 Optimiser, what-if, ROSI |
 10 Framework mapping, reports | 11 RAG assistant | 12 Offline package, deployment, full audit, evaluation
 
@@ -15,17 +15,17 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Situation | How it is handled | Status |
 | --- | --- | --- |
 | Search with a typo | Fuzzy matching (PostgreSQL pg_trgm similarity) | Planned 5 (records search is exact substring for now) |
-| Search with an emoji or another language | Unicode NFC normalisation, UTF-8 everywhere, no crash; results simply match or not | Done 1.1 (forms); Done 2 (records search) |
+| Search with an emoji or another language | Unicode NFC normalisation, UTF-8 everywhere, no crash; results simply match or not | Done 1.1 (forms); Done 2 (records search); Done 3 (uploads in UTF-16 or Windows-1252 converted to UTF-8) |
 | Empty search or form field | Server-side validation with a clear message; empty search shows the default list | Done 1.1 (forms); Done 2 (records search) |
 | Pasting a whole paragraph | Max lengths on every field, enforced on the server | Done 1.1 |
 | Trailing or leading spaces | Trimmed on the server before saving or searching | Done 1.1 |
-| Double tap on a button | Button disabled while a request runs, plus idempotency keys on create/submit endpoints | Done 1.1 (disable + unique email); idempotency keys Planned 3 |
+| Double tap on a button | Button disabled while a request runs, plus idempotency keys on create/submit endpoints | Done 1.1 (disable + unique email); Done 3 (Idempotency-Key on uploads; import start row-locked so two clicks cannot start two imports) |
 | Very long username | Length limit on the server; long names truncate in the UI with the full name on hover | Done 1.1 |
-| File larger than allowed | Size checked in the browser and again on the server (streamed, rejected early) | Planned 3 |
+| File larger than allowed | Size checked in the browser and again on the server (streamed, rejected early) | Done 3 (50 MB, 500,000 rows, 200 columns; tested) |
 | Dashes in a phone number | Adapted: phone is optional; if collected, normalised with the country code (libphonenumber) | Planned 1 |
 | App open in two tabs | Session shared through the cookie; logout in one tab logs out the other (BroadcastChannel); edits use version checks | Done 1.1 (logout sync); version checks Planned 7 |
 | Delete account, sign up again at once | Soft delete; email released for reuse; old data stays unreachable | Planned 1 |
-| Negative age, future birthday or dates | Server-side range checks on every date and number (e.g. a submission period cannot be in the future) | Done 2 (database CHECK constraints: periods, severities, counts, closed after opened; days 14 to 120); uploads Planned 3 |
+| Negative age, future birthday or dates | Server-side range checks on every date and number (e.g. a submission period cannot be in the future) | Done 2 (database CHECK constraints); Done 3 (uploaded dates before 2000 or in the future, negative counts and closures before opening are rejected per row with a reason) |
 | Tapping before the page loads | Actions disabled until data is ready; skeleton loaders | Done 1.1; Done 2 (skeleton shaped like the content on every data view; DEV_LATENCY_MS to see them) |
 
 ## 2. Security attacks and protections
@@ -41,10 +41,10 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | MFA / 2FA | TOTP (RFC 6238, verified against official test vectors) with 8 single-use recovery codes; secrets encrypted at rest; codes cannot be replayed; mandatory for supervisors and admins | Done 1.2 |
 | SQL injection | SQLAlchemy parameterised queries only; no string-built SQL; DuckDB queries parameterised | Done 2 (records search tested with SQL and LIKE wildcards: treated as text); checked every phase |
 | XSS | React escaping, no raw HTML rendering, Content Security Policy, sanitised file names and log content | Done 1.2 (escaping, CSP); logs Planned 4 |
-| Malicious file uploads | Allow-list of types, content sniffing (not just extension), size limits, random stored names, never executed, zip-bomb and row limits, CSV formula-injection protection on export | Planned 3 |
+| Malicious file uploads | Allow-list of types, content sniffing (not just extension), size limits, random stored names, never executed, zip-bomb and row limits, CSV formula-injection protection on export | Done 3 (content sniffing refuses programs, archives, PDFs, Office, images, binary and XML; random names outside the website; DuckDB sandboxed to the folder with no network or extensions and locked settings; hostile column names only ever quoted identifiers; formula-like cells flagged, escaping on export Planned 10) |
 | .env leaked from GitHub | .env in .gitignore; gitleaks scans the full history on every push (GitHub Actions) | Done 1.2 |
 | Forged JWT | Adapted: no JWT at all. Random 256-bit session tokens, stored hashed, revocable, in an HttpOnly cookie (not localStorage) | Done 1.1 |
-| Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Done 1.1 (login, sign-up); Done 2 (demo login, sample data, demo rebuild, page size max 100); upload and assistant later |
+| Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Done 1.1 (login, sign-up); Done 2 (demo login, sample data, demo rebuild, page size max 100); Done 3 (30 uploads an hour per organisation, 50 MB, 500,000 rows); assistant Planned 11 |
 | RLS bypass | RLS enabled and FORCED (applies to the table owner too); the app must connect as a non-superuser (superusers always bypass); CI creates a normal user; tests prove no rows without a scope, no rows of another organisation even when asked by ID, and no writes into another organisation; scope set per transaction so it cannot leak through pooled connections | Done 2 |
 | Predicting a password reset token | 256-bit random token, stored hashed, single use, expires in 15 minutes, older links cancelled, token kept after # so it never reaches logs | Done 1.2 |
 | Brute force, account lockout | Temporary lockout after 5 failures, per-email and per-IP limits, logged in the audit log | Done 1.1 |
@@ -56,17 +56,17 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Debug mode off in production | API docs and stack traces off when ENVIRONMENT=production | Done 0 |
 | SSRF | No user-supplied URLs are fetched; threat-feed URLs are fixed in configuration | Planned 8 |
 | Open redirects | Redirects only to internal paths | Done 1.1 (login return path must start with /app) |
-| Path traversal | Uploaded files saved under generated names; user paths never joined into file paths | Planned 3 |
+| Path traversal | Uploaded files saved under generated names; user paths never joined into file paths | Done 3 (tested with ../../etc/passwd as a file name; DuckDB refuses paths outside the folder) |
 | Command injection | No shell commands built from user input | Planned all |
 | Hashing vs encryption, salting | Passwords hashed with Argon2id (salted automatically); session tokens SHA-256 hashed | Done 1.1 |
-| Encryption in transit / at rest | TLS in transit; MFA secrets encrypted at rest (Fernet); managed database encryption; pseudonymised analyst names and IPs on ingest | Done 1.2 (MFA secrets); rest Planned 3, 12 |
-| Audit logs | Append-only (database trigger), hash-chained log of logins, sign-ups and admin actions; chain verification page | Done 1.1; uploads and decisions added later |
+| Encryption in transit / at rest | TLS in transit; MFA secrets encrypted at rest (Fernet); managed database encryption; pseudonymised analyst names and IPs on ingest | Done 1.2 (MFA secrets); Done 3 (analyst names become keyed pseudonyms, emails and IPv4 addresses removed from notes); TLS Planned 12 |
+| Audit logs | Append-only (database trigger), hash-chained log of logins, sign-ups and admin actions; chain verification page | Done 1.1; Done 3 (upload received, imported, removed); decisions Planned 7 |
 | Log and monitor suspicious activity | Failed logins, lockouts and unknown-email attempts logged and shown to admins | Done 1.1 (basic) |
 | Webhook signature verification | N/A: no incoming webhooks planned | N/A |
 | Default credentials | No default accounts; the first admin is created by a one-time script with a strong password | Done 1.1 |
 | Dependency vulnerabilities | npm audit and pip-audit in CI on every push; Dependabot weekly | Done 1.2 (both clean) |
 | Clean production logs | Structured JSON logs without passwords, tokens or bodies | Done 1.1 |
-| Data privacy (GDPR / DPDP Act 2023) | Data minimisation, pseudonymisation, export and delete for own account | Planned 3, 12 |
+| Data privacy (GDPR / DPDP Act 2023) | Data minimisation, pseudonymisation, export and delete for own account | Done 3 (pseudonymisation and redaction on ingest; every upload deletable with all its records); account export and deletion Planned 12 |
 | Magic links, passkeys, SSO | Not in the core scope; considered for the future roadmap | N/A (future) |
 | Penetration test | OWASP ZAP scan and a manual checklist of every item above | Planned 12 |
 
@@ -98,8 +98,8 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Database migrations (Alembic), indexing, normalisation, soft deletes | Done 1.1 (accounts); Done 2 (12 SOC tables, indexes on organisation and time, unique and CHECK constraints) |
 | Race conditions, concurrency control, optimistic locking (version column), pessimistic locking (SELECT FOR UPDATE on review decisions), two users editing one finding | Done 1.2 (sign-ups, invitations and link codes locked with SELECT FOR UPDATE, MFA challenge locked); review locking Planned 7 |
 | Pagination, selecting only needed columns, fixing N+1 queries | Done 1.1 (admin list); Done 2 (cases and alerts paginated server-side, joins instead of per-row queries) |
-| Background jobs (analysis runs off the request path), progress shown to the user | Planned 3, 5 |
-| Idempotency keys | Planned 3 |
+| Background jobs (analysis runs off the request path), progress shown to the user | Done 3 (imports run in the background with saved progress; interrupted imports marked failed); analyses Planned 5 |
+| Idempotency keys | Done 3 (uploads) |
 | Caching and cache invalidation (in-process first; Redis only if measurements show a need) | Planned 6 |
 | Exponential backoff, retries, circuit breaker for threat feeds and the online AI model | Planned 8, 11 |
 | Streaming AI responses token by token | Planned 11 |
@@ -126,7 +126,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Self-hosted fonts, limited weights | Done 0 (Mona Sans bundled) |
 | Skeleton loading screens | Done 1.1; Done 2 (every data view, shaped like its content) |
 | Prevent duplicate API calls, debounce search | Done 1.1 (shared query cache, no 4xx retries); Done 2 (300 ms search debounce, previous page kept while the next loads) |
-| Optimistic updates, undo toasts | Done 1.2 (device logout is optimistic; undo toast in the findings demo) |
+| Optimistic updates, undo toasts | Done 1.2; Done 3 (toasts pause on hover, show a countdown, swipe away) |
 | Stale-while-revalidate data fetching | Done 1.1 (TanStack Query) |
 | Split JavaScript by page, lazy-load below-the-fold content | Done 1.1 (each page loads its own code) |
 | Virtualise long lists (alerts tables with thousands of rows) | Planned 4, 5 |
@@ -182,6 +182,12 @@ Two examiners opening the same finding: each finding has a version number; savin
 
 ## Added by builder
 
+- Idle sessions end after 15 minutes without activity (SESSION_IDLE_MINUTES), enforced by the server, with a
+  2-minute warning in the website; activity in any tab counts; "log out my other devices" in the logout dialog.
+  OWASP suggests 15 to 30 minutes for most applications and 2 to 5 for high-value ones; 15 balances examiners
+  reading long cases against unattended screens. Done 3
+- Each import is one transaction and one dataset: it lands completely or not at all, and can be removed alone. Done 3
+
 - Demo accounts are read-only, enforced on the server for every route (only logout may write); no usable
   password; no password-reset emails; MFA exempt because they can change nothing. Done 2
 - Platform admins cannot read any organisation's SOC records (least privilege); they see only the demo answer
@@ -193,7 +199,8 @@ Two examiners opening the same finding: each finding has a version number; savin
 - Creating sample data is serialised per organisation (advisory lock), so a double click cannot create two. Done 2
 
 - CSV formula injection when exporting findings to CSV (cells starting with =, +, -, @ are escaped). Planned 10
-- Upload row and column limits plus parsing timeouts, so a hostile log file cannot exhaust memory. Planned 3
+- Upload row and column limits plus a memory cap on the file reader, so a hostile log file cannot exhaust memory.
+  Done 3 (500,000 rows, 200 columns, 1 MB per JSON record, DuckDB limited to 512 MB and 2 threads)
 - Peer benchmarks shown to entities only as aggregates with a minimum group size, so no single peer can be
   identified. Planned 6
 - The AI assistant answers only from retrieved, permission-filtered documents (no cross-organisation leakage),

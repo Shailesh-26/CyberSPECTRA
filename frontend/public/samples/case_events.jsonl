@@ -1,0 +1,815 @@
+{"number": "CS-00001", "sys_updated_on": 1793523364, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Credential dumping tool signature"}
+{"number": "CS-00001", "sys_updated_on": 1793523454, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00001", "sys_updated_on": 1793524423, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00001", "sys_updated_on": 1793528300, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00001", "sys_updated_on": 1793531404, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00002", "sys_updated_on": 1793536656, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Registry run key added"}
+{"number": "CS-00002", "sys_updated_on": 1793536892, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00002", "sys_updated_on": 1793536942, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00002", "sys_updated_on": 1793537514, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00002", "sys_updated_on": 1793541651, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-DB-01."}
+{"number": "CS-00002", "sys_updated_on": 1793570602, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00003", "sys_updated_on": 1793543343, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Connection to known C2 address"}
+{"number": "CS-00003", "sys_updated_on": 1793543380, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00003", "sys_updated_on": 1793553565, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00003", "sys_updated_on": 1793557460, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00003", "sys_updated_on": 1793580923, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as benign positive."}
+{"number": "CS-00004", "sys_updated_on": 1793550720, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Bulk LDAP enumeration"}
+{"number": "CS-00004", "sys_updated_on": 1793550806, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00004", "sys_updated_on": 1793550975, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00004", "sys_updated_on": 1793554677, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00004", "sys_updated_on": 1793584905, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00005", "sys_updated_on": 1793551664, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Connection to known C2 address"}
+{"number": "CS-00005", "sys_updated_on": 1793551695, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00005", "sys_updated_on": 1793552045, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00005", "sys_updated_on": 1793553281, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00005", "sys_updated_on": 1793556214, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00005", "sys_updated_on": 1793569324, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00006", "sys_updated_on": 1793598148, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Kerberoasting pattern"}
+{"number": "CS-00006", "sys_updated_on": 1793598244, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00006", "sys_updated_on": 1793598522, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00006", "sys_updated_on": 1793599109, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00006", "sys_updated_on": 1793599541, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00006", "sys_updated_on": 1793599684, "activity": "Contained", "user": "Arjun Mehta", "comment": "Containment applied on SMP-EPG-03."}
+{"number": "CS-00006", "sys_updated_on": 1793643681, "activity": "Resolved", "user": "Arjun Mehta", "comment": "Closed as true positive."}
+{"number": "CS-00007", "sys_updated_on": 1793625622, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Unsigned binary run from temp folder"}
+{"number": "CS-00007", "sys_updated_on": 1793625686, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00007", "sys_updated_on": 1793626438, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00007", "sys_updated_on": 1793627877, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00007", "sys_updated_on": 1793628654, "activity": "Contained", "user": "Ravi Kumar", "comment": "Containment applied on SMP-WEB-02."}
+{"number": "CS-00007", "sys_updated_on": 1793646228, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as true positive."}
+{"number": "CS-00008", "sys_updated_on": 1793633470, "activity": "Opened", "user": "", "comment": "Opened from alert rule: DNS tunnelling pattern"}
+{"number": "CS-00008", "sys_updated_on": 1793633488, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00008", "sys_updated_on": 1793634514, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00008", "sys_updated_on": 1793637015, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00008", "sys_updated_on": 1793637775, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00008", "sys_updated_on": 1793652767, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as benign positive."}
+{"number": "CS-00009", "sys_updated_on": 1793635052, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00009", "sys_updated_on": 1793635282, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00009", "sys_updated_on": 1793638194, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00009", "sys_updated_on": 1793639883, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as benign positive."}
+{"number": "CS-00010", "sys_updated_on": 1793638607, "activity": "Opened", "user": "", "comment": "Opened from alert rule: External vulnerability scan"}
+{"number": "CS-00010", "sys_updated_on": 1793638789, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00010", "sys_updated_on": 1793640050, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00010", "sys_updated_on": 1793643697, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) for a second opinion"}
+{"number": "CS-00010", "sys_updated_on": 1793649481, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00010", "sys_updated_on": 1793650624, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00010", "sys_updated_on": 1793669107, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as benign positive."}
+{"number": "CS-00011", "sys_updated_on": 1793646563, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Phishing link clicked from external sender"}
+{"number": "CS-00011", "sys_updated_on": 1793646640, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00011", "sys_updated_on": 1793647761, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00011", "sys_updated_on": 1793650075, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00011", "sys_updated_on": 1793651421, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00011", "sys_updated_on": 1793654098, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00011", "sys_updated_on": 1793658199, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00012", "sys_updated_on": 1793653857, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Encoded PowerShell command"}
+{"number": "CS-00012", "sys_updated_on": 1793653872, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00012", "sys_updated_on": 1793654613, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00012", "sys_updated_on": 1793659583, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00012", "sys_updated_on": 1793663473, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00012", "sys_updated_on": 1793664142, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00012", "sys_updated_on": 1793667578, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00013", "sys_updated_on": 1793696528, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Kerberoasting pattern"}
+{"number": "CS-00013", "sys_updated_on": 1793696558, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00013", "sys_updated_on": 1793699834, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00013", "sys_updated_on": 1793704873, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00014", "sys_updated_on": 1793728088, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Multiple failed logins followed by success"}
+{"number": "CS-00014", "sys_updated_on": 1793728146, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00014", "sys_updated_on": 1793731298, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00014", "sys_updated_on": 1793732958, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00014", "sys_updated_on": 1793733822, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00014", "sys_updated_on": 1793735409, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as benign positive."}
+{"number": "CS-00015", "sys_updated_on": 1793733052, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Token manipulation detected"}
+{"number": "CS-00015", "sys_updated_on": 1793733195, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00015", "sys_updated_on": 1793733558, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00015", "sys_updated_on": 1793734123, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00015", "sys_updated_on": 1793768106, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as benign positive."}
+{"number": "CS-00016", "sys_updated_on": 1793768381, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Kerberoasting pattern"}
+{"number": "CS-00016", "sys_updated_on": 1793768535, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00016", "sys_updated_on": 1793769067, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00016", "sys_updated_on": 1793770514, "activity": "Escalated", "user": "Arjun Mehta", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00016", "sys_updated_on": 1793772574, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00016", "sys_updated_on": 1793792623, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00017", "sys_updated_on": 1793804622, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00017", "sys_updated_on": 1793804801, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00017", "sys_updated_on": 1793805796, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00017", "sys_updated_on": 1793807822, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00017", "sys_updated_on": 1793819409, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00018", "sys_updated_on": 1793812802, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Upload to personal cloud storage"}
+{"number": "CS-00018", "sys_updated_on": 1793812815, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00018", "sys_updated_on": 1793813722, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00018", "sys_updated_on": 1793814817, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00018", "sys_updated_on": 1793850044, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as benign positive."}
+{"number": "CS-00019", "sys_updated_on": 1793813385, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Scheduled task created on server"}
+{"number": "CS-00019", "sys_updated_on": 1793813501, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00019", "sys_updated_on": 1793814931, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00019", "sys_updated_on": 1793816653, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00019", "sys_updated_on": 1793824093, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00019", "sys_updated_on": 1793825519, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-WEB-01."}
+{"number": "CS-00019", "sys_updated_on": 1793831374, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00020", "sys_updated_on": 1793814529, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Account added to privileged group"}
+{"number": "CS-00020", "sys_updated_on": 1793814691, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00020", "sys_updated_on": 1793815995, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00020", "sys_updated_on": 1793816540, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00020", "sys_updated_on": 1793821082, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00020", "sys_updated_on": 1793822432, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00020", "sys_updated_on": 1793854815, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as benign positive."}
+{"number": "CS-00021", "sys_updated_on": 1793824037, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Backup deletion command"}
+{"number": "CS-00021", "sys_updated_on": 1793824102, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00021", "sys_updated_on": 1793824889, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00021", "sys_updated_on": 1793826874, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00021", "sys_updated_on": 1793866088, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as benign positive."}
+{"number": "CS-00022", "sys_updated_on": 1793832401, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Macro-enabled attachment opened"}
+{"number": "CS-00022", "sys_updated_on": 1793832525, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00022", "sys_updated_on": 1793840001, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00022", "sys_updated_on": 1793843145, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00022", "sys_updated_on": 1793845357, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00022", "sys_updated_on": 1793853104, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as benign positive."}
+{"number": "CS-00023", "sys_updated_on": 1793854621, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Network share enumeration"}
+{"number": "CS-00023", "sys_updated_on": 1793854768, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00023", "sys_updated_on": 1793857193, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00023", "sys_updated_on": 1793865970, "activity": "Contained", "user": "Arjun Mehta", "comment": "Containment applied on SMP-DC-03."}
+{"number": "CS-00023", "sys_updated_on": 1793872491, "activity": "Resolved", "user": "Arjun Mehta", "comment": "Closed as true positive."}
+{"number": "CS-00024", "sys_updated_on": 1793868776, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Web directory brute force"}
+{"number": "CS-00024", "sys_updated_on": 1793868843, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00024", "sys_updated_on": 1793869298, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00024", "sys_updated_on": 1793870655, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00024", "sys_updated_on": 1793880654, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00025", "sys_updated_on": 1793873504, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Large transfer to external host"}
+{"number": "CS-00025", "sys_updated_on": 1793873553, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00025", "sys_updated_on": 1793873820, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00025", "sys_updated_on": 1793874250, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00025", "sys_updated_on": 1793879103, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00025", "sys_updated_on": 1793880967, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00025", "sys_updated_on": 1793890177, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00026", "sys_updated_on": 1793879109, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Login from new country after password spray"}
+{"number": "CS-00026", "sys_updated_on": 1793879223, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00026", "sys_updated_on": 1793882094, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00026", "sys_updated_on": 1793893370, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as benign positive."}
+{"number": "CS-00027", "sys_updated_on": 1793884135, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00027", "sys_updated_on": 1793884348, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00027", "sys_updated_on": 1793884328, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00027", "sys_updated_on": 1793886201, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00027", "sys_updated_on": 1793891486, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-DC-02."}
+{"number": "CS-00027", "sys_updated_on": 1793906768, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00028", "sys_updated_on": 1793884935, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00028", "sys_updated_on": 1793885117, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00028", "sys_updated_on": 1793886053, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00028", "sys_updated_on": 1793888607, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00028", "sys_updated_on": 1793890351, "activity": "Contained", "user": "Ravi Kumar", "comment": "Containment applied on SMP-DC-03."}
+{"number": "CS-00028", "sys_updated_on": 1793930026, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as true positive."}
+{"number": "CS-00029", "sys_updated_on": 1793902611, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Token manipulation detected"}
+{"number": "CS-00029", "sys_updated_on": 1793902699, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00029", "sys_updated_on": 1793903193, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00029", "sys_updated_on": 1793904970, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00029", "sys_updated_on": 1793905919, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00029", "sys_updated_on": 1793906763, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00029", "sys_updated_on": 1793917781, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as benign positive."}
+{"number": "CS-00030", "sys_updated_on": 1793969549, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Phishing link clicked from external sender"}
+{"number": "CS-00030", "sys_updated_on": 1793969672, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00030", "sys_updated_on": 1793970298, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00030", "sys_updated_on": 1793973039, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00030", "sys_updated_on": 1793973417, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00030", "sys_updated_on": 1793974847, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00030", "sys_updated_on": 1794046728, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00031", "sys_updated_on": 1793974489, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Macro-enabled attachment opened"}
+{"number": "CS-00031", "sys_updated_on": 1793974613, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00031", "sys_updated_on": 1793980005, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00031", "sys_updated_on": 1793980460, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00031", "sys_updated_on": 1793985930, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00031", "sys_updated_on": 1793992831, "activity": "Contained", "user": "Ravi Kumar", "comment": "Containment applied on SMP-WEB-03."}
+{"number": "CS-00031", "sys_updated_on": 1794024996, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as true positive."}
+{"number": "CS-00032", "sys_updated_on": 1793974827, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00032", "sys_updated_on": 1793975036, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00032", "sys_updated_on": 1793980092, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00032", "sys_updated_on": 1793983554, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00032", "sys_updated_on": 1793985757, "activity": "Contained", "user": "Ravi Kumar", "comment": "Containment applied on SMP-DC-05."}
+{"number": "CS-00032", "sys_updated_on": 1793990764, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as true positive."}
+{"number": "CS-00033", "sys_updated_on": 1793976309, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Web directory brute force"}
+{"number": "CS-00033", "sys_updated_on": 1793976538, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00033", "sys_updated_on": 1793977205, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00033", "sys_updated_on": 1793977807, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00033", "sys_updated_on": 1793979885, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-WEB-03."}
+{"number": "CS-00033", "sys_updated_on": 1793994290, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00034", "sys_updated_on": 1793989539, "activity": "Opened", "user": "", "comment": "Opened from alert rule: DNS tunnelling pattern"}
+{"number": "CS-00034", "sys_updated_on": 1793989741, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00034", "sys_updated_on": 1793990000, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00034", "sys_updated_on": 1793990422, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00034", "sys_updated_on": 1793991832, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00034", "sys_updated_on": 1794000808, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-FW-02."}
+{"number": "CS-00034", "sys_updated_on": 1794036651, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00035", "sys_updated_on": 1793993634, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Unsigned binary run from temp folder"}
+{"number": "CS-00035", "sys_updated_on": 1793993684, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00035", "sys_updated_on": 1793994542, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00035", "sys_updated_on": 1793995261, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00035", "sys_updated_on": 1794000410, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00035", "sys_updated_on": 1794002053, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00035", "sys_updated_on": 1794004460, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-DB-03."}
+{"number": "CS-00035", "sys_updated_on": 1794011459, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00036", "sys_updated_on": 1794057774, "activity": "Opened", "user": "", "comment": "Opened from alert rule: External vulnerability scan"}
+{"number": "CS-00036", "sys_updated_on": 1794057955, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00036", "sys_updated_on": 1794058233, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00036", "sys_updated_on": 1794063799, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00036", "sys_updated_on": 1794067231, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-FW-02."}
+{"number": "CS-00036", "sys_updated_on": 1794105257, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00037", "sys_updated_on": 1794063032, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Process injection into lsass"}
+{"number": "CS-00037", "sys_updated_on": 1794063176, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00037", "sys_updated_on": 1794069519, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00037", "sys_updated_on": 1794070792, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00037", "sys_updated_on": 1794074321, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as benign positive."}
+{"number": "CS-00038", "sys_updated_on": 1794136042, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Phishing link clicked from external sender"}
+{"number": "CS-00038", "sys_updated_on": 1794136114, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00038", "sys_updated_on": 1794136168, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00038", "sys_updated_on": 1794140779, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00038", "sys_updated_on": 1794141029, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00038", "sys_updated_on": 1794143410, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00038", "sys_updated_on": 1794191128, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00039", "sys_updated_on": 1794143964, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Macro-enabled attachment opened"}
+{"number": "CS-00039", "sys_updated_on": 1794144115, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00039", "sys_updated_on": 1794159869, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00039", "sys_updated_on": 1794160403, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00039", "sys_updated_on": 1794165560, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00040", "sys_updated_on": 1794186241, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Phishing link clicked from external sender"}
+{"number": "CS-00040", "sys_updated_on": 1794186429, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00040", "sys_updated_on": 1794187008, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00040", "sys_updated_on": 1794188438, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00040", "sys_updated_on": 1794189777, "activity": "Contained", "user": "Arjun Mehta", "comment": "Containment applied on SMP-WEB-01."}
+{"number": "CS-00040", "sys_updated_on": 1794223472, "activity": "Resolved", "user": "Arjun Mehta", "comment": "Closed as true positive."}
+{"number": "CS-00041", "sys_updated_on": 1794219906, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Kerberoasting pattern"}
+{"number": "CS-00041", "sys_updated_on": 1794219934, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00041", "sys_updated_on": 1794220763, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00041", "sys_updated_on": 1794222410, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00041", "sys_updated_on": 1794227804, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00041", "sys_updated_on": 1794244041, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00042", "sys_updated_on": 1794232364, "activity": "Opened", "user": "", "comment": "Opened from alert rule: External vulnerability scan"}
+{"number": "CS-00042", "sys_updated_on": 1794232379, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00042", "sys_updated_on": 1794232787, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00042", "sys_updated_on": 1794237804, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00042", "sys_updated_on": 1794244335, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00042", "sys_updated_on": 1794247075, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-FW-02."}
+{"number": "CS-00042", "sys_updated_on": 1794283695, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00043", "sys_updated_on": 1794240264, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Internal port scan"}
+{"number": "CS-00043", "sys_updated_on": 1794240450, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00043", "sys_updated_on": 1794240824, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00043", "sys_updated_on": 1794243541, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00043", "sys_updated_on": 1794261583, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00044", "sys_updated_on": 1794257138, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Internal port scan"}
+{"number": "CS-00044", "sys_updated_on": 1794257291, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00044", "sys_updated_on": 1794258120, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00044", "sys_updated_on": 1794259575, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00044", "sys_updated_on": 1794262765, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00044", "sys_updated_on": 1794264416, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-DC-01."}
+{"number": "CS-00044", "sys_updated_on": 1794325854, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00045", "sys_updated_on": 1794295362, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Phishing link clicked from external sender"}
+{"number": "CS-00045", "sys_updated_on": 1794295500, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00045", "sys_updated_on": 1794296507, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00045", "sys_updated_on": 1794299220, "activity": "Escalated", "user": "Arjun Mehta", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00045", "sys_updated_on": 1794300133, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00045", "sys_updated_on": 1794355560, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00046", "sys_updated_on": 1794296142, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Macro-enabled attachment opened"}
+{"number": "CS-00046", "sys_updated_on": 1794296328, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00046", "sys_updated_on": 1794299817, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00046", "sys_updated_on": 1794300329, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00046", "sys_updated_on": 1794301040, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00046", "sys_updated_on": 1794306683, "activity": "Contained", "user": "Arjun Mehta", "comment": "Containment applied on SMP-WEB-03."}
+{"number": "CS-00046", "sys_updated_on": 1794318646, "activity": "Resolved", "user": "Arjun Mehta", "comment": "Closed as true positive."}
+{"number": "CS-00047", "sys_updated_on": 1794299992, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Credential dumping tool signature"}
+{"number": "CS-00047", "sys_updated_on": 1794300014, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00047", "sys_updated_on": 1794300580, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00047", "sys_updated_on": 1794305925, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00047", "sys_updated_on": 1794311858, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00047", "sys_updated_on": 1794313000, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00047", "sys_updated_on": 1794316490, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-DC-04."}
+{"number": "CS-00047", "sys_updated_on": 1794395876, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00048", "sys_updated_on": 1794300509, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Beaconing to newly registered domain"}
+{"number": "CS-00048", "sys_updated_on": 1794300536, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00048", "sys_updated_on": 1794300987, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00048", "sys_updated_on": 1794303540, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00048", "sys_updated_on": 1794311353, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00048", "sys_updated_on": 1794318001, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00049", "sys_updated_on": 1794315916, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Web directory brute force"}
+{"number": "CS-00049", "sys_updated_on": 1794316103, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00049", "sys_updated_on": 1794317091, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00049", "sys_updated_on": 1794317546, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00049", "sys_updated_on": 1794320983, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00049", "sys_updated_on": 1794330736, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00050", "sys_updated_on": 1794320092, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Scheduled task created on server"}
+{"number": "CS-00050", "sys_updated_on": 1794320232, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00050", "sys_updated_on": 1794321707, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00050", "sys_updated_on": 1794322370, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00050", "sys_updated_on": 1794335545, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00051", "sys_updated_on": 1794343645, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00051", "sys_updated_on": 1794343677, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00051", "sys_updated_on": 1794347056, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00051", "sys_updated_on": 1794370803, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as false positive."}
+{"number": "CS-00052", "sys_updated_on": 1794348231, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Event log cleared"}
+{"number": "CS-00052", "sys_updated_on": 1794348260, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00052", "sys_updated_on": 1794350859, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00052", "sys_updated_on": 1794353196, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as benign positive."}
+{"number": "CS-00053", "sys_updated_on": 1794389505, "activity": "Opened", "user": "", "comment": "Opened from alert rule: External vulnerability scan"}
+{"number": "CS-00053", "sys_updated_on": 1794389605, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00053", "sys_updated_on": 1794398702, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00053", "sys_updated_on": 1794400668, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00053", "sys_updated_on": 1794402998, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00053", "sys_updated_on": 1794403436, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00053", "sys_updated_on": 1794420761, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00054", "sys_updated_on": 1794391865, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00054", "sys_updated_on": 1794391880, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00054", "sys_updated_on": 1794392107, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00054", "sys_updated_on": 1794395502, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00054", "sys_updated_on": 1794398731, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00054", "sys_updated_on": 1794400881, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00054", "sys_updated_on": 1794421108, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00055", "sys_updated_on": 1794405631, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Security agent stopped"}
+{"number": "CS-00055", "sys_updated_on": 1794405835, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00055", "sys_updated_on": 1794407117, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00055", "sys_updated_on": 1794420667, "activity": "Contained", "user": "Ravi Kumar", "comment": "Containment applied on SMP-DB-02."}
+{"number": "CS-00055", "sys_updated_on": 1794423084, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as true positive."}
+{"number": "CS-00056", "sys_updated_on": 1794420125, "activity": "Opened", "user": "", "comment": "Opened from alert rule: External vulnerability scan"}
+{"number": "CS-00056", "sys_updated_on": 1794420161, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00056", "sys_updated_on": 1794422897, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00056", "sys_updated_on": 1794424869, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00056", "sys_updated_on": 1794453821, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as false positive."}
+{"number": "CS-00057", "sys_updated_on": 1794420792, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Internal port scan"}
+{"number": "CS-00057", "sys_updated_on": 1794420959, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00057", "sys_updated_on": 1794421148, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00057", "sys_updated_on": 1794422207, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00057", "sys_updated_on": 1794424402, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00057", "sys_updated_on": 1794508032, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00058", "sys_updated_on": 1794473918, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Connection to known C2 address"}
+{"number": "CS-00058", "sys_updated_on": 1794473948, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00058", "sys_updated_on": 1794475011, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00058", "sys_updated_on": 1794476928, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00058", "sys_updated_on": 1794477830, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00058", "sys_updated_on": 1794509861, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00059", "sys_updated_on": 1794488188, "activity": "Opened", "user": "", "comment": "Opened from alert rule: New service installed"}
+{"number": "CS-00059", "sys_updated_on": 1794488363, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00059", "sys_updated_on": 1794488442, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00059", "sys_updated_on": 1794490328, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00059", "sys_updated_on": 1794514586, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00060", "sys_updated_on": 1794499946, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Bulk LDAP enumeration"}
+{"number": "CS-00060", "sys_updated_on": 1794500024, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00060", "sys_updated_on": 1794500558, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00060", "sys_updated_on": 1794502040, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00060", "sys_updated_on": 1794503237, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00060", "sys_updated_on": 1794526467, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as benign positive."}
+{"number": "CS-00061", "sys_updated_on": 1794504669, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Unsigned binary run from temp folder"}
+{"number": "CS-00061", "sys_updated_on": 1794504831, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00061", "sys_updated_on": 1794505864, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00061", "sys_updated_on": 1794505917, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00061", "sys_updated_on": 1794507044, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00061", "sys_updated_on": 1794517977, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as benign positive."}
+{"number": "CS-00062", "sys_updated_on": 1794551913, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Process injection into lsass"}
+{"number": "CS-00062", "sys_updated_on": 1794552148, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00062", "sys_updated_on": 1794552205, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00062", "sys_updated_on": 1794554326, "activity": "Escalated", "user": "Arjun Mehta", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00062", "sys_updated_on": 1794555196, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00062", "sys_updated_on": 1794559640, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00063", "sys_updated_on": 1794566558, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Internal port scan"}
+{"number": "CS-00063", "sys_updated_on": 1794566734, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00063", "sys_updated_on": 1794569565, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00063", "sys_updated_on": 1794573413, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) for a second opinion"}
+{"number": "CS-00063", "sys_updated_on": 1794575329, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00063", "sys_updated_on": 1794579786, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00063", "sys_updated_on": 1794601807, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00064", "sys_updated_on": 1794568162, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Web directory brute force"}
+{"number": "CS-00064", "sys_updated_on": 1794568225, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00064", "sys_updated_on": 1794570171, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00064", "sys_updated_on": 1794570942, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00064", "sys_updated_on": 1794573083, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00064", "sys_updated_on": 1794577734, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00065", "sys_updated_on": 1794588638, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Registry run key added"}
+{"number": "CS-00065", "sys_updated_on": 1794588857, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00065", "sys_updated_on": 1794595857, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00065", "sys_updated_on": 1794596809, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00065", "sys_updated_on": 1794599130, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as benign positive."}
+{"number": "CS-00066", "sys_updated_on": 1794598355, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Connection to known C2 address"}
+{"number": "CS-00066", "sys_updated_on": 1794598521, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00066", "sys_updated_on": 1794598810, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00066", "sys_updated_on": 1794600013, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00066", "sys_updated_on": 1794603869, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-FW-01."}
+{"number": "CS-00066", "sys_updated_on": 1794627453, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00067", "sys_updated_on": 1794617857, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Login from new country after password spray"}
+{"number": "CS-00067", "sys_updated_on": 1794617954, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00067", "sys_updated_on": 1794618128, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00067", "sys_updated_on": 1794618708, "activity": "Escalated", "user": "Arjun Mehta", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00067", "sys_updated_on": 1794626245, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00067", "sys_updated_on": 1794627080, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00067", "sys_updated_on": 1794724266, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00068", "sys_updated_on": 1794657565, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Large transfer to external host"}
+{"number": "CS-00068", "sys_updated_on": 1794657719, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00068", "sys_updated_on": 1794693695, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00068", "sys_updated_on": 1794694588, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00068", "sys_updated_on": 1794696757, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00069", "sys_updated_on": 1794727138, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Macro-enabled attachment opened"}
+{"number": "CS-00069", "sys_updated_on": 1794727281, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00069", "sys_updated_on": 1794740781, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00069", "sys_updated_on": 1794743968, "activity": "Resolved", "user": "Arjun Mehta", "comment": "Closed as benign positive."}
+{"number": "CS-00070", "sys_updated_on": 1794733953, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Login from new country after password spray"}
+{"number": "CS-00070", "sys_updated_on": 1794733978, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00070", "sys_updated_on": 1794734666, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00070", "sys_updated_on": 1794737735, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00070", "sys_updated_on": 1794746306, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00070", "sys_updated_on": 1794791254, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00071", "sys_updated_on": 1794742315, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Unsigned binary run from temp folder"}
+{"number": "CS-00071", "sys_updated_on": 1794742352, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00071", "sys_updated_on": 1794742760, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00071", "sys_updated_on": 1794746075, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00071", "sys_updated_on": 1794749685, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00071", "sys_updated_on": 1794750363, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00071", "sys_updated_on": 1794770824, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00072", "sys_updated_on": 1794750266, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Network share enumeration"}
+{"number": "CS-00072", "sys_updated_on": 1794750490, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00072", "sys_updated_on": 1794764657, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00072", "sys_updated_on": 1794793741, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00073", "sys_updated_on": 1794759298, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Encoded PowerShell command"}
+{"number": "CS-00073", "sys_updated_on": 1794759315, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00073", "sys_updated_on": 1794759933, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00073", "sys_updated_on": 1794761230, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00073", "sys_updated_on": 1794762700, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00073", "sys_updated_on": 1794764329, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as false positive."}
+{"number": "CS-00074", "sys_updated_on": 1794768481, "activity": "Opened", "user": "", "comment": "Opened from alert rule: External vulnerability scan"}
+{"number": "CS-00074", "sys_updated_on": 1794768684, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00074", "sys_updated_on": 1794769578, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00074", "sys_updated_on": 1794770016, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00074", "sys_updated_on": 1794772848, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00074", "sys_updated_on": 1794777938, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00074", "sys_updated_on": 1794779443, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-WEB-02."}
+{"number": "CS-00074", "sys_updated_on": 1794781554, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00075", "sys_updated_on": 1794770178, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Credential dumping tool signature"}
+{"number": "CS-00075", "sys_updated_on": 1794770346, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00075", "sys_updated_on": 1794770508, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00075", "sys_updated_on": 1794771439, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00075", "sys_updated_on": 1794828129, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00076", "sys_updated_on": 1794816389, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Credential dumping tool signature"}
+{"number": "CS-00076", "sys_updated_on": 1794816467, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00076", "sys_updated_on": 1794816513, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00076", "sys_updated_on": 1794818082, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00076", "sys_updated_on": 1794821133, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00076", "sys_updated_on": 1794885780, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00077", "sys_updated_on": 1794861033, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Large transfer to external host"}
+{"number": "CS-00077", "sys_updated_on": 1794861171, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00077", "sys_updated_on": 1794862599, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00077", "sys_updated_on": 1794864058, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00077", "sys_updated_on": 1794869975, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00077", "sys_updated_on": 1794870750, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00077", "sys_updated_on": 1794872677, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-DB-03."}
+{"number": "CS-00077", "sys_updated_on": 1794897585, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00078", "sys_updated_on": 1794909954, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Event log cleared"}
+{"number": "CS-00078", "sys_updated_on": 1794910049, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00078", "sys_updated_on": 1794910636, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00078", "sys_updated_on": 1794912488, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00078", "sys_updated_on": 1794914188, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00078", "sys_updated_on": 1794914910, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00078", "sys_updated_on": 1794947373, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00079", "sys_updated_on": 1794919051, "activity": "Opened", "user": "", "comment": "Opened from alert rule: External vulnerability scan"}
+{"number": "CS-00079", "sys_updated_on": 1794919224, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00079", "sys_updated_on": 1794934844, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00079", "sys_updated_on": 1794935630, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00079", "sys_updated_on": 1794939758, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00079", "sys_updated_on": 1794944016, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-WEB-03."}
+{"number": "CS-00079", "sys_updated_on": 1794951529, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00080", "sys_updated_on": 1794940451, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Bulk LDAP enumeration"}
+{"number": "CS-00080", "sys_updated_on": 1794940673, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00080", "sys_updated_on": 1794940716, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00080", "sys_updated_on": 1794945565, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00080", "sys_updated_on": 1794952467, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-FW-01."}
+{"number": "CS-00080", "sys_updated_on": 1794977201, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00081", "sys_updated_on": 1794946469, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Mass file rename pattern"}
+{"number": "CS-00081", "sys_updated_on": 1794946606, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00081", "sys_updated_on": 1794947317, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00081", "sys_updated_on": 1794948952, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00081", "sys_updated_on": 1794952509, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00081", "sys_updated_on": 1794955808, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-DC-04."}
+{"number": "CS-00081", "sys_updated_on": 1794958819, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00082", "sys_updated_on": 1794983252, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Encoded PowerShell command"}
+{"number": "CS-00082", "sys_updated_on": 1794983280, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00082", "sys_updated_on": 1794983813, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00082", "sys_updated_on": 1794985800, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00082", "sys_updated_on": 1794986753, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00082", "sys_updated_on": 1795002630, "activity": "Resolved", "user": "Arjun Mehta", "comment": "Closed as benign positive."}
+{"number": "CS-00083", "sys_updated_on": 1795031641, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Credential dumping tool signature"}
+{"number": "CS-00083", "sys_updated_on": 1795031699, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00083", "sys_updated_on": 1795063250, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00083", "sys_updated_on": 1795065653, "activity": "Contained", "user": "Priya Nair", "comment": "Containment applied on SMP-WEB-01."}
+{"number": "CS-00083", "sys_updated_on": 1795070506, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as true positive."}
+{"number": "CS-00084", "sys_updated_on": 1795072495, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Multiple failed logins followed by success"}
+{"number": "CS-00084", "sys_updated_on": 1795072589, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00084", "sys_updated_on": 1795073440, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00084", "sys_updated_on": 1795076228, "activity": "Escalated", "user": "Arjun Mehta", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00084", "sys_updated_on": 1795078736, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00084", "sys_updated_on": 1795080220, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-DC-01."}
+{"number": "CS-00084", "sys_updated_on": 1795096632, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00085", "sys_updated_on": 1795075158, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Kerberoasting pattern"}
+{"number": "CS-00085", "sys_updated_on": 1795075221, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00085", "sys_updated_on": 1795076647, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00085", "sys_updated_on": 1795081487, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00085", "sys_updated_on": 1795114755, "activity": "Resolved", "user": "Arjun Mehta", "comment": "Closed as false positive."}
+{"number": "CS-00086", "sys_updated_on": 1795076200, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Web directory brute force"}
+{"number": "CS-00086", "sys_updated_on": 1795076347, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00086", "sys_updated_on": 1795076746, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00086", "sys_updated_on": 1795079139, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00086", "sys_updated_on": 1795080396, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00086", "sys_updated_on": 1795081591, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-WEB-03."}
+{"number": "CS-00086", "sys_updated_on": 1795085684, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00087", "sys_updated_on": 1795076332, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Network share enumeration"}
+{"number": "CS-00087", "sys_updated_on": 1795076404, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00087", "sys_updated_on": 1795076830, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00087", "sys_updated_on": 1795078348, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00087", "sys_updated_on": 1795079630, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00087", "sys_updated_on": 1795219089, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00088", "sys_updated_on": 1795082089, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Multiple failed logins followed by success"}
+{"number": "CS-00088", "sys_updated_on": 1795082208, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00088", "sys_updated_on": 1795083236, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00088", "sys_updated_on": 1795084790, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00088", "sys_updated_on": 1795090968, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00089", "sys_updated_on": 1795093759, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Kerberoasting pattern"}
+{"number": "CS-00089", "sys_updated_on": 1795093778, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00089", "sys_updated_on": 1795094028, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00089", "sys_updated_on": 1795095322, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00089", "sys_updated_on": 1795103707, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00090", "sys_updated_on": 1795097612, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Web directory brute force"}
+{"number": "CS-00090", "sys_updated_on": 1795097742, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00090", "sys_updated_on": 1795097865, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00090", "sys_updated_on": 1795098978, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00090", "sys_updated_on": 1795100399, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00090", "sys_updated_on": 1795128786, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00091", "sys_updated_on": 1795099805, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Login from new country after password spray"}
+{"number": "CS-00091", "sys_updated_on": 1795100038, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00091", "sys_updated_on": 1795100435, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00091", "sys_updated_on": 1795100762, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00091", "sys_updated_on": 1795104724, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00091", "sys_updated_on": 1795105483, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00091", "sys_updated_on": 1795142109, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00092", "sys_updated_on": 1795113104, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Account added to privileged group"}
+{"number": "CS-00092", "sys_updated_on": 1795113142, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00092", "sys_updated_on": 1795113436, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00092", "sys_updated_on": 1795118962, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00092", "sys_updated_on": 1795150828, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00093", "sys_updated_on": 1795129284, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Event log cleared"}
+{"number": "CS-00093", "sys_updated_on": 1795129428, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00093", "sys_updated_on": 1795129973, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00093", "sys_updated_on": 1795131700, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00093", "sys_updated_on": 1795132399, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00093", "sys_updated_on": 1795136501, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00093", "sys_updated_on": 1795140426, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-DC-03."}
+{"number": "CS-00093", "sys_updated_on": 1795153084, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00094", "sys_updated_on": 1795167384, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Login from new country after password spray"}
+{"number": "CS-00094", "sys_updated_on": 1795167567, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00094", "sys_updated_on": 1795168054, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00094", "sys_updated_on": 1795170913, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00094", "sys_updated_on": 1795174072, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00094", "sys_updated_on": 1795188594, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00095", "sys_updated_on": 1795189517, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00095", "sys_updated_on": 1795189570, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00096", "sys_updated_on": 1795207214, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Multiple failed logins followed by success"}
+{"number": "CS-00096", "sys_updated_on": 1795207379, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00096", "sys_updated_on": 1795207641, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00096", "sys_updated_on": 1795210398, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00096", "sys_updated_on": 1795212621, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00096", "sys_updated_on": 1795213872, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-DC-02."}
+{"number": "CS-00096", "sys_updated_on": 1795227241, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00097", "sys_updated_on": 1795212379, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Macro-enabled attachment opened"}
+{"number": "CS-00097", "sys_updated_on": 1795212419, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00097", "sys_updated_on": 1795212789, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00097", "sys_updated_on": 1795213831, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00097", "sys_updated_on": 1795294488, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as benign positive."}
+{"number": "CS-00098", "sys_updated_on": 1795253650, "activity": "Opened", "user": "", "comment": "Opened from alert rule: DNS tunnelling pattern"}
+{"number": "CS-00098", "sys_updated_on": 1795253850, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00098", "sys_updated_on": 1795253872, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00098", "sys_updated_on": 1795256460, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00098", "sys_updated_on": 1795257804, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00098", "sys_updated_on": 1795268575, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00099", "sys_updated_on": 1795264956, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00099", "sys_updated_on": 1795264979, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00099", "sys_updated_on": 1795265785, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00099", "sys_updated_on": 1795279611, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00100", "sys_updated_on": 1795297106, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Beaconing to newly registered domain"}
+{"number": "CS-00100", "sys_updated_on": 1795297272, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00100", "sys_updated_on": 1795297849, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00100", "sys_updated_on": 1795300389, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00100", "sys_updated_on": 1795301010, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00100", "sys_updated_on": 1795302463, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-FW-01."}
+{"number": "CS-00100", "sys_updated_on": 1795311309, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00101", "sys_updated_on": 1795337202, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Connection to known C2 address"}
+{"number": "CS-00101", "sys_updated_on": 1795337216, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00101", "sys_updated_on": 1795338164, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00101", "sys_updated_on": 1795338956, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00101", "sys_updated_on": 1795342279, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00101", "sys_updated_on": 1795342997, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00101", "sys_updated_on": 1795357833, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00102", "sys_updated_on": 1795346721, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Multiple failed logins followed by success"}
+{"number": "CS-00102", "sys_updated_on": 1795346804, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00102", "sys_updated_on": 1795347505, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00102", "sys_updated_on": 1795350380, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00102", "sys_updated_on": 1795352029, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00102", "sys_updated_on": 1795360595, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00103", "sys_updated_on": 1795371226, "activity": "Opened", "user": "", "comment": "Opened from alert rule: RDP from workstation to server"}
+{"number": "CS-00103", "sys_updated_on": 1795371396, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00103", "sys_updated_on": 1795371650, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00103", "sys_updated_on": 1795372983, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00103", "sys_updated_on": 1795374816, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00103", "sys_updated_on": 1795412416, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00104", "sys_updated_on": 1795387665, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00104", "sys_updated_on": 1795387790, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00105", "sys_updated_on": 1795427059, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Unsigned binary run from temp folder"}
+{"number": "CS-00105", "sys_updated_on": 1795427276, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00105", "sys_updated_on": 1795427601, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00105", "sys_updated_on": 1795433025, "activity": "Contained", "user": "Ravi Kumar", "comment": "Containment applied on SMP-DC-05."}
+{"number": "CS-00105", "sys_updated_on": 1795434940, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as true positive."}
+{"number": "CS-00106", "sys_updated_on": 1795430614, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00106", "sys_updated_on": 1795430796, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00106", "sys_updated_on": 1795432104, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00106", "sys_updated_on": 1795432981, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00106", "sys_updated_on": 1795434832, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00106", "sys_updated_on": 1795464970, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00107", "sys_updated_on": 1795456764, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Upload to personal cloud storage"}
+{"number": "CS-00107", "sys_updated_on": 1795456811, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00108", "sys_updated_on": 1795461542, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Account added to privileged group"}
+{"number": "CS-00108", "sys_updated_on": 1795461562, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00108", "sys_updated_on": 1795461839, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00108", "sys_updated_on": 1795465882, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00108", "sys_updated_on": 1795467992, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-DC-05."}
+{"number": "CS-00108", "sys_updated_on": 1795477184, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00109", "sys_updated_on": 1795508441, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Unsigned binary run from temp folder"}
+{"number": "CS-00109", "sys_updated_on": 1795508498, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00109", "sys_updated_on": 1795509024, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00109", "sys_updated_on": 1795509289, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00109", "sys_updated_on": 1795514094, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00109", "sys_updated_on": 1795514928, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00109", "sys_updated_on": 1795535290, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00110", "sys_updated_on": 1795518827, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Network share enumeration"}
+{"number": "CS-00110", "sys_updated_on": 1795518964, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00110", "sys_updated_on": 1795519015, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00110", "sys_updated_on": 1795520475, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00110", "sys_updated_on": 1795522258, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00110", "sys_updated_on": 1795526618, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00110", "sys_updated_on": 1795580137, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00111", "sys_updated_on": 1795523586, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Bulk LDAP enumeration"}
+{"number": "CS-00111", "sys_updated_on": 1795523701, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00111", "sys_updated_on": 1795524975, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00111", "sys_updated_on": 1795525459, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00111", "sys_updated_on": 1795525774, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00111", "sys_updated_on": 1795531965, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-DC-03."}
+{"number": "CS-00111", "sys_updated_on": 1795550720, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00112", "sys_updated_on": 1795530659, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Encoded PowerShell command"}
+{"number": "CS-00112", "sys_updated_on": 1795530804, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00112", "sys_updated_on": 1795531095, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00112", "sys_updated_on": 1795554549, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as benign positive."}
+{"number": "CS-00113", "sys_updated_on": 1795543326, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Bulk LDAP enumeration"}
+{"number": "CS-00113", "sys_updated_on": 1795543566, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00114", "sys_updated_on": 1795543940, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00114", "sys_updated_on": 1795544047, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00114", "sys_updated_on": 1795544150, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00114", "sys_updated_on": 1795545034, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00114", "sys_updated_on": 1795545345, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00114", "sys_updated_on": 1795582631, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as false positive."}
+{"number": "CS-00115", "sys_updated_on": 1795598020, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Large transfer to external host"}
+{"number": "CS-00115", "sys_updated_on": 1795598249, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00115", "sys_updated_on": 1795599059, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00115", "sys_updated_on": 1795601716, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00115", "sys_updated_on": 1795631405, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as benign positive."}
+{"number": "CS-00116", "sys_updated_on": 1795604993, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Kerberoasting pattern"}
+{"number": "CS-00116", "sys_updated_on": 1795605097, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00116", "sys_updated_on": 1795605481, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00116", "sys_updated_on": 1795609438, "activity": "Contained", "user": "Ravi Kumar", "comment": "Containment applied on SMP-DC-05."}
+{"number": "CS-00116", "sys_updated_on": 1795643095, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as true positive."}
+{"number": "CS-00117", "sys_updated_on": 1795616346, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Large transfer to external host"}
+{"number": "CS-00117", "sys_updated_on": 1795616495, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00117", "sys_updated_on": 1795617117, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00117", "sys_updated_on": 1795618357, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00117", "sys_updated_on": 1795618987, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-FW-01."}
+{"number": "CS-00117", "sys_updated_on": 1795636002, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00118", "sys_updated_on": 1795690915, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Bulk LDAP enumeration"}
+{"number": "CS-00118", "sys_updated_on": 1795691014, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00118", "sys_updated_on": 1795698394, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00118", "sys_updated_on": 1795698689, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00118", "sys_updated_on": 1795699526, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00118", "sys_updated_on": 1795700284, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-FW-02."}
+{"number": "CS-00118", "sys_updated_on": 1795706061, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00119", "sys_updated_on": 1795715240, "activity": "Opened", "user": "", "comment": "Opened from alert rule: DNS tunnelling pattern"}
+{"number": "CS-00119", "sys_updated_on": 1795715260, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00119", "sys_updated_on": 1795716553, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00119", "sys_updated_on": 1795718174, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00119", "sys_updated_on": 1795718592, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00119", "sys_updated_on": 1795720925, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-FW-01."}
+{"number": "CS-00119", "sys_updated_on": 1795816135, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00120", "sys_updated_on": 1795753348, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Login from new country after password spray"}
+{"number": "CS-00120", "sys_updated_on": 1795753577, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00120", "sys_updated_on": 1795755638, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00120", "sys_updated_on": 1795756585, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00120", "sys_updated_on": 1795757041, "activity": "Comment", "user": "Arjun Mehta", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00120", "sys_updated_on": 1795795943, "activity": "Resolved", "user": "Arjun Mehta", "comment": "Closed as false positive."}
+{"number": "CS-00121", "sys_updated_on": 1795770927, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Connection to known C2 address"}
+{"number": "CS-00121", "sys_updated_on": 1795770994, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00121", "sys_updated_on": 1795777065, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00121", "sys_updated_on": 1795782728, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00121", "sys_updated_on": 1795783833, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00121", "sys_updated_on": 1795784702, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-WEB-01."}
+{"number": "CS-00121", "sys_updated_on": 1795810520, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00122", "sys_updated_on": 1795779698, "activity": "Opened", "user": "", "comment": "Opened from alert rule: External vulnerability scan"}
+{"number": "CS-00122", "sys_updated_on": 1795779787, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00122", "sys_updated_on": 1795783544, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00122", "sys_updated_on": 1795788901, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00122", "sys_updated_on": 1795789493, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00122", "sys_updated_on": 1795887412, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00123", "sys_updated_on": 1795780070, "activity": "Opened", "user": "", "comment": "Opened from alert rule: DNS tunnelling pattern"}
+{"number": "CS-00123", "sys_updated_on": 1795780135, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00123", "sys_updated_on": 1795780990, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00123", "sys_updated_on": 1795783342, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00123", "sys_updated_on": 1795790884, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00124", "sys_updated_on": 1795781269, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Account added to privileged group"}
+{"number": "CS-00124", "sys_updated_on": 1795781439, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00124", "sys_updated_on": 1795782021, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00124", "sys_updated_on": 1795783216, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00124", "sys_updated_on": 1795787111, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00124", "sys_updated_on": 1795790634, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00124", "sys_updated_on": 1795808431, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00125", "sys_updated_on": 1795850342, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Connection to known C2 address"}
+{"number": "CS-00125", "sys_updated_on": 1795850513, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00125", "sys_updated_on": 1795850514, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00125", "sys_updated_on": 1795855911, "activity": "Escalated", "user": "Arjun Mehta", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00125", "sys_updated_on": 1795856940, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00125", "sys_updated_on": 1795859213, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00125", "sys_updated_on": 1795862641, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-WEB-02."}
+{"number": "CS-00125", "sys_updated_on": 1795869490, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00126", "sys_updated_on": 1795880053, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Web directory brute force"}
+{"number": "CS-00126", "sys_updated_on": 1795880202, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00126", "sys_updated_on": 1795881313, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00126", "sys_updated_on": 1795896096, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00126", "sys_updated_on": 1795956787, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as benign positive."}
+{"number": "CS-00127", "sys_updated_on": 1795888200, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Multiple failed logins followed by success"}
+{"number": "CS-00127", "sys_updated_on": 1795888308, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00127", "sys_updated_on": 1795888322, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00127", "sys_updated_on": 1795893241, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00127", "sys_updated_on": 1795895740, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00127", "sys_updated_on": 1795897365, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00127", "sys_updated_on": 1795898110, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-DC-05."}
+{"number": "CS-00127", "sys_updated_on": 1795946761, "activity": "Resolved", "user": "Karthik Iyer", "comment": "Closed as true positive."}
+{"number": "CS-00128", "sys_updated_on": 1795943078, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Web directory brute force"}
+{"number": "CS-00128", "sys_updated_on": 1795943234, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00128", "sys_updated_on": 1795943287, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00128", "sys_updated_on": 1795947218, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 3.2"}
+{"number": "CS-00128", "sys_updated_on": 1795948032, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00128", "sys_updated_on": 1795952032, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00128", "sys_updated_on": 1795956799, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-WEB-01."}
+{"number": "CS-00128", "sys_updated_on": 1795990858, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00129", "sys_updated_on": 1795959601, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Web directory brute force"}
+{"number": "CS-00129", "sys_updated_on": 1795959832, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00129", "sys_updated_on": 1795963393, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00129", "sys_updated_on": 1795964391, "activity": "Comment", "user": "Ravi Kumar", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00129", "sys_updated_on": 1795981793, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00130", "sys_updated_on": 1795959533, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Unsigned binary run from temp folder"}
+{"number": "CS-00130", "sys_updated_on": 1795959715, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00130", "sys_updated_on": 1795960165, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00130", "sys_updated_on": 1795960734, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00130", "sys_updated_on": 1795961779, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00130", "sys_updated_on": 1795962912, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-DC-05."}
+{"number": "CS-00130", "sys_updated_on": 1796014260, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as true positive."}
+{"number": "CS-00131", "sys_updated_on": 1795974185, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Backup deletion command"}
+{"number": "CS-00131", "sys_updated_on": 1795974299, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00131", "sys_updated_on": 1795974415, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00131", "sys_updated_on": 1795976544, "activity": "Comment", "user": "Priya Nair", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00131", "sys_updated_on": 1795979330, "activity": "Contained", "user": "Priya Nair", "comment": "Containment applied on SMP-EPG-03."}
+{"number": "CS-00131", "sys_updated_on": 1796032381, "activity": "Resolved", "user": "Priya Nair", "comment": "Closed as true positive."}
+{"number": "CS-00132", "sys_updated_on": 1796014945, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Script interpreter spawned by office application"}
+{"number": "CS-00132", "sys_updated_on": 1796015032, "activity": "Assigned", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00132", "sys_updated_on": 1796015860, "activity": "In Progress", "user": "Arjun Mehta", "comment": ""}
+{"number": "CS-00132", "sys_updated_on": 1796016471, "activity": "Escalated", "user": "Arjun Mehta", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00132", "sys_updated_on": 1796017904, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00132", "sys_updated_on": 1796019034, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00132", "sys_updated_on": 1796030742, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00133", "sys_updated_on": 1796029393, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Phishing link clicked from external sender"}
+{"number": "CS-00133", "sys_updated_on": 1796029578, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00133", "sys_updated_on": 1796029647, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00133", "sys_updated_on": 1796030259, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00133", "sys_updated_on": 1796030992, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00133", "sys_updated_on": 1796033745, "activity": "Contained", "user": "Sneha Reddy", "comment": "Containment applied on SMP-WEB-03."}
+{"number": "CS-00134", "sys_updated_on": 1796037662, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Kerberoasting pattern"}
+{"number": "CS-00134", "sys_updated_on": 1796037785, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00134", "sys_updated_on": 1796038077, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00134", "sys_updated_on": 1796039199, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00134", "sys_updated_on": 1796040868, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00134", "sys_updated_on": 1796046077, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00135", "sys_updated_on": 1796039909, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Unauthorised setpoint change"}
+{"number": "CS-00135", "sys_updated_on": 1796040101, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00135", "sys_updated_on": 1796040906, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00135", "sys_updated_on": 1796041299, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00135", "sys_updated_on": 1796042392, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00135", "sys_updated_on": 1796050396, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as benign positive."}
+{"number": "CS-00136", "sys_updated_on": 1796044602, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Network share enumeration"}
+{"number": "CS-00136", "sys_updated_on": 1796044734, "activity": "Assigned", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00136", "sys_updated_on": 1796044875, "activity": "In Progress", "user": "Ravi Kumar", "comment": ""}
+{"number": "CS-00136", "sys_updated_on": 1796045870, "activity": "Escalated", "user": "Ravi Kumar", "comment": "Escalated to tier 2 (A-04) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00136", "sys_updated_on": 1796050176, "activity": "Comment", "user": "Sneha Reddy", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00136", "sys_updated_on": 1796065771, "activity": "Resolved", "user": "Sneha Reddy", "comment": "Closed as false positive."}
+{"number": "CS-00137", "sys_updated_on": 1796074565, "activity": "Opened", "user": "", "comment": "Opened from alert rule: Kerberoasting pattern"}
+{"number": "CS-00137", "sys_updated_on": 1796074638, "activity": "Assigned", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00137", "sys_updated_on": 1796075030, "activity": "In Progress", "user": "Priya Nair", "comment": ""}
+{"number": "CS-00137", "sys_updated_on": 1796076107, "activity": "Escalated", "user": "Priya Nair", "comment": "Escalated to tier 2 (A-05) per SOC runbook RB-2, section 4.1"}
+{"number": "CS-00137", "sys_updated_on": 1796076534, "activity": "Comment", "user": "Karthik Iyer", "comment": "Reviewed related alerts and host timeline."}
+{"number": "CS-00137", "sys_updated_on": 1796077809, "activity": "Contained", "user": "Karthik Iyer", "comment": "Containment applied on SMP-WEB-03."}
+{"number": "CS-00095", "sys_updated_on": 1795621440, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00104", "sys_updated_on": 1795621450, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00107", "sys_updated_on": 1795621451, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}
+{"number": "CS-00113", "sys_updated_on": 1795621469, "activity": "Resolved", "user": "Ravi Kumar", "comment": "Closed as false positive."}

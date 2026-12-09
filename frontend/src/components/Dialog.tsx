@@ -9,12 +9,15 @@ export function Dialog({
   title,
   children,
   width = "max-w-[440px]",
+  header,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   children: ReactNode;
   width?: string;
+  /** Shown above the title (an icon, an account chip). */
+  header?: ReactNode;
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -26,7 +29,9 @@ export function Dialog({
       Array.from(panel.current?.querySelectorAll<HTMLElement>("button, [href], input, select, textarea") ?? []).filter(
         (el) => !el.hasAttribute("disabled"),
       );
-    requestAnimationFrame(() => (focusable()[0] ?? panel.current)?.focus());
+    requestAnimationFrame(() =>
+      (panel.current?.querySelector<HTMLElement>("[data-autofocus]") ?? focusable()[0] ?? panel.current)?.focus(),
+    );
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
       if (event.key === "Tab") {
@@ -73,12 +78,13 @@ export function Dialog({
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            className={`glass relative w-full ${width} rounded-[18px] p-6 shadow-2xl outline-none`}
+            className={`dialog-surface relative w-full ${width} rounded-[20px] p-6 shadow-2xl outline-none`}
             initial={{ opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 4 }}
             transition={{ type: "spring", duration: 0.32, bounce: 0.12 }}
           >
+            {header}
             <h2 id={titleId} className="text-[18px] font-semibold">
               {title}
             </h2>

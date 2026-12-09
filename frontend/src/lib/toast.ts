@@ -1,6 +1,13 @@
 import { useSyncExternalStore } from "react";
 
-export type Toast = { id: number; message: string; tone: "ok" | "fault" | "info"; action?: { label: string; run: () => void } };
+export type Toast = {
+  id: number;
+  message: string;
+  tone: "ok" | "fault" | "info";
+  action?: { label: string; run: () => void };
+  /** How long it stays, in ms. The toast itself counts down and pauses while hovered. */
+  duration: number;
+};
 
 let toasts: Toast[] = [];
 let nextId = 1;
@@ -9,9 +16,9 @@ const emit = () => listeners.forEach((listener) => listener());
 
 export function toast(message: string, tone: Toast["tone"] = "ok", action?: Toast["action"]) {
   const id = nextId++;
-  toasts = [...toasts.slice(-3), { id, message, tone, action }];
+  const duration = action ? 8000 : tone === "fault" ? 7000 : 5000;
+  toasts = [...toasts.slice(-3), { id, message, tone, action, duration }];
   emit();
-  setTimeout(() => dismiss(id), action ? 7000 : 4200);
 }
 
 export function dismiss(id: number) {

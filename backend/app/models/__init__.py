@@ -25,6 +25,7 @@ from app.models.soc import (
     LogSourceDay,
     SeedScenario,
     Submission,
+    Upload,
 )
 
 __all__ = [
@@ -40,6 +41,7 @@ __all__ = [
     "LogSourceDay",
     "SeedScenario",
     "Submission",
+    "Upload",
     "AuditEvent",
     "AuthSession",
     "Invitation",

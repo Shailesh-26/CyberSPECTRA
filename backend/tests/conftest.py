@@ -5,12 +5,15 @@ which is why it must never be your real database.
 """
 
 import os
+import tempfile
 from pathlib import Path
 
 import pytest
 from sqlalchemy import create_engine, text
 
 os.environ.setdefault("SECRET_KEY", "test-secret-key-for-automated-tests-only-0123456789")
+# Uploaded files written by tests go to a throwaway folder, not backend/storage.
+os.environ.setdefault("UPLOAD_DIR", tempfile.mkdtemp(prefix="cs-uploads-"))
 
 from app.core.config import Settings, get_settings  # noqa: E402
 
