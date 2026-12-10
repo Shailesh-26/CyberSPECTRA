@@ -38,6 +38,13 @@ class Settings(BaseSettings):
     lockout_threshold: int = 5
     lockout_minutes: int = 15
 
+    # Log out after this many minutes without any activity (the website warns 2 minutes before).
+    session_idle_minutes: int = 15
+    # Uploads: where files are kept (never inside the website), and the limits per file.
+    upload_dir: str = "storage/uploads"
+    upload_max_mb: int = 50
+    upload_max_rows: int = 500_000
+
     # Demo workspace: one-click, read-only demo accounts (built by `python -m app.scripts.seed_demo`).
     demo_enabled: bool = True
     # Development only: wait this many milliseconds before answering data requests, to see loading skeletons.

@@ -215,6 +215,8 @@ class InviteAcceptIn(StrictModel):
 
 class SessionOut(BaseModel):
     me: MeOut | None
+    # The website warns 2 minutes before this and logs out when it passes without activity.
+    idle_timeout_minutes: int = 15
 
 
 class CsrfOut(BaseModel):

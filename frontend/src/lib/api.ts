@@ -267,6 +267,72 @@ function query(params: Record<string, string | number | number[] | undefined>): 
   return text ? `?${text}` : "";
 }
 
+export type ExportKind = "alerts" | "cases" | "case_events" | "asset_inventory" | "log_source_health";
+
+export type ColumnProfile = {
+  name: string;
+  type: string;
+  empty: number;
+  empty_share: number;
+  distinct: number;
+  top: { value: string; count: number }[];
+  min?: string | null;
+  max?: string | null;
+};
+
+export type Upload = {
+  id: string;
+  original_name: string;
+  size_bytes: number;
+  detected_format: "csv" | "json" | "jsonl" | "parquet";
+  encoding: string | null;
+  export_kind: ExportKind | null;
+  provenance: Provenance | null;
+  status: "profiled" | "importing" | "imported" | "failed" | "removed";
+  row_count: number;
+  progress: number;
+  profile: {
+    rows: number;
+    columns: ColumnProfile[];
+    duplicates: number;
+    issues: { level: "info" | "warning"; column: string | null; message: string }[];
+    kinds: { kind: ExportKind; score: number; missing_required: string[] }[];
+    suggestions: Record<string, Record<string, { column: string; confidence: number }>>;
+  };
+  mapping: Record<string, string>;
+  result: {
+    inserted?: number;
+    updated?: number;
+    skipped_duplicates?: number;
+    skipped_invalid?: number;
+    linked?: number;
+    assets_created?: number;
+    analysts?: number;
+    redacted?: number;
+    months?: string[];
+    warnings?: string[];
+    problems?: { row: number; field: string | null; message: string }[];
+  };
+  error: string | null;
+  created_at: string;
+  imported_at: string | null;
+  duplicate_of?: string | null;
+};
+
+export type SchemaKind = {
+  kind: ExportKind;
+  label: string;
+  fields: { name: string; label: string; kind: string; required: boolean; help: string }[];
+};
+
+export type Preview = {
+  rows: { row: number; values: Record<string, string | number | null>; problems: { field: string; message: string }[] }[];
+  checked: number;
+  invalid_rows: number;
+  field_problems: Record<string, { count: number; examples: string[] }>;
+  problems: string[];
+};
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -279,6 +345,10 @@ export class ApiError extends Error {
 }
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+
+// Minutes without activity before the server ends a session (sent by the server with every session check).
+let idleMinutes = 15;
+export const idleTimeoutMinutes = () => idleMinutes;
 const UNSAFE = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 function readCookie(name: string): string | null {
@@ -325,9 +395,44 @@ async function request<T>(method: string, path: string, body?: unknown, timeoutM
   }
 }
 
+/** File upload with real progress (fetch cannot report upload progress, XMLHttpRequest can). */
+async function uploadFile(path: string, file: File, idempotencyKey: string, onProgress: (share: number) => void): Promise<Upload> {
+  const csrf = await ensureCsrf();
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${API_BASE}${path}`);
+    xhr.withCredentials = true;
+    xhr.setRequestHeader("X-CSRF-Token", csrf);
+    xhr.setRequestHeader("Idempotency-Key", idempotencyKey);
+    xhr.setRequestHeader("Accept", "application/json");
+    xhr.timeout = 180_000;
+    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
+    xhr.onload = () => {
+      let data: { detail?: unknown } = {};
+      try {
+        data = JSON.parse(xhr.responseText);
+      } catch {
+        /* not JSON */
+      }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(data as Upload);
+      else reject(new ApiError(typeof data.detail === "string" ? data.detail : `The server answered with status ${xhr.status}.`, xhr.status));
+    };
+    xhr.onerror = () => reject(new ApiError("The server could not be reached. Check that the backend is running."));
+    xhr.ontimeout = () => reject(new ApiError("The upload took too long. Try a smaller file."));
+    const form = new FormData();
+    form.append("file", file);
+    xhr.send(form);
+  });
+}
+
 export const api = {
   health: () => request<HealthResponse>("GET", "/api/health", undefined, 6000),
-  me: async (): Promise<Me | null> => (await request<{ me: Me | null }>("GET", "/api/v1/auth/session")).me,
+  me: async (): Promise<Me | null> => {
+    const session = await request<{ me: Me | null; idle_timeout_minutes?: number }>("GET", "/api/v1/auth/session");
+    if (session.idle_timeout_minutes) idleMinutes = session.idle_timeout_minutes;
+    return session.me;
+  },
+  heartbeat: () => request<{ detail: string }>("GET", "/api/v1/auth/heartbeat"),
   signup: (input: SignupInput) => request<Me>("POST", "/api/v1/auth/signup", input),
   login: (email: string, password: string) => request<LoginResult>("POST", "/api/v1/auth/login", { email, password }),
   verifyMfa: (input: { code?: string; recovery_code?: string }) =>
@@ -376,6 +481,18 @@ export const api = {
   demo: {
     status: () => request<{ enabled: boolean; ready: boolean }>("GET", "/api/v1/auth/demo"),
     login: (persona: "supervisor" | "entity") => request<LoginResult>("POST", "/api/v1/auth/demo", { persona }),
+  },
+  uploads: {
+    schema: () => request<SchemaKind[]>("GET", "/api/v1/upload-schema"),
+    list: (orgId: string) => request<Upload[]>("GET", `/api/v1/organisations/${orgId}/uploads`),
+    get: (orgId: string, id: string) => request<Upload>("GET", `/api/v1/organisations/${orgId}/uploads/${id}`),
+    send: (orgId: string, file: File, key: string, onProgress: (share: number) => void) =>
+      uploadFile(`/api/v1/organisations/${orgId}/uploads`, file, key, onProgress),
+    preview: (orgId: string, id: string, export_kind: string, mapping: Record<string, string>) =>
+      request<Preview>("POST", `/api/v1/organisations/${orgId}/uploads/${id}/preview`, { export_kind, mapping }, 30000),
+    start: (orgId: string, id: string, export_kind: string, mapping: Record<string, string>, provenance: Provenance) =>
+      request<Upload>("POST", `/api/v1/organisations/${orgId}/uploads/${id}/import`, { export_kind, mapping, provenance }),
+    remove: (orgId: string, id: string) => request<void>("DELETE", `/api/v1/organisations/${orgId}/uploads/${id}`),
   },
   records: {
     overview: (orgId: string) => request<Overview>("GET", `/api/v1/organisations/${orgId}/overview`),

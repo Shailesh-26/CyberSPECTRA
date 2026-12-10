@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api.routes import admin, auth, demo, health, invitations, organisations, records
+from app.api.routes import admin, auth, demo, health, invitations, organisations, records, uploads
 from app.core.config import get_settings
 from app.core.csrf import CSRFMiddleware
 from app.core.errors import install_error_handlers
@@ -70,7 +70,7 @@ def create_app() -> FastAPI:
                 await asyncio.sleep(delay)
             return await call_next(request)
 
-    for router in (auth.router, demo.router, organisations.router, records.router, invitations.router, admin.router):
+    for router in (auth.router, demo.router, organisations.router, records.router, uploads.router, invitations.router, admin.router):
         app.include_router(router, prefix="/api/v1")
     return app
 

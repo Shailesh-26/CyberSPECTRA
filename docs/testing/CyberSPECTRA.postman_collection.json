@@ -40,6 +40,26 @@
     {
       "key": "caseId",
       "value": ""
+    },
+    {
+      "key": "upOrg",
+      "value": ""
+    },
+    {
+      "key": "upEmail",
+      "value": ""
+    },
+    {
+      "key": "uploadId",
+      "value": ""
+    },
+    {
+      "key": "uploadMapping",
+      "value": ""
+    },
+    {
+      "key": "idem",
+      "value": ""
     }
   ],
   "item": [
@@ -62,7 +82,7 @@
                   "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responds in under 1 second', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
                   "pm.test('App name is CyberSPECTRA', () => pm.expect(body.name).to.eql('CyberSPECTRA'));",
-                  "pm.test('Version is 0.3.0', () => pm.expect(body.version).to.eql('0.3.0'));",
+                  "pm.test('Version is 0.4.0', () => pm.expect(body.version).to.eql('0.4.0'));",
                   "pm.test('Database is connected', () => pm.expect(body.database).to.eql('connected'));",
                   "pm.test('Mode is online or offline', () => pm.expect(['online', 'offline']).to.include(body.mode));",
                   "pm.test('No secrets in the response', () => {",
@@ -1330,6 +1350,463 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phase 3",
+      "item": [
+        {
+          "name": "Log out any earlier session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/logout",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Done', () => pm.expect([204,401,403]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get CSRF token",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/csrf",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sign up a fresh entity",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/signup",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Upload Tester\",\n  \"email\": \"{{upEmail}}\",\n  \"password\": \"Correct-Horse-Battery-42\",\n  \"organisation_name\": \"Upload Test Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('upOrg', pm.response.json().memberships[0].organisation.id);",
+                  "pm.collectionVariables.set('csrf', pm.cookies.get('cs_csrf'));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('upEmail', `upload.${Date.now()}@bank.example`);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Session reports the idle limit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/auth/session",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('15 minutes', () => pm.expect(pm.response.json().idle_timeout_minutes).to.eql(15));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload cases.json",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idem}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "frontend/public/samples/cases.json"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const u = pm.response.json();",
+                  "pm.test('Recognised as JSON cases', () => { pm.expect(u.detected_format).to.eql('json'); pm.expect(u.export_kind).to.eql('cases'); });",
+                  "pm.test('Required fields mapped', () => ['external_id','title','severity','opened_at'].forEach(f => pm.expect(u.mapping).to.have.property(f)));",
+                  "pm.collectionVariables.set('uploadId', u.id);",
+                  "pm.collectionVariables.set('uploadMapping', JSON.stringify(u.mapping));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('idem', `postman-${Date.now()}`);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Same Idempotency-Key returns the same upload",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idem}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "frontend/public/samples/cases.json"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Same upload', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('uploadId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preview the mapping",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/preview",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('20 preview rows, none invalid', () => { pm.expect(pm.response.json().rows.length).to.eql(20); pm.expect(pm.response.json().invalid_rows).to.eql(0); });"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.body.raw = JSON.stringify({export_kind: 'cases', mapping: JSON.parse(pm.collectionVariables.get('uploadMapping'))});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A column that is not in the file is refused",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/preview",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"export_kind\": \"cases\",\n  \"mapping\": {\n    \"external_id\": \"no_such_column\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Import",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/import",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 202', () => pm.response.to.have.status(202));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.body.raw = JSON.stringify({export_kind: 'cases', provenance: 'synthetic', mapping: JSON.parse(pm.collectionVariables.get('uploadMapping'))});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Import result",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const u = pm.response.json();",
+                  "pm.test('Imported', () => pm.expect(u.status).to.eql('imported'));",
+                  "pm.test('Rows inserted and notes redacted', () => { pm.expect(u.result.inserted).to.be.above(100); pm.expect(u.result.redacted).to.eql(2); });"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(() => {}, 1500);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Importing twice is refused",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/import",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.body.raw = JSON.stringify({export_kind: 'cases', provenance: 'synthetic', mapping: JSON.parse(pm.collectionVariables.get('uploadMapping'))});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cases now appear in the overview",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/overview",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Has data', () => pm.expect(pm.response.json().has_data).to.eql(true));",
+                  "pm.test('Cases counted', () => pm.expect(pm.response.json().indicators.cases).to.be.above(100));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove the upload and its records",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}",
+            "header": [
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Records are gone",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/overview",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('No data', () => pm.expect(pm.response.json().has_data).to.eql(false));"
                 ]
               }
             }

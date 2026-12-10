@@ -81,7 +81,12 @@ def find_session(db: Session, token: str | None) -> AuthSession | None:
     now = utcnow()
     if session is None or session.expires_at <= now or session.user.deleted_at is not None:
         return None
-    if now - session.last_seen_at > timedelta(minutes=5):
+    # Idle timeout: a session unused for longer than SESSION_IDLE_MINUTES is ended for good.
+    if now - session.last_seen_at > timedelta(minutes=get_settings().session_idle_minutes):
+        session.revoked_at = now
+        db.commit()
+        return None
+    if now - session.last_seen_at > timedelta(seconds=30):
         session.last_seen_at = now
         db.commit()
     return session

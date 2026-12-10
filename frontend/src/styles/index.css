@@ -204,6 +204,79 @@ input:-webkit-autofill {
   --sev-4: #b4f23c;
 }
 
+/* Dialogs: nearly solid so what is behind never competes with what they ask; a light blur keeps the depth. */
+.dialog-surface {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px) saturate(1.1);
+}
+
+/* Upload dropzone: a dashed outline drawn with gradients so the dashes can march while a file is dragged over. */
+.dropzone {
+  --dash: var(--line);
+  background-image:
+    linear-gradient(90deg, var(--dash) 50%, transparent 50%), linear-gradient(90deg, var(--dash) 50%, transparent 50%),
+    linear-gradient(0deg, var(--dash) 50%, transparent 50%), linear-gradient(0deg, var(--dash) 50%, transparent 50%);
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-size: 14px 2px, 14px 2px, 2px 14px, 2px 14px;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+  --dash: var(--muted);
+}
+
+.dropzone-active {
+  --dash: var(--accent);
+  animation: dropzone-march 0.6s linear infinite;
+}
+
+@keyframes dropzone-march {
+  to {
+    background-position: 14px 0, -14px 100%, 0 -14px, 100% 14px;
+  }
+}
+
+/* A bar that has reached the end while the server is still working shimmers instead of sitting still. */
+.skeleton-bar {
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 55%, transparent), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-bar 1.2s ease-in-out infinite;
+}
+
+@keyframes skeleton-bar {
+  from { background-position: -40% 0; }
+  to { background-position: 140% 0; }
+}
+
+/* Spotlight border: a soft ring of accent follows the pointer around a clickable tile's edge. */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.spotlight:hover::before,
+.spotlight:focus-visible::before {
+  opacity: 1;
+}
+
+@keyframes toast-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
 /* While the theme switches, nothing animates (no colour smear). */
 .theme-switching,
 .theme-switching * {
@@ -287,6 +360,8 @@ input:-webkit-autofill {
   }
 
   .enter,
+  .dropzone-active,
+  .skeleton-bar,
   .spectrum-reveal,
   .absorption-line,
   .shake,

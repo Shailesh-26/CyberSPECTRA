@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CircleCheck, CircleX } from "lucide-react";
+import { ArrowUpRight, Building2, CircleCheck, CircleX, FlaskConical, ScrollText } from "lucide-react";
+import { Link } from "react-router";
 import { useState, type FormEvent } from "react";
 
 import { AppShell } from "../components/AppShell";
@@ -110,7 +111,7 @@ function OrganisationList() {
   });
 
   return (
-    <section aria-labelledby="orgs-h" className="mt-14 border-t border-line pt-8">
+    <section id="workspaces" aria-labelledby="orgs-h" className="mt-14 scroll-mt-24 border-t border-line pt-8">
       <h2 id="orgs-h" className="text-[18px] font-semibold">
         All workspaces
       </h2>
@@ -170,6 +171,7 @@ export function AdminHome() {
     <RequireWorkspace workspace="admin">
       {(me) => (
         <AppShell me={me} workspace="admin" title="Workspaces">
+          <AdminTiles />
           <CreateSupervisor />
           <OrganisationList />
         </AppShell>
@@ -334,6 +336,47 @@ function DemoContent() {
         </form>
         <div className="mt-3 max-w-[480px]"><FormAlert message={error} /></div>
       </section>
+    </div>
+  );
+}
+
+
+function AdminTile({ to, icon: Icon, label, value, note, hint }: { to: string; icon: typeof Building2; label: string; value: string; note: string; hint: string }) {
+  const track = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+  const className = "spotlight group relative block rounded-[18px] border border-line bg-surface p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/5";
+  const body = (
+    <>
+      <p className="flex items-center gap-2 text-[13px] text-muted">
+        <Icon size={16} className="text-accent" aria-hidden /><span className="flex-1">{label}</span>
+        <span className="flex items-center gap-1 text-[12px] opacity-0 transition-opacity group-hover:opacity-100">{hint} <ArrowUpRight size={14} aria-hidden /></span>
+      </p>
+      <p className="mt-3 text-[26px] leading-none font-semibold" style={{ fontStretch: "112%" }}>{value}</p>
+      <p className="mt-2 text-[13px] text-muted">{note}</p>
+    </>
+  );
+  // A link to a section on this page scrolls there smoothly; any other link opens that page.
+  return to.startsWith("#")
+    ? <a href={to} onPointerMove={track} className={className}>{body}</a>
+    : <Link to={to} onPointerMove={track} className={className}>{body}</Link>;
+}
+
+// Rendered only after the admin check, so its requests never run for other users.
+function AdminTiles() {
+  const orgs = useQuery({ queryKey: ["admin", "orgs", 0], queryFn: () => api.admin.organisations(0, 10) });
+  const demo = useQuery({ queryKey: ["admin", "demo"], queryFn: api.admin.demo });
+  const chain = useQuery({ queryKey: ["admin", "verify"], queryFn: api.admin.verifyAudit });
+  const wait = (q: { isPending: boolean }, text: string) => (q.isPending ? "…" : text);
+  return (
+    <div className="mb-10 grid max-w-[900px] gap-4 sm:grid-cols-3">
+      <AdminTile to="#workspaces" icon={Building2} label="Workspaces" hint="See list" value={wait(orgs, String(orgs.data?.total ?? 0))} note="Supervisor and entity organisations" />
+      <AdminTile to="/app/admin/demo" icon={FlaskConical} label="Demo workspace" hint="Open" value={wait(demo, demo.data?.ready ? "Ready" : "Not built")}
+        note={demo.data?.ready ? `${demo.data.rows.toLocaleString("en-IN")} simulated records` : "Build it with the seed script"} />
+      <AdminTile to="/app/admin/audit" icon={ScrollText} label="Audit chain" hint="Open" value={wait(chain, chain.data?.ok ? "Intact" : "Broken")}
+        note={chain.data ? `${chain.data.checked.toLocaleString("en-IN")} entries checked` : "Checking every entry"} />
     </div>
   );
 }

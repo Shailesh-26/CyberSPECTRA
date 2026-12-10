@@ -1,0 +1,19 @@
+hostname;role;business_criticality;status;owner;required_logs;retired_on
+SMP-DC-01;domain_controller;Tier 2;In use;infrastructure;windows_security, edr;
+SMP-DB-01;database;Tier 1;In use;infrastructure;database_audit, edr;
+SMP-FW-01;firewall;Tier 2;In use;identity;firewall;
+SMP-EPG-01;endpoint_group;Tier 4;In use;database;;
+SMP-APP-01;application_server;Tier 4;In use;infrastructure;;
+SMP-DB-02;database;Tier 2;In use;database;database_audit, edr;
+SMP-EPG-02;endpoint_group;Tier 3;In use;application;;
+SMP-DC-02;domain_controller;Tier 1;In use;cloud platform;windows_security, edr;
+SMP-FW-02;firewall;Tier 2;In use;network;firewall;
+SMP-APP-02;application_server;Tier 2;Retired;network;edr, windows_security;2026-11-11
+SMP-DC-03;domain_controller;Tier 1;In use;database;windows_security, edr;
+SMP-WEB-01;web_server;Tier 2;In use;infrastructure;edr, proxy;
+SMP-DC-04;domain_controller;Tier 1;In use;cloud platform;windows_security, edr;
+SMP-WEB-02;web_server;Tier 1;In use;identity;edr, proxy;
+SMP-DC-05;domain_controller;Tier 1;In use;infrastructure;windows_security, edr;
+SMP-DB-03;database;Tier 1;In use;infrastructure;database_audit, edr;
+SMP-WEB-03;web_server;Tier 2;In use;OT operations;edr, proxy;
+SMP-EPG-03;endpoint_group;Tier 3;In use;OT operations;;

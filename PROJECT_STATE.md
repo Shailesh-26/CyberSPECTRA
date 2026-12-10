@@ -1,6 +1,6 @@
 # PROJECT_STATE - CyberSPECTRA
 
-Last updated: 2026-12-04, Phase 2 (v0.3.0) delivered (status: AWAITING OWNER TEST). Phase 1.2 confirmed by owner.
+Last updated: 2026-12-08, Phase 3 (v0.4.0) delivered (status: AWAITING OWNER TEST). Phase 2 confirmed by owner and merged (PR #7).
 
 Working agreement: phase by phase; each phase ships as a zip with a test checklist and Git commands; nothing new is built until the owner says the current phase passed. Planning items (workflow, modules, roles, colour scheme) are agreed before Phase 1.
 
@@ -167,14 +167,56 @@ Design direction (owner's request, prototypes shown 2026-12-04, awaiting verdict
 - Design styles in use: minimalism base, bento grid (KPI tiles and dashboard panels), glass (floating header and auth panels;
   data panels stay solid for legibility), spatial depth (hero tilt, drawer, layered panels)
 
+## Phase 3 implementation notes
+- Owner feedback after Phase 2 (2026-12-08): unsure how to use the app and what it demonstrates (answered with
+  docs/USER_GUIDE.md and a Claude doc with the same guide); tiles on every home page should open their section;
+  wider toasts; logout dialog makeover; idle timeout with warning; reactbits.dev as inspiration; worried it feels
+  like a complaint tracker; asked why not use a general AI; asked about branch protection; asked the role hierarchy
+- Upload pipeline (app/ingest/): files.py (streamed save with size limit, random stored names, content sniffing,
+  refuses executables/archives/PDF/Office/images/binary/XML, converts UTF-16 and Windows-1252 to UTF-8),
+  engine.py (DuckDB 2.0.1 sandboxed: allowed_directories = the organisation's upload folder, external access off,
+  extension autoload/install off, configuration locked; temp files inside the upload area; profile = rows, columns,
+  types, empties, distinct, top values, min/max, formula-like cells, exact copies, malformed CSV lines),
+  schema.py (standard SOC schema for 5 export kinds with synonyms; converters for dates (ISO, day-first, epoch s/ms,
+  no future, not before 2000), severity (words, P1-P5, 1-4, 0-10, 0-100; a column named priority reads 1 as
+  critical), criticality (words, tiers), disposition, status, workflow action, source type; email and IPv4
+  redaction), mapping.py (column suggestions by name and by whether values convert; export-kind guess; mapping
+  checks), importer.py (background task, one transaction per import, one dataset per import, progress via a
+  separate session, duplicates skipped by ID or by (source, day) / (case, time, action), analyst pseudonyms
+  HMAC(SECRET_KEY, org, name) -> A-XXXX, alerts keep case_ref and are linked when cases arrive, case times filled
+  from the event log, inventory upserts assets and fills the coverage registry from an "expected sources" column)
+- API: GET /upload-schema; /organisations/{id}/uploads (list, POST multipart with optional Idempotency-Key, GET one,
+  POST preview, POST import (202, row-locked), DELETE (removes file and the dataset it created)). Only entity admin
+  or data steward of that entity may upload; others 403/404; demo read-only. Rate limit 30 uploads/hour/org.
+  Interrupted imports become 'failed' after 15 minutes
+- Migration 0004: uploads table (RLS forced), alerts.case_ref, analysts.tier/shift nullable (unknown stays unknown)
+- Manifest: months combine every dataset; an inventory covers later months until a newer one arrives; inventory
+  uploads do not stretch the overview window
+- Idle timeout: server revokes a session idle for SESSION_IDLE_MINUTES (default 15; last_seen refreshed every 30 s
+  of use); GET /auth/heartbeat; /auth/session returns idle_timeout_minutes. Website IdleGuard: activity in any tab
+  (BroadcastChannel + localStorage) resets it, heartbeat at most once a minute while active, warning dialog with a
+  countdown ring 2 minutes before, logout with a toast. Any 401 clears the session in the website
+- UI: Submissions page (sample strip, marching-ants dropzone with real upload progress via XMLHttpRequest, history),
+  upload workbench (Check, Map with live debounced preview and match labels, Import with progress ring, results,
+  problems table, remove), clickable dashboard tiles with a spotlight border, admin summary tiles, toasts 460 px with
+  countdown bar, pause on hover and swipe to dismiss, logout dialog with account card, facts and "log out my other
+  devices", dialogs now nearly solid
+- Sample exports (frontend/public/samples, from app/scripts/make_samples.py): assets.csv (semicolons, tiers),
+  cases.json (ticket-system style, priority 1-4, an email and an IP planted in a note), case_events.jsonl (epoch
+  seconds), alerts.csv (day-first dates, mixed severity labels, 3 copies, 2 bad dates, 1 empty severity, one '=' cell),
+  log_source_health.parquet
+- New docs: docs/USER_GUIDE.md (purpose, why not a general AI, role hierarchy, status, 10-minute demo, journeys,
+  what to look for); the same guide as a Claude doc: https://claude.ai/artifact/5WiohuAzprBArMF5iznB1e
+- Old file to delete in the repo: frontend/src/App.tsx (Phase 0 leftover; zips cannot delete files)
+
 ## Phase plan
 | Phase | Version | Scope | Status |
 | --- | --- | --- | --- |
 | 0 | v0.1 | Foundation: tools, folders, FastAPI health check, PostgreSQL connection, React system check page, Git | Done (owner confirmed 2026-12-04) |
 | 1.1 | v0.2.0 | Accounts, sessions, CSRF, rate limits, lockout, roles, admin, audit chain, landing page, themes | Done (owner confirmed 2026-12-04) |
 | 1.2 | v0.2.1 | MFA, password reset, invitations, supervisor link codes, device list, CSP, CI (tests, gitleaks, audits), UI makeover | Done (owner confirmed 2026-12-04) |
-| 2 | v0.3.0 | SOC records schema, RLS, seed simulator with answer key, demo workspace, dashboards, records browser, coverage view, UI/UX overhaul, branch workflow | Delivered, awaiting owner test |
-| 3 | v0.4 | Universal upload: format detection, field mapping, data quality report | Planned |
+| 2 | v0.3.0 | SOC records schema, RLS, seed simulator with answer key, demo workspace, dashboards, records browser, coverage view, UI/UX overhaul, branch workflow | Done (owner confirmed 2026-12-08) |
+| 3 | v0.4.0 | Universal upload (detection, quality report, mapping, preview, background import), idle timeout, logout makeover, clickable tiles | Delivered, awaiting owner test |
 | 4 | v0.5 | Log Lens auto dashboards | Planned |
 | 5 | v0.6 | Execution-gap detectors and evidence explorer | Planned |
 | 6 | v0.7 | Negative space, peer benchmarking, anomaly ML | Planned |
@@ -210,7 +252,9 @@ CyberSPECTRA/
       db/scoping.py           row-level security scope per transaction
       seed/                   simulator and loader; scripts/seed_demo.py
       services/access.py, services/records.py, api/routes/records.py, api/routes/demo.py
-    tests/                    81 tests (health, auth, access, mfa, passwords and sessions, invitations, records)
+      ingest/                 upload pipeline (files, engine, schema, mapping, importer); api/routes/uploads.py
+    storage/uploads/          uploaded files (ignored by Git)
+    tests/                    104 tests (health, auth, access, mfa, passwords and sessions, invitations, records, uploads)
     requirements.txt, requirements-dev.txt, .env.example, pytest.ini
   frontend/
     src/
@@ -260,4 +304,10 @@ CyberSPECTRA/
 | 2 | Builder: Postman Phase 2 folder via Newman, 16 requests, 27 assertions | Pass |
 | 2 | Builder: pip-audit and npm audit | No known vulnerabilities |
 | 2 | Builder: browser end-to-end (landing, demo personas, dashboards, records, case drawer, coverage, supervisor drill-in, 3-step sign-up, sample data, admin code boxes, skeletons with 1.5 s latency), both themes, mobile, no console errors | Pass |
-| 2 | Owner: docs/testing/phase-2.md (47 tests + merge steps) | Pending |
+| 2 | Owner: docs/testing/phase-2.md (47 tests + merge steps) | Pass (owner confirmed 2026-12-08; merged via PR #7) |
+| 3 | Builder: pytest 104 tests (every sample format end to end, pseudonyms and redaction, late case linking, no double import, removal, preview problems, 10 kinds of refused file, size limit, hostile file and column names, UTF-16 and cp1252, idempotency, role checks, conversions, idle timeout) | Pass |
+| 3 | Builder: migration 0004 upgrade, downgrade, upgrade | Pass |
+| 3 | Builder: Postman Phase 3 folder via Newman, 14 requests, 18 assertions | Pass |
+| 3 | Builder: pip-audit and npm audit | No known vulnerabilities |
+| 3 | Builder: browser end-to-end (sign-up, five sample uploads through Check, Map, Import; overview from uploads; tile click; logout dialog; idle warning in real time with a 3-minute limit and automatic logout), no console errors | Pass |
+| 3 | Owner: docs/testing/phase-3.md (39 tests + merge steps) | Pending |

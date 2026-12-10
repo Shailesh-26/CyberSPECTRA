@@ -1,0 +1,623 @@
+AlertId,Timestamp,Title,Severity,Product,MitreTactic,Technique,DeviceName,IncidentId
+AL-000001,01/11/2026 07:33,Encoded PowerShell command,Medium,Endpoint detection (EDR),Execution,T1059,SMP-DC-02,
+AL-000002,01/11/2026 08:47,Internal port scan,Low,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000003,01/11/2026 08:50,Credential dumping tool signature,P3,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-04,CS-00001
+AL-000004,01/11/2026 08:59,Event log cleared,moderate,Endpoint detection (EDR),Defense Evasion,T1562,SMP-EPG-01,
+AL-000005,01/11/2026 09:34,Web directory brute force,moderate,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000006,yesterday evening,Credential dumping tool signature,low,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-05,
+AL-000007,01/11/2026 10:55,Encoded PowerShell command,Low,Endpoint detection (EDR),Execution,T1059,SMP-WEB-03,
+AL-000008,01/11/2026 11:24,Unsigned binary run from temp folder,Medium,Endpoint detection (EDR),Execution,T1059,SMP-WEB-02,
+AL-000009,01/11/2026 12:33,Registry run key added,critical,Endpoint detection (EDR),Persistence,T1053,SMP-DB-01,CS-00002
+AL-000010,01/11/2026 14:23,Connection to known C2 address,Low,Perimeter firewall,Command and Control,T1071,SMP-FW-01,CS-00003
+AL-000011,01/11/2026 14:23,Unauthorised setpoint change,Low,Endpoint detection (EDR),Impact,T1486,SMP-DB-03,
+AL-000012,01/11/2026 15:57,Registry run key added,Low,Endpoint detection (EDR),Persistence,T1053,SMP-DC-03,
+AL-000013,01/11/2026 15:57,Script interpreter spawned by office application,low,Endpoint detection (EDR),Execution,T1059,SMP-APP-02,
+AL-000014,01/11/2026 16:28,Bulk LDAP enumeration,P1,SIEM correlation,Discovery,T1046,SMP-DC-03,CS-00004
+AL-000015,01/11/2026 16:47,Connection to known C2 address,High,Perimeter firewall,Command and Control,T1071,SMP-FW-02,CS-00005
+AL-000016,01/11/2026 18:47,Phishing link clicked from external sender,low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000017,01/11/2026 20:57,Network share enumeration,2,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000018,02/11/2026 02:33,Security agent stopped,low,SIEM correlation,Defense Evasion,T1562,SMP-APP-02,
+AL-000019,02/11/2026 03:54,Macro-enabled attachment opened,2,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000020,02/11/2026 05:36,Kerberoasting pattern,P2,Endpoint detection (EDR),Credential Access,T1110,SMP-EPG-03,CS-00006
+AL-000021,02/11/2026 07:30,Credential dumping tool signature,Medium,Endpoint detection (EDR),Credential Access,T1110,SMP-WEB-03,
+AL-000022,02/11/2026 07:48,Web directory brute force,low,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000023,02/11/2026 09:07,Web directory brute force,P4,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000024,02/11/2026 09:18,Internal port scan,P3,SIEM correlation,Discovery,T1046,SMP-DC-03,
+AL-000025,02/11/2026 09:20,Process injection into lsass,P3,SIEM correlation,Defense Evasion,T1562,SMP-DC-03,
+AL-000026,02/11/2026 09:52,Account added to privileged group,moderate,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-EPG-01,
+AL-000027,02/11/2026 10:06,External vulnerability scan,moderate,Web proxy,Reconnaissance,T1595,SMP-WEB-01,
+AL-000028,02/11/2026 10:38,External vulnerability scan,informational,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000029,02/11/2026 11:01,Beaconing to newly registered domain,Low,Web proxy,Command and Control,T1071,SMP-WEB-03,
+AL-000030,02/11/2026 12:18,Web directory brute force,Low,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000031,02/11/2026 13:18,Unsigned binary run from temp folder,3,Endpoint detection (EDR),Execution,T1059,SMP-WEB-02,CS-00007
+AL-000032,02/11/2026 15:23,DNS tunnelling pattern,High,Perimeter firewall,Command and Control,T1071,SMP-FW-02,CS-00008
+AL-000033,02/11/2026 15:52,Script interpreter spawned by office application,P3,Endpoint detection (EDR),Execution,T1059,SMP-DC-03,CS-00009
+AL-000034,02/11/2026 16:50,External vulnerability scan,P3,Web proxy,Reconnaissance,T1595,SMP-WEB-01,CS-00010
+AL-000035,02/11/2026 17:40,External vulnerability scan,informational,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000036,02/11/2026 17:40,Kerberoasting pattern,Medium,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-03,CS-00009
+AL-000037,02/11/2026 18:58,Credential dumping tool signature,2,SIEM correlation,Credential Access,T1110,SMP-DC-03,
+AL-000038,02/11/2026 19:04,Phishing link clicked from external sender,High,Web proxy,Initial Access,T1566,SMP-WEB-02,CS-00011
+AL-000039,02/11/2026 21:06,Encoded PowerShell command,critical,Endpoint detection (EDR),Execution,T1059,SMP-WEB-03,CS-00012
+AL-000040,03/11/2026 00:00,Connection to known C2 address,Medium,Web proxy,Command and Control,T1071,SMP-WEB-02,
+AL-000041,31/13/2026 10:00,Upload to personal cloud storage,informational,Perimeter firewall,Exfiltration,T1048,SMP-FW-01,
+AL-000042,03/11/2026 08:14,Macro-enabled attachment opened,informational,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000043,03/11/2026 08:57,Kerberoasting pattern,moderate,SIEM correlation,Credential Access,T1110,SMP-DC-04,CS-00013
+AL-000044,03/11/2026 09:06,SMB admin share access,Low,SIEM correlation,Lateral Movement,T1021,SMP-DC-03,
+AL-000045,03/11/2026 10:08,Bulk LDAP enumeration,Medium,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000046,03/11/2026 10:24,Login from new country after password spray,low,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000047,03/11/2026 10:31,Phishing link clicked from external sender,informational,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000048,03/11/2026 11:16,Token manipulation detected,Medium,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DB-02,
+AL-000049,03/11/2026 11:40,Credential dumping tool signature,high,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-02,
+AL-000050,03/11/2026 11:41,Account added to privileged group,Medium,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-APP-02,
+AL-000051,03/11/2026 12:18,Macro-enabled attachment opened,2,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000052,03/11/2026 13:08,Phishing link clicked from external sender,P2,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000053,03/11/2026 14:05,External vulnerability scan,P4,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000054,03/11/2026 15:30,RDP from workstation to server,P3,SIEM correlation,Lateral Movement,T1021,SMP-DC-03,
+AL-000055,03/11/2026 16:22,Web directory brute force,low,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000056,03/11/2026 17:22,Encoded PowerShell command,informational,Endpoint detection (EDR),Execution,T1059,SMP-DC-01,
+AL-000057,03/11/2026 17:40,Multiple failed logins followed by success,P3,SIEM correlation,Credential Access,T1110,SMP-DC-03,CS-00014
+AL-000058,03/11/2026 17:51,External vulnerability scan,moderate,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000059,03/11/2026 17:52,Security agent stopped,P3,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-01,
+AL-000060,03/11/2026 18:17,Phishing link clicked from external sender,Low,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000061,03/11/2026 19:09,Token manipulation detected,,SIEM correlation,Privilege Escalation,T1078,SMP-DC-04,CS-00015
+AL-000062,03/11/2026 21:41,Phishing link clicked from external sender,low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000063,04/11/2026 00:16,Phishing link clicked from external sender,moderate,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000064,04/11/2026 04:53,Kerberoasting pattern,3,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-02,CS-00016
+AL-000065,04/11/2026 06:35,Scheduled task created on server,2,SIEM correlation,Persistence,T1053,SMP-DC-04,
+AL-000066,04/11/2026 08:53,Multiple failed logins followed by success,informational,SIEM correlation,Credential Access,T1110,SMP-DC-03,
+AL-000067,04/11/2026 08:54,Kerberoasting pattern,low,SIEM correlation,Credential Access,T1110,SMP-DC-01,
+AL-000068,04/11/2026 10:03,Bulk LDAP enumeration,P2,SIEM correlation,Discovery,T1046,SMP-DC-01,
+AL-000069,04/11/2026 10:03,Large transfer to external host,Low,Web proxy,Exfiltration,T1048,SMP-WEB-03,
+AL-000070,04/11/2026 10:38,Phishing link clicked from external sender,moderate,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000071,04/11/2026 11:37,"=HYPERLINK(""http://example.invalid"",""open"")",Medium,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000072,04/11/2026 11:43,External vulnerability scan,informational,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000073,04/11/2026 11:45,Unsigned binary run from temp folder,3,Endpoint detection (EDR),Execution,T1059,SMP-DC-01,
+AL-000074,04/11/2026 12:10,Upload to personal cloud storage,informational,Web proxy,Exfiltration,T1048,SMP-WEB-01,
+AL-000075,04/11/2026 14:00,Unsigned binary run from temp folder,Low,Endpoint detection (EDR),Execution,T1059,SMP-WEB-03,
+AL-000076,04/11/2026 14:20,DNS tunnelling pattern,low,Web proxy,Command and Control,T1071,SMP-WEB-01,
+AL-000077,04/11/2026 14:56,Script interpreter spawned by office application,P2,Endpoint detection (EDR),Execution,T1059,SMP-DB-02,CS-00017
+AL-000078,04/11/2026 14:57,Encoded PowerShell command,high,Endpoint detection (EDR),Execution,T1059,SMP-WEB-02,
+AL-000079,04/11/2026 16:28,Account added to privileged group,2,SIEM correlation,Privilege Escalation,T1078,SMP-DC-01,
+AL-000080,04/11/2026 16:36,Bulk LDAP enumeration,P4,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000081,04/11/2026 16:59,Encoded PowerShell command,P4,Endpoint detection (EDR),Execution,T1059,SMP-EPG-03,
+AL-000082,04/11/2026 17:12,Upload to personal cloud storage,high,Database activity monitor,Exfiltration,T1048,SMP-DB-01,CS-00018
+AL-000083,04/11/2026 17:18,RDP from workstation to server,P3,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000084,04/11/2026 17:21,Scheduled task created on server,high,Endpoint detection (EDR),Persistence,T1053,SMP-WEB-01,CS-00019
+AL-000085,04/11/2026 17:30,Login from new country after password spray,low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000086,04/11/2026 17:43,Account added to privileged group,P2,SIEM correlation,Privilege Escalation,T1078,SMP-DC-02,CS-00020
+AL-000087,04/11/2026 17:55,Large transfer to external host,2,Database activity monitor,Exfiltration,T1048,SMP-DB-03,
+AL-000088,04/11/2026 17:56,Unsigned binary run from temp folder,2,Endpoint detection (EDR),Execution,T1059,SMP-DB-01,
+AL-000089,04/11/2026 20:22,Backup deletion command,P2,Endpoint detection (EDR),Impact,T1486,SMP-EPG-03,CS-00021
+AL-000090,04/11/2026 20:37,External vulnerability scan,low,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000091,04/11/2026 21:10,Web directory brute force,low,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000092,04/11/2026 21:46,Web directory brute force,2,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000093,04/11/2026 21:53,Login from new country after password spray,Low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000094,04/11/2026 22:07,Login from new country after password spray,Medium,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000095,04/11/2026 22:45,Macro-enabled attachment opened,Medium,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00022
+AL-000096,05/11/2026 04:55,Network share enumeration,moderate,SIEM correlation,Discovery,T1046,SMP-DC-03,CS-00023
+AL-000097,05/11/2026 04:56,Token manipulation detected,low,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DC-01,
+AL-000098,05/11/2026 06:27,Bulk LDAP enumeration,P4,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000099,05/11/2026 07:25,Registry run key added,Medium,Endpoint detection (EDR),Persistence,T1053,SMP-EPG-01,
+AL-000100,05/11/2026 08:25,Bulk LDAP enumeration,2,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000101,05/11/2026 08:37,Process injection into lsass,P4,Endpoint detection (EDR),Defense Evasion,T1562,SMP-WEB-02,
+AL-000102,05/11/2026 08:52,Web directory brute force,3,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,CS-00024
+AL-000103,05/11/2026 09:21,Phishing link clicked from external sender,informational,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000104,05/11/2026 10:09,Large transfer to external host,High,Database activity monitor,Exfiltration,T1048,SMP-DB-01,CS-00025
+AL-000105,05/11/2026 11:33,Network share enumeration,High,SIEM correlation,Discovery,T1046,SMP-DC-01,
+AL-000106,05/11/2026 11:35,External vulnerability scan,P3,Web proxy,Reconnaissance,T1595,SMP-WEB-01,
+AL-000107,05/11/2026 11:40,Login from new country after password spray,P3,Web proxy,Initial Access,T1566,SMP-WEB-02,CS-00026
+AL-000108,05/11/2026 11:53,Login from new country after password spray,Medium,Web proxy,Initial Access,T1566,SMP-WEB-02,CS-00026
+AL-000109,05/11/2026 12:36,Token manipulation detected,informational,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-APP-02,
+AL-000110,05/11/2026 13:01,Script interpreter spawned by office application,3,Endpoint detection (EDR),Execution,T1059,SMP-DC-02,CS-00027
+AL-000111,05/11/2026 13:17,Script interpreter spawned by office application,high,Endpoint detection (EDR),Execution,T1059,SMP-DC-03,CS-00028
+AL-000112,05/11/2026 13:25,Security agent stopped,2,SIEM correlation,Defense Evasion,T1562,SMP-APP-02,
+AL-000113,05/11/2026 13:47,Token manipulation detected,Medium,SIEM correlation,Privilege Escalation,T1078,SMP-DC-01,
+AL-000114,05/11/2026 14:58,Bulk LDAP enumeration,informational,SIEM correlation,Discovery,T1046,SMP-APP-02,
+AL-000115,05/11/2026 16:21,Internal port scan,low,SIEM correlation,Discovery,T1046,SMP-APP-02,
+AL-000116,05/11/2026 18:09,Token manipulation detected,High,SIEM correlation,Privilege Escalation,T1078,SMP-APP-02,CS-00029
+AL-000117,05/11/2026 20:15,Security agent stopped,P3,Endpoint detection (EDR),Defense Evasion,T1562,SMP-APP-02,CS-00029
+AL-000118,05/11/2026 21:24,Login from new country after password spray,moderate,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000119,05/11/2026 23:20,Remote service creation on peer host,moderate,SIEM correlation,Lateral Movement,T1021,SMP-DC-01,
+AL-000120,05/11/2026 23:29,Event log cleared,P3,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-02,
+AL-000121,06/11/2026 03:40,New service installed,low,SIEM correlation,Persistence,T1053,SMP-DC-02,
+AL-000122,06/11/2026 04:59,Web directory brute force,Low,Web proxy,Reconnaissance,T1595,SMP-WEB-01,
+AL-000123,06/11/2026 07:10,Bulk LDAP enumeration,informational,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000124,06/11/2026 07:10,Scheduled task created on server,P4,Endpoint detection (EDR),Persistence,T1053,SMP-WEB-01,
+AL-000125,06/11/2026 09:17,Macro-enabled attachment opened,Low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000126,06/11/2026 09:24,Connection to known C2 address,Low,Web proxy,Command and Control,T1071,SMP-WEB-02,
+AL-000127,06/11/2026 10:38,Web directory brute force,informational,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000128,06/11/2026 11:03,Security agent stopped,P3,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-03,
+AL-000129,06/11/2026 11:28,Phishing link clicked from external sender,moderate,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000130,06/11/2026 12:29,Account added to privileged group,Medium,SIEM correlation,Privilege Escalation,T1078,SMP-APP-02,
+AL-000131,06/11/2026 12:51,Phishing link clicked from external sender,high,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00030
+AL-000132,06/11/2026 13:26,SMB admin share access,Low,SIEM correlation,Lateral Movement,T1021,SMP-APP-02,
+AL-000133,06/11/2026 13:55,Web directory brute force,High,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,
+AL-000134,06/11/2026 14:09,Macro-enabled attachment opened,2,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00031
+AL-000135,06/11/2026 14:15,Script interpreter spawned by office application,Medium,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,CS-00032
+AL-000136,06/11/2026 14:43,Web directory brute force,high,Web proxy,Reconnaissance,T1595,SMP-WEB-03,CS-00033
+AL-000137,06/11/2026 15:14,Connection to known C2 address,high,Web proxy,Command and Control,T1071,SMP-WEB-03,CS-00033
+AL-000138,06/11/2026 16:06,Encoded PowerShell command,P4,Endpoint detection (EDR),Execution,T1059,SMP-DB-01,
+AL-000139,06/11/2026 18:20,DNS tunnelling pattern,high,Perimeter firewall,Command and Control,T1071,SMP-FW-02,CS-00034
+AL-000140,06/11/2026 18:37,Large transfer to external host,P3,Database activity monitor,Exfiltration,T1048,SMP-DB-03,
+AL-000141,06/11/2026 19:32,Unsigned binary run from temp folder,3,Endpoint detection (EDR),Execution,T1059,SMP-DB-03,CS-00035
+AL-000142,06/11/2026 19:37,Token manipulation detected,low,SIEM correlation,Privilege Escalation,T1078,SMP-APP-02,
+AL-000143,06/11/2026 19:52,Unsigned binary run from temp folder,low,Endpoint detection (EDR),Execution,T1059,SMP-DB-02,
+AL-000144,06/11/2026 21:28,New service installed,P3,Endpoint detection (EDR),Persistence,T1053,SMP-DC-02,
+AL-000145,06/11/2026 21:31,Encoded PowerShell command,P4,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,
+AL-000146,07/11/2026 06:45,Remote service creation on peer host,informational,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000147,07/11/2026 07:18,Unsigned binary run from temp folder,2,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,
+AL-000148,07/11/2026 07:31,Beaconing to newly registered domain,P4,Web proxy,Command and Control,T1071,SMP-WEB-03,
+AL-000149,07/11/2026 08:28,Kerberoasting pattern,High,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-03,
+AL-000150,07/11/2026 09:03,External vulnerability scan,high,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000151,07/11/2026 10:12,Bulk LDAP enumeration,low,SIEM correlation,Discovery,T1046,SMP-DC-03,
+AL-000152,07/11/2026 10:22,Login from new country after password spray,Low,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000153,07/11/2026 12:48,Connection to known C2 address,informational,Perimeter firewall,Command and Control,T1071,SMP-FW-01,
+AL-000154,07/11/2026 12:50,Token manipulation detected,Low,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-WEB-02,
+AL-000155,07/11/2026 13:02,Process injection into lsass,moderate,SIEM correlation,Defense Evasion,T1562,SMP-DC-04,
+AL-000156,07/11/2026 13:18,External vulnerability scan,P1,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,CS-00036
+AL-000157,07/11/2026 14:46,Process injection into lsass,Low,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-03,CS-00037
+AL-000158,07/11/2026 15:28,Macro-enabled attachment opened,Medium,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000159,07/11/2026 22:36,Network share enumeration,Low,SIEM correlation,Discovery,T1046,SMP-DC-02,
+AL-000160,08/11/2026 05:15,Registry run key added,low,Endpoint detection (EDR),Persistence,T1053,SMP-DC-02,
+AL-000161,08/11/2026 06:26,Connection to known C2 address,Low,Web proxy,Command and Control,T1071,SMP-WEB-03,
+AL-000162,08/11/2026 06:28,Upload to personal cloud storage,Low,Web proxy,Exfiltration,T1048,SMP-WEB-02,
+AL-000163,08/11/2026 07:33,Internal port scan,informational,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000164,08/11/2026 07:53,SMB admin share access,Low,SIEM correlation,Lateral Movement,T1021,SMP-APP-02,
+AL-000165,08/11/2026 08:49,Connection to known C2 address,low,Perimeter firewall,Command and Control,T1071,SMP-FW-01,
+AL-000166,08/11/2026 09:31,Web directory brute force,P2,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000167,08/11/2026 11:00,Phishing link clicked from external sender,critical,Web proxy,Initial Access,T1566,SMP-WEB-02,CS-00038
+AL-000168,08/11/2026 11:10,Remote service creation on peer host,high,SIEM correlation,Lateral Movement,T1021,SMP-DC-03,
+AL-000169,08/11/2026 13:07,Internal port scan,low,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000170,08/11/2026 13:14,Macro-enabled attachment opened,3,Web proxy,Initial Access,T1566,SMP-WEB-01,CS-00039
+AL-000171,08/11/2026 13:37,Account added to privileged group,low,SIEM correlation,Privilege Escalation,T1078,SMP-DC-01,
+AL-000172,08/11/2026 13:49,Unsigned binary run from temp folder,P4,Endpoint detection (EDR),Execution,T1059,SMP-DC-03,
+AL-000173,08/11/2026 14:13,Phishing link clicked from external sender,P4,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000174,08/11/2026 14:46,Internal port scan,low,SIEM correlation,Discovery,T1046,SMP-DC-03,
+AL-000175,08/11/2026 15:48,Registry run key added,Medium,Endpoint detection (EDR),Persistence,T1053,SMP-DC-05,
+AL-000176,08/11/2026 18:16,Token manipulation detected,Medium,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-APP-02,
+AL-000177,08/11/2026 18:35,Upload to personal cloud storage,P4,Database activity monitor,Exfiltration,T1048,SMP-DB-01,
+AL-000178,09/11/2026 01:03,Phishing link clicked from external sender,P2,Web proxy,Initial Access,T1566,SMP-WEB-01,CS-00040
+AL-000179,09/11/2026 05:08,Registry run key added,P4,Endpoint detection (EDR),Persistence,T1053,SMP-DC-01,
+AL-000180,09/11/2026 06:11,Network share enumeration,2,SIEM correlation,Discovery,T1046,SMP-DC-04,
+AL-000181,09/11/2026 07:15,Beaconing to newly registered domain,P4,Perimeter firewall,Command and Control,T1071,SMP-FW-02,
+AL-000182,09/11/2026 08:04,Bulk LDAP enumeration,Low,SIEM correlation,Discovery,T1046,SMP-DC-01,
+AL-000183,09/11/2026 08:57,Macro-enabled attachment opened,Low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000184,09/11/2026 10:19,Kerberoasting pattern,High,Endpoint detection (EDR),Credential Access,T1110,SMP-EPG-03,CS-00041
+AL-000185,09/11/2026 10:32,Connection to known C2 address,2,Web proxy,Command and Control,T1071,SMP-WEB-03,
+AL-000186,09/11/2026 12:57,Kerberoasting pattern,informational,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-02,
+AL-000187,09/11/2026 13:48,External vulnerability scan,Critical,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,CS-00042
+AL-000188,09/11/2026 14:15,Encoded PowerShell command,low,Endpoint detection (EDR),Execution,T1059,SMP-WEB-03,
+AL-000189,09/11/2026 14:29,Web directory brute force,moderate,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,
+AL-000190,09/11/2026 15:59,Internal port scan,high,SIEM correlation,Discovery,T1046,SMP-DC-01,CS-00043
+AL-000191,09/11/2026 16:35,Process injection into lsass,P4,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-03,
+AL-000192,09/11/2026 18:20,Script interpreter spawned by office application,low,Endpoint detection (EDR),Execution,T1059,SMP-DC-02,
+AL-000193,09/11/2026 20:37,Internal port scan,3,SIEM correlation,Discovery,T1046,SMP-DC-01,CS-00044
+AL-000194,09/11/2026 21:21,Phishing link clicked from external sender,low,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000195,09/11/2026 22:44,Network share enumeration,P3,SIEM correlation,Discovery,T1046,SMP-DC-02,
+AL-000196,10/11/2026 02:07,Bulk LDAP enumeration,2,SIEM correlation,Discovery,T1046,SMP-APP-02,
+AL-000197,10/11/2026 07:21,Phishing link clicked from external sender,high,Web proxy,Initial Access,T1566,SMP-WEB-01,CS-00045
+AL-000198,10/11/2026 07:31,Macro-enabled attachment opened,Low,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00046
+AL-000199,10/11/2026 08:38,Credential dumping tool signature,critical,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-04,CS-00047
+AL-000200,10/11/2026 08:43,Beaconing to newly registered domain,High,Perimeter firewall,Command and Control,T1071,SMP-FW-01,CS-00048
+AL-000201,10/11/2026 08:55,Account added to privileged group,High,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-EPG-01,
+AL-000202,10/11/2026 09:34,Login from new country after password spray,Medium,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00046
+AL-000203,10/11/2026 10:56,Web directory brute force,Low,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000204,10/11/2026 13:00,Web directory brute force,high,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,CS-00049
+AL-000205,10/11/2026 14:00,SMB admin share access,low,SIEM correlation,Lateral Movement,T1021,SMP-APP-02,
+AL-000206,10/11/2026 14:12,Scheduled task created on server,3,SIEM correlation,Persistence,T1053,SMP-DC-02,CS-00050
+AL-000207,10/11/2026 14:44,Script interpreter spawned by office application,P4,Endpoint detection (EDR),Execution,T1059,SMP-APP-02,
+AL-000208,10/11/2026 16:03,Web directory brute force,P4,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000209,10/11/2026 16:06,Script interpreter spawned by office application,low,Endpoint detection (EDR),Execution,T1059,SMP-DC-02,CS-00050
+AL-000210,10/11/2026 16:55,Login from new country after password spray,P4,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000211,10/11/2026 19:57,Connection to known C2 address,Medium,Web proxy,Command and Control,T1071,SMP-WEB-02,
+AL-000212,10/11/2026 20:09,Token manipulation detected,low,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-WEB-01,
+AL-000213,10/11/2026 20:45,Script interpreter spawned by office application,2,Endpoint detection (EDR),Execution,T1059,SMP-DB-03,CS-00051
+AL-000214,10/11/2026 22:00,Event log cleared,Medium,Endpoint detection (EDR),Defense Evasion,T1562,SMP-WEB-02,CS-00052
+AL-000215,10/11/2026 23:19,Network share enumeration,P4,SIEM correlation,Discovery,T1046,SMP-DC-01,
+AL-000216,11/11/2026 02:37,Multiple failed logins followed by success,P2,Endpoint detection (EDR),Credential Access,T1110,SMP-EPG-03,
+AL-000217,11/11/2026 07:54,Upload to personal cloud storage,P4,Perimeter firewall,Exfiltration,T1048,SMP-FW-02,
+AL-000218,11/11/2026 08:04,Network share enumeration,P3,SIEM correlation,Discovery,T1046,SMP-DC-04,
+AL-000219,11/11/2026 08:21,Phishing link clicked from external sender,2,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000220,11/11/2026 09:12,Connection to known C2 address,P4,Web proxy,Command and Control,T1071,SMP-WEB-03,
+AL-000221,11/11/2026 09:20,External vulnerability scan,low,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000222,11/11/2026 09:29,External vulnerability scan,high,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,CS-00053
+AL-000223,11/11/2026 09:54,Encoded PowerShell command,informational,Endpoint detection (EDR),Execution,T1059,SMP-EPG-01,
+AL-000224,11/11/2026 10:04,Script interpreter spawned by office application,P1,Endpoint detection (EDR),Execution,T1059,SMP-DB-01,CS-00054
+AL-000225,11/11/2026 10:21,External vulnerability scan,Low,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,
+AL-000226,11/11/2026 10:55,Connection to known C2 address,Medium,Perimeter firewall,Command and Control,T1071,SMP-FW-02,
+AL-000227,11/11/2026 11:08,Script interpreter spawned by office application,P3,Endpoint detection (EDR),Execution,T1059,SMP-EPG-03,
+AL-000228,11/11/2026 11:29,Internal port scan,Medium,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000229,11/11/2026 11:42,Security agent stopped,Low,Endpoint detection (EDR),Defense Evasion,T1562,SMP-EPG-03,
+AL-000230,11/11/2026 12:29,Web directory brute force,P4,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000231,11/11/2026 13:00,External vulnerability scan,low,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,
+AL-000232,11/11/2026 13:00,Multiple failed logins followed by success,Medium,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-02,
+AL-000233,11/11/2026 13:31,Token manipulation detected,Medium,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DC-01,
+AL-000234,11/11/2026 13:47,Scheduled task created on server,low,Endpoint detection (EDR),Persistence,T1053,SMP-WEB-03,
+AL-000235,11/11/2026 13:54,Security agent stopped,Medium,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-02,CS-00055
+AL-000236,11/11/2026 13:59,Event log cleared,Low,Endpoint detection (EDR),Defense Evasion,T1562,SMP-WEB-03,
+AL-000237,11/11/2026 16:00,Web directory brute force,low,Web proxy,Reconnaissance,T1595,SMP-WEB-01,
+AL-000238,11/11/2026 16:24,Phishing link clicked from external sender,P4,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000239,11/11/2026 17:12,Script interpreter spawned by office application,Medium,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,
+AL-000240,11/11/2026 17:55,External vulnerability scan,moderate,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,CS-00056
+AL-000241,11/11/2026 18:08,Internal port scan,High,SIEM correlation,Discovery,T1046,SMP-DC-04,CS-00057
+AL-000242,11/11/2026 18:26,Login from new country after password spray,Medium,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000243,11/11/2026 19:48,Phishing link clicked from external sender,P4,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000244,11/11/2026 23:17,Remote service creation on peer host,informational,SIEM correlation,Lateral Movement,T1021,SMP-DC-03,
+AL-000245,12/11/2026 03:50,Account added to privileged group,informational,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-EPG-03,
+AL-000246,12/11/2026 08:31,Connection to known C2 address,moderate,Web proxy,Command and Control,T1071,SMP-WEB-03,
+AL-000247,12/11/2026 08:32,Unsigned binary run from temp folder,P3,Endpoint detection (EDR),Execution,T1059,SMP-DC-04,
+AL-000248,12/11/2026 08:51,Connection to known C2 address,high,Web proxy,Command and Control,T1071,SMP-WEB-03,CS-00058
+AL-000249,12/11/2026 09:44,Event log cleared,informational,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-05,
+AL-000250,12/11/2026 10:03,Bulk LDAP enumeration,P4,SIEM correlation,Discovery,T1046,SMP-DC-02,
+AL-000251,12/11/2026 12:50,New service installed,P1,Endpoint detection (EDR),Persistence,T1053,SMP-EPG-01,CS-00059
+AL-000252,12/11/2026 13:49,Phishing link clicked from external sender,informational,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000253,12/11/2026 14:12,Web directory brute force,3,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000254,12/11/2026 14:54,Multiple failed logins followed by success,P2,Endpoint detection (EDR),Credential Access,T1110,SMP-EPG-01,CS-00059
+AL-000255,12/11/2026 15:04,Script interpreter spawned by office application,Low,Endpoint detection (EDR),Execution,T1059,SMP-DB-02,
+AL-000256,12/11/2026 15:10,Web directory brute force,Medium,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000257,12/11/2026 15:22,Macro-enabled attachment opened,P4,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000258,12/11/2026 16:05,Bulk LDAP enumeration,High,SIEM correlation,Discovery,T1046,SMP-DC-02,CS-00060
+AL-000259,12/11/2026 16:13,SMB admin share access,Low,SIEM correlation,Lateral Movement,T1021,SMP-DC-04,
+AL-000260,12/11/2026 16:31,External vulnerability scan,low,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000261,12/11/2026 17:30,Unsigned binary run from temp folder,P3,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,CS-00061
+AL-000262,12/11/2026 20:43,Web directory brute force,low,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000263,12/11/2026 20:48,Network share enumeration,P3,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000264,12/11/2026 20:50,Macro-enabled attachment opened,Medium,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000265,13/11/2026 06:35,Process injection into lsass,high,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-02,CS-00062
+AL-000266,13/11/2026 07:59,External vulnerability scan,informational,Web proxy,Reconnaissance,T1595,SMP-WEB-01,
+AL-000267,13/11/2026 09:15,Encoded PowerShell command,P3,Endpoint detection (EDR),Execution,T1059,SMP-WEB-03,
+AL-000268,13/11/2026 10:34,RDP from workstation to server,moderate,SIEM correlation,Lateral Movement,T1021,SMP-DC-04,
+AL-000269,13/11/2026 10:38,Internal port scan,2,SIEM correlation,Discovery,T1046,SMP-DC-01,CS-00063
+AL-000270,13/11/2026 11:04,Web directory brute force,P3,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,CS-00064
+AL-000271,13/11/2026 11:10,Registry run key added,Medium,Endpoint detection (EDR),Persistence,T1053,SMP-EPG-01,
+AL-000272,13/11/2026 11:20,Encoded PowerShell command,informational,Endpoint detection (EDR),Execution,T1059,SMP-DB-01,
+AL-000273,13/11/2026 11:43,Login from new country after password spray,Low,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000274,13/11/2026 11:45,Process injection into lsass,low,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-01,
+AL-000275,13/11/2026 11:51,External vulnerability scan,P3,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000276,13/11/2026 12:00,External vulnerability scan,Medium,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000277,13/11/2026 13:44,Registry run key added,Low,Endpoint detection (EDR),Persistence,T1053,SMP-WEB-03,
+AL-000278,13/11/2026 14:32,Event log cleared,low,SIEM correlation,Defense Evasion,T1562,SMP-DC-01,
+AL-000279,13/11/2026 14:59,Registry run key added,informational,Endpoint detection (EDR),Persistence,T1053,SMP-WEB-02,
+AL-000280,13/11/2026 15:17,Bulk LDAP enumeration,informational,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000281,13/11/2026 15:54,Login from new country after password spray,low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000282,13/11/2026 16:43,Registry run key added,P3,Endpoint detection (EDR),Persistence,T1053,SMP-DC-05,CS-00065
+AL-000283,13/11/2026 17:30,Network share enumeration,moderate,SIEM correlation,Discovery,T1046,SMP-DC-04,
+AL-000284,13/11/2026 18:07,Token manipulation detected,informational,SIEM correlation,Privilege Escalation,T1078,SMP-DC-04,
+AL-000285,13/11/2026 19:02,Account added to privileged group,P4,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DC-01,
+AL-000286,13/11/2026 19:30,Connection to known C2 address,P2,Perimeter firewall,Command and Control,T1071,SMP-FW-01,CS-00066
+AL-000287,14/11/2026 00:13,Token manipulation detected,Low,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DB-03,
+AL-000288,14/11/2026 00:53,Login from new country after password spray,High,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00067
+AL-000289,14/11/2026 01:58,Login from new country after password spray,2,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000290,14/11/2026 06:49,Script interpreter spawned by office application,informational,Endpoint detection (EDR),Execution,T1059,SMP-DB-03,
+AL-000291,14/11/2026 09:36,Login from new country after password spray,Medium,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000292,14/11/2026 11:51,Large transfer to external host,Low,Web proxy,Exfiltration,T1048,SMP-WEB-01,CS-00068
+AL-000293,14/11/2026 12:46,Encoded PowerShell command,informational,Endpoint detection (EDR),Execution,T1059,SMP-DB-03,
+AL-000294,14/11/2026 14:24,Phishing link clicked from external sender,moderate,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000295,14/11/2026 15:52,Encoded PowerShell command,informational,Endpoint detection (EDR),Execution,T1059,SMP-WEB-02,
+AL-000296,14/11/2026 18:08,Login from new country after password spray,high,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000297,14/11/2026 20:54,Kerberoasting pattern,2,SIEM correlation,Credential Access,T1110,SMP-DC-02,
+AL-000298,15/11/2026 02:43,Remote service creation on peer host,2,SIEM correlation,Lateral Movement,T1021,SMP-DC-03,
+AL-000299,15/11/2026 04:43,Web directory brute force,Medium,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000300,15/11/2026 07:15,Macro-enabled attachment opened,Low,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00069
+AL-000301,15/11/2026 07:41,Login from new country after password spray,Low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000302,15/11/2026 09:05,Login from new country after password spray,P1,Web proxy,Initial Access,T1566,SMP-WEB-01,CS-00070
+AL-000303,15/11/2026 09:27,Kerberoasting pattern,Medium,SIEM correlation,Credential Access,T1110,SMP-DC-03,
+AL-000304,15/11/2026 11:19,RDP from workstation to server,P3,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000305,15/11/2026 11:26,Unsigned binary run from temp folder,P1,Endpoint detection (EDR),Execution,T1059,SMP-DC-02,CS-00071
+AL-000306,15/11/2026 13:43,Network share enumeration,P4,SIEM correlation,Discovery,T1046,SMP-DC-03,CS-00072
+AL-000307,15/11/2026 14:05,Multiple failed logins followed by success,moderate,Endpoint detection (EDR),Credential Access,T1110,SMP-EPG-03,
+AL-000308,15/11/2026 14:21,Unsigned binary run from temp folder,Low,Endpoint detection (EDR),Execution,T1059,SMP-WEB-01,
+AL-000309,15/11/2026 14:41,External vulnerability scan,informational,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000310,15/11/2026 16:09,Encoded PowerShell command,P3,Endpoint detection (EDR),Execution,T1059,SMP-DC-03,CS-00073
+AL-000311,15/11/2026 16:13,Script interpreter spawned by office application,Low,Endpoint detection (EDR),Execution,T1059,SMP-EPG-01,
+AL-000312,15/11/2026 17:29,Internal port scan,informational,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000313,15/11/2026 17:58,Account added to privileged group,low,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DB-01,
+AL-000314,15/11/2026 18:27,External vulnerability scan,low,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,
+AL-000315,15/11/2026 18:45,External vulnerability scan,High,Web proxy,Reconnaissance,T1595,SMP-WEB-02,CS-00074
+AL-000316,15/11/2026 19:06,Macro-enabled attachment opened,P3,Web proxy,Initial Access,T1566,SMP-WEB-02,CS-00074
+AL-000317,15/11/2026 19:11,Credential dumping tool signature,3,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-01,CS-00075
+AL-000318,15/11/2026 20:46,Macro-enabled attachment opened,low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000319,15/11/2026 21:28,Web directory brute force,low,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000320,16/11/2026 02:30,Macro-enabled attachment opened,low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000321,16/11/2026 06:16,Mass file rename pattern,low,Endpoint detection (EDR),Impact,T1486,SMP-WEB-03,
+AL-000322,16/11/2026 08:00,Credential dumping tool signature,critical,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-03,CS-00076
+AL-000323,16/11/2026 08:51,Bulk LDAP enumeration,Low,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000324,16/11/2026 09:02,Multiple failed logins followed by success,low,Endpoint detection (EDR),Credential Access,T1110,SMP-WEB-02,
+AL-000325,16/11/2026 09:31,External vulnerability scan,P3,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,
+AL-000326,16/11/2026 09:38,Phishing link clicked from external sender,2,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000327,16/11/2026 09:42,Scheduled task created on server,low,SIEM correlation,Persistence,T1053,SMP-DC-01,
+AL-000328,16/11/2026 09:47,Macro-enabled attachment opened,P2,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000329,16/11/2026 11:07,Network share enumeration,moderate,SIEM correlation,Discovery,T1046,SMP-DC-03,
+AL-000330,16/11/2026 12:08,Web directory brute force,Low,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000331,16/11/2026 12:20,Remote service creation on peer host,2,SIEM correlation,Lateral Movement,T1021,SMP-DC-03,
+AL-000332,16/11/2026 14:04,Phishing link clicked from external sender,Low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000333,16/11/2026 14:32,Account added to privileged group,P4,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DB-01,
+AL-000334,16/11/2026 14:41,Script interpreter spawned by office application,low,Endpoint detection (EDR),Execution,T1059,SMP-WEB-01,
+AL-000335,16/11/2026 16:04,Account added to privileged group,moderate,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-WEB-03,
+AL-000336,16/11/2026 16:34,Phishing link clicked from external sender,P4,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000337,16/11/2026 18:23,Security agent stopped,P3,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-03,
+AL-000338,16/11/2026 19:05,SMB admin share access,P3,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000339,16/11/2026 19:11,Network share enumeration,moderate,SIEM correlation,Discovery,T1046,SMP-DC-04,
+AL-000340,16/11/2026 20:29,Large transfer to external host,high,Database activity monitor,Exfiltration,T1048,SMP-DB-03,CS-00077
+AL-000341,16/11/2026 21:47,Connection to known C2 address,Low,Web proxy,Command and Control,T1071,SMP-WEB-02,
+AL-000342,16/11/2026 22:30,Encoded PowerShell command,low,Endpoint detection (EDR),Execution,T1059,SMP-DC-01,
+AL-000343,17/11/2026 01:32,Process injection into lsass,3,Endpoint detection (EDR),Defense Evasion,T1562,SMP-WEB-01,
+AL-000344,17/11/2026 05:14,Login from new country after password spray,informational,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000345,17/11/2026 05:16,RDP from workstation to server,informational,SIEM correlation,Lateral Movement,T1021,SMP-DC-03,
+AL-000346,17/11/2026 08:50,Phishing link clicked from external sender,Low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000347,17/11/2026 08:59,Script interpreter spawned by office application,P3,Endpoint detection (EDR),Execution,T1059,SMP-DB-01,
+AL-000348,17/11/2026 09:04,Beaconing to newly registered domain,P3,Web proxy,Command and Control,T1071,SMP-WEB-01,
+AL-000349,17/11/2026 09:45,SMB admin share access,P4,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000350,17/11/2026 10:01,Event log cleared,P2,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-03,CS-00078
+AL-000351,17/11/2026 10:04,Login from new country after password spray,Medium,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000352,17/11/2026 10:31,Process injection into lsass,Low,Endpoint detection (EDR),Defense Evasion,T1562,SMP-EPG-01,
+AL-000353,17/11/2026 10:47,Registry run key added,P3,Endpoint detection (EDR),Persistence,T1053,SMP-DC-02,
+AL-000354,17/11/2026 12:00,Script interpreter spawned by office application,low,Endpoint detection (EDR),Execution,T1059,SMP-EPG-01,
+AL-000355,17/11/2026 12:04,Script interpreter spawned by office application,informational,Endpoint detection (EDR),Execution,T1059,SMP-WEB-02,
+AL-000356,17/11/2026 12:29,External vulnerability scan,High,Web proxy,Reconnaissance,T1595,SMP-WEB-03,CS-00079
+AL-000357,17/11/2026 13:21,Macro-enabled attachment opened,Low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000358,17/11/2026 16:32,Web directory brute force,P4,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000359,17/11/2026 17:30,Internal port scan,P2,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000360,17/11/2026 17:39,Script interpreter spawned by office application,P2,Endpoint detection (EDR),Execution,T1059,SMP-DC-01,
+AL-000361,17/11/2026 17:46,New service installed,P4,Endpoint detection (EDR),Persistence,T1053,SMP-WEB-03,
+AL-000362,17/11/2026 17:48,Encoded PowerShell command,Low,Endpoint detection (EDR),Execution,T1059,SMP-DB-03,
+AL-000363,17/11/2026 18:27,Bulk LDAP enumeration,critical,Perimeter firewall,Discovery,T1046,SMP-FW-01,CS-00080
+AL-000364,17/11/2026 18:29,Phishing link clicked from external sender,moderate,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000365,17/11/2026 19:21,External vulnerability scan,P2,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,
+AL-000366,17/11/2026 20:13,Mass file rename pattern,High,Endpoint detection (EDR),Impact,T1486,SMP-DC-04,CS-00081
+AL-000367,17/11/2026 20:16,External vulnerability scan,P4,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,CS-00080
+AL-000368,18/11/2026 00:42,Scheduled task created on server,Medium,Endpoint detection (EDR),Persistence,T1053,SMP-DB-03,
+AL-000369,18/11/2026 06:26,Encoded PowerShell command,P1,Endpoint detection (EDR),Execution,T1059,SMP-WEB-01,CS-00082
+AL-000370,18/11/2026 06:28,Network share enumeration,P2,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000371,18/11/2026 08:05,SMB admin share access,2,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000372,18/11/2026 08:40,Macro-enabled attachment opened,Medium,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000373,18/11/2026 09:23,Network share enumeration,informational,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000374,18/11/2026 09:47,Connection to known C2 address,informational,Perimeter firewall,Command and Control,T1071,SMP-FW-02,
+AL-000375,18/11/2026 10:53,External vulnerability scan,Medium,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000376,18/11/2026 11:42,Large transfer to external host,informational,Web proxy,Exfiltration,T1048,SMP-WEB-01,
+AL-000377,18/11/2026 12:25,Credential dumping tool signature,informational,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-05,
+AL-000378,18/11/2026 13:01,DNS tunnelling pattern,P4,Web proxy,Command and Control,T1071,SMP-WEB-02,
+AL-000379,18/11/2026 13:29,Script interpreter spawned by office application,informational,Endpoint detection (EDR),Execution,T1059,SMP-DB-01,
+AL-000380,18/11/2026 13:52,Process injection into lsass,P4,SIEM correlation,Defense Evasion,T1562,SMP-DC-03,
+AL-000381,18/11/2026 14:20,Unsigned binary run from temp folder,informational,Endpoint detection (EDR),Execution,T1059,SMP-DB-01,
+AL-000382,18/11/2026 14:56,Account added to privileged group,moderate,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-WEB-02,
+AL-000383,18/11/2026 16:22,DNS tunnelling pattern,moderate,Web proxy,Command and Control,T1071,SMP-WEB-03,
+AL-000384,18/11/2026 17:14,Script interpreter spawned by office application,2,Endpoint detection (EDR),Execution,T1059,SMP-DB-03,
+AL-000385,18/11/2026 17:22,Process injection into lsass,2,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-03,
+AL-000386,18/11/2026 17:24,Internal port scan,low,SIEM correlation,Discovery,T1046,SMP-DC-01,
+AL-000387,18/11/2026 18:41,Upload to personal cloud storage,informational,Database activity monitor,Exfiltration,T1048,SMP-DB-03,
+AL-000388,18/11/2026 19:47,Credential dumping tool signature,P4,Endpoint detection (EDR),Credential Access,T1110,SMP-WEB-01,CS-00083
+AL-000389,18/11/2026 20:38,Internal port scan,Low,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000390,18/11/2026 23:57,Account added to privileged group,P3,SIEM correlation,Privilege Escalation,T1078,SMP-DC-03,
+AL-000391,19/11/2026 01:45,Encoded PowerShell command,P3,Endpoint detection (EDR),Execution,T1059,SMP-DC-03,
+AL-000392,19/11/2026 05:07,Credential dumping tool signature,low,SIEM correlation,Credential Access,T1110,SMP-DC-01,
+AL-000393,19/11/2026 07:09,Multiple failed logins followed by success,3,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-01,CS-00084
+AL-000394,19/11/2026 07:55,Kerberoasting pattern,P2,Endpoint detection (EDR),Credential Access,T1110,SMP-EPG-03,CS-00085
+AL-000395,19/11/2026 08:11,Web directory brute force,3,Web proxy,Reconnaissance,T1595,SMP-WEB-03,CS-00086
+AL-000396,19/11/2026 08:11,Network share enumeration,critical,Perimeter firewall,Discovery,T1046,SMP-FW-01,CS-00087
+AL-000397,19/11/2026 09:47,Multiple failed logins followed by success,3,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-02,CS-00088
+AL-000398,19/11/2026 10:26,Bulk LDAP enumeration,high,SIEM correlation,Discovery,T1046,SMP-DC-02,CS-00088
+AL-000399,19/11/2026 11:54,Login from new country after password spray,P4,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000400,19/11/2026 12:30,Macro-enabled attachment opened,low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000401,19/11/2026 13:05,Kerberoasting pattern,Critical,Endpoint detection (EDR),Credential Access,T1110,SMP-EPG-03,CS-00089
+AL-000402,19/11/2026 14:07,Web directory brute force,4,Web proxy,Reconnaissance,T1595,SMP-WEB-02,CS-00090
+AL-000403,19/11/2026 14:43,Login from new country after password spray,P2,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00091
+AL-000404,19/11/2026 16:38,External vulnerability scan,Low,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000405,19/11/2026 18:24,Account added to privileged group,P1,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DB-01,CS-00092
+AL-000406,19/11/2026 20:27,Encoded PowerShell command,informational,Endpoint detection (EDR),Execution,T1059,SMP-EPG-03,
+AL-000407,19/11/2026 22:02,Bulk LDAP enumeration,moderate,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000408,19/11/2026 22:58,Event log cleared,high,SIEM correlation,Defense Evasion,T1562,SMP-DC-03,CS-00093
+AL-000409,19/11/2026 23:45,Credential dumping tool signature,moderate,SIEM correlation,Credential Access,T1110,SMP-DC-04,
+AL-000410,20/11/2026 00:35,Bulk LDAP enumeration,Medium,SIEM correlation,Discovery,T1046,SMP-DC-04,
+AL-000411,20/11/2026 07:31,SMB admin share access,Low,SIEM correlation,Lateral Movement,T1021,SMP-DC-04,
+AL-000412,20/11/2026 07:53,Unsigned binary run from temp folder,low,Endpoint detection (EDR),Execution,T1059,SMP-DB-02,
+AL-000413,20/11/2026 09:07,Registry run key added,P4,Endpoint detection (EDR),Persistence,T1053,SMP-EPG-03,
+AL-000414,20/11/2026 09:32,Login from new country after password spray,High,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00094
+AL-000415,20/11/2026 09:55,Credential dumping tool signature,P4,Endpoint detection (EDR),Credential Access,T1110,SMP-WEB-02,
+AL-000416,20/11/2026 10:01,Encoded PowerShell command,P4,Endpoint detection (EDR),Execution,T1059,SMP-EPG-01,
+AL-000417,20/11/2026 10:06,Multiple failed logins followed by success,moderate,SIEM correlation,Credential Access,T1110,SMP-DC-04,
+AL-000418,20/11/2026 11:07,Encoded PowerShell command,P4,Endpoint detection (EDR),Execution,T1059,SMP-EPG-03,
+AL-000419,20/11/2026 11:35,Internal port scan,P4,SIEM correlation,Discovery,T1046,SMP-DC-02,
+AL-000420,20/11/2026 11:59,Credential dumping tool signature,2,SIEM correlation,Credential Access,T1110,SMP-DC-02,
+AL-000421,20/11/2026 12:23,Account added to privileged group,low,SIEM correlation,Privilege Escalation,T1078,SMP-DC-03,
+AL-000422,20/11/2026 13:18,Script interpreter spawned by office application,low,Endpoint detection (EDR),Execution,T1059,SMP-WEB-01,
+AL-000423,20/11/2026 14:19,Network share enumeration,Low,SIEM correlation,Discovery,T1046,SMP-DC-02,
+AL-000424,20/11/2026 15:23,Registry run key added,Medium,Endpoint detection (EDR),Persistence,T1053,SMP-DB-01,
+AL-000425,20/11/2026 15:43,Script interpreter spawned by office application,P4,Endpoint detection (EDR),Execution,T1059,SMP-DB-02,CS-00095
+AL-000426,20/11/2026 16:43,Login from new country after password spray,low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000427,20/11/2026 20:12,Encoded PowerShell command,low,Endpoint detection (EDR),Execution,T1059,SMP-WEB-01,
+AL-000428,20/11/2026 20:36,Multiple failed logins followed by success,critical,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-02,CS-00096
+AL-000429,20/11/2026 22:04,Macro-enabled attachment opened,High,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00097
+AL-000430,20/11/2026 22:15,Web directory brute force,moderate,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000431,20/11/2026 22:21,Script interpreter spawned by office application,Low,Endpoint detection (EDR),Execution,T1059,SMP-WEB-03,
+AL-000432,21/11/2026 00:05,Credential dumping tool signature,P4,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-02,
+AL-000433,21/11/2026 04:22,External vulnerability scan,moderate,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000434,21/11/2026 07:24,Credential dumping tool signature,2,Endpoint detection (EDR),Credential Access,T1110,SMP-EPG-01,
+AL-000435,21/11/2026 09:33,DNS tunnelling pattern,P2,Web proxy,Command and Control,T1071,SMP-WEB-02,CS-00098
+AL-000436,21/11/2026 10:32,Token manipulation detected,P4,SIEM correlation,Privilege Escalation,T1078,SMP-DC-02,
+AL-000437,21/11/2026 11:32,Encoded PowerShell command,P4,Endpoint detection (EDR),Execution,T1059,SMP-DC-03,
+AL-000438,21/11/2026 12:21,New service installed,2,SIEM correlation,Persistence,T1053,SMP-DC-03,
+AL-000439,21/11/2026 12:41,Script interpreter spawned by office application,P1,Endpoint detection (EDR),Execution,T1059,SMP-EPG-01,CS-00099
+AL-000440,21/11/2026 13:26,Script interpreter spawned by office application,P4,Endpoint detection (EDR),Execution,T1059,SMP-DC-01,
+AL-000441,21/11/2026 13:59,Phishing link clicked from external sender,P4,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000442,21/11/2026 14:09,Script interpreter spawned by office application,informational,Endpoint detection (EDR),Execution,T1059,SMP-EPG-03,
+AL-000443,21/11/2026 14:14,Login from new country after password spray,low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000444,21/11/2026 15:00,Login from new country after password spray,P2,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000445,21/11/2026 15:11,External vulnerability scan,P4,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000446,21/11/2026 16:55,Phishing link clicked from external sender,low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000447,21/11/2026 18:45,Macro-enabled attachment opened,informational,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000448,21/11/2026 18:47,Multiple failed logins followed by success,P4,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-03,
+AL-000449,21/11/2026 19:37,Security agent stopped,Medium,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-03,
+AL-000450,21/11/2026 21:36,Beaconing to newly registered domain,P2,Perimeter firewall,Command and Control,T1071,SMP-FW-01,CS-00100
+AL-000451,22/11/2026 00:26,Login from new country after password spray,moderate,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000452,22/11/2026 06:45,Process injection into lsass,informational,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-04,
+AL-000453,22/11/2026 07:10,Token manipulation detected,P3,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-WEB-01,
+AL-000454,22/11/2026 08:32,Multiple failed logins followed by success,P3,SIEM correlation,Credential Access,T1110,SMP-DC-03,
+AL-000455,22/11/2026 08:43,Connection to known C2 address,High,Perimeter firewall,Command and Control,T1071,SMP-FW-02,CS-00101
+AL-000456,22/11/2026 10:39,RDP from workstation to server,moderate,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000457,22/11/2026 11:23,Multiple failed logins followed by success,high,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-01,CS-00102
+AL-000458,22/11/2026 12:23,Large transfer to external host,low,Web proxy,Exfiltration,T1048,SMP-WEB-02,
+AL-000459,22/11/2026 12:58,Upload to personal cloud storage,2,Database activity monitor,Exfiltration,T1048,SMP-DB-03,
+AL-000460,22/11/2026 13:18,Phishing link clicked from external sender,moderate,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000461,22/11/2026 18:13,RDP from workstation to server,high,SIEM correlation,Lateral Movement,T1021,SMP-DC-03,CS-00103
+AL-000462,22/11/2026 18:23,Login from new country after password spray,Medium,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000463,22/11/2026 19:22,External vulnerability scan,2,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000464,22/11/2026 22:41,Script interpreter spawned by office application,2,Endpoint detection (EDR),Execution,T1059,SMP-DC-02,CS-00104
+AL-000465,23/11/2026 08:31,Internal port scan,P3,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000466,23/11/2026 08:35,Remote service creation on peer host,P4,SIEM correlation,Lateral Movement,T1021,SMP-DC-04,
+AL-000467,23/11/2026 08:48,Script interpreter spawned by office application,P4,Endpoint detection (EDR),Execution,T1059,SMP-EPG-01,
+AL-000468,23/11/2026 09:36,Unsigned binary run from temp folder,High,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,CS-00105
+AL-000469,23/11/2026 10:37,Script interpreter spawned by office application,high,Endpoint detection (EDR),Execution,T1059,SMP-DC-01,CS-00106
+AL-000470,23/11/2026 10:50,Unsigned binary run from temp folder,P4,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,CS-00105
+AL-000471,23/11/2026 11:07,Scheduled task created on server,2,Endpoint detection (EDR),Persistence,T1053,SMP-WEB-02,
+AL-000472,23/11/2026 11:11,Script interpreter spawned by office application,Medium,Endpoint detection (EDR),Execution,T1059,SMP-DC-02,
+AL-000473,23/11/2026 12:39,Encoded PowerShell command,2,Endpoint detection (EDR),Execution,T1059,SMP-DB-02,
+AL-000474,23/11/2026 15:25,Phishing link clicked from external sender,P4,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000475,23/11/2026 16:51,Phishing link clicked from external sender,Low,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000476,23/11/2026 17:55,Upload to personal cloud storage,P3,Database activity monitor,Exfiltration,T1048,SMP-DB-03,CS-00107
+AL-000477,23/11/2026 18:20,Remote service creation on peer host,informational,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000478,23/11/2026 19:16,Account added to privileged group,critical,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DC-05,CS-00108
+AL-000479,23/11/2026 20:59,RDP from workstation to server,P4,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000480,23/11/2026 21:41,New service installed,moderate,Endpoint detection (EDR),Persistence,T1053,SMP-DC-04,
+AL-000481,23/11/2026 22:13,Multiple failed logins followed by success,P4,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-01,
+AL-000482,24/11/2026 01:05,Large transfer to external host,low,Database activity monitor,Exfiltration,T1048,SMP-DB-02,
+AL-000483,24/11/2026 07:29,Script interpreter spawned by office application,P2,Endpoint detection (EDR),Execution,T1059,SMP-DB-01,
+AL-000484,24/11/2026 07:51,Security agent stopped,2,Endpoint detection (EDR),Defense Evasion,T1562,SMP-WEB-02,
+AL-000485,24/11/2026 07:59,Internal port scan,2,SIEM correlation,Discovery,T1046,SMP-DC-01,
+AL-000486,24/11/2026 08:17,Unsigned binary run from temp folder,High,Endpoint detection (EDR),Execution,T1059,SMP-WEB-03,CS-00109
+AL-000487,24/11/2026 08:24,Scheduled task created on server,P4,SIEM correlation,Persistence,T1053,SMP-DC-04,
+AL-000488,24/11/2026 09:59,Upload to personal cloud storage,P3,Perimeter firewall,Exfiltration,T1048,SMP-FW-02,
+AL-000489,24/11/2026 11:12,Network share enumeration,critical,Perimeter firewall,Discovery,T1046,SMP-FW-02,CS-00110
+AL-000490,24/11/2026 11:32,Upload to personal cloud storage,low,Web proxy,Exfiltration,T1048,SMP-WEB-01,
+AL-000491,24/11/2026 11:33,External vulnerability scan,P4,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000492,24/11/2026 12:28,Bulk LDAP enumeration,high,SIEM correlation,Discovery,T1046,SMP-DC-03,CS-00111
+AL-000493,24/11/2026 12:45,External vulnerability scan,Low,Web proxy,Reconnaissance,T1595,SMP-WEB-01,
+AL-000494,24/11/2026 12:48,Encoded PowerShell command,2,Endpoint detection (EDR),Execution,T1059,SMP-WEB-02,
+AL-000495,24/11/2026 13:53,Macro-enabled attachment opened,High,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000496,24/11/2026 14:10,Process injection into lsass,Low,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-03,
+AL-000497,24/11/2026 14:23,Encoded PowerShell command,3,Endpoint detection (EDR),Execution,T1059,SMP-EPG-01,CS-00112
+AL-000498,24/11/2026 14:40,Large transfer to external host,low,Perimeter firewall,Exfiltration,T1048,SMP-FW-02,
+AL-000499,24/11/2026 14:41,Encoded PowerShell command,P4,Endpoint detection (EDR),Execution,T1059,SMP-DC-04,
+AL-000500,24/11/2026 14:42,Encoded PowerShell command,low,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,
+AL-000501,24/11/2026 16:57,Encoded PowerShell command,Low,Endpoint detection (EDR),Execution,T1059,SMP-DC-01,
+AL-000502,24/11/2026 17:58,Bulk LDAP enumeration,P3,SIEM correlation,Discovery,T1046,SMP-DC-04,CS-00113
+AL-000503,24/11/2026 18:07,Script interpreter spawned by office application,critical,Endpoint detection (EDR),Execution,T1059,SMP-WEB-03,CS-00114
+AL-000504,24/11/2026 20:45,Registry run key added,P3,SIEM correlation,Persistence,T1053,SMP-DC-04,
+AL-000505,25/11/2026 01:30,Macro-enabled attachment opened,high,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000506,25/11/2026 03:50,Upload to personal cloud storage,2,Database activity monitor,Exfiltration,T1048,SMP-DB-02,
+AL-000507,25/11/2026 05:26,External vulnerability scan,P3,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000508,25/11/2026 06:28,Event log cleared,informational,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-01,
+AL-000509,25/11/2026 08:07,External vulnerability scan,P4,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000510,25/11/2026 08:21,Process injection into lsass,informational,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-02,
+AL-000511,25/11/2026 09:08,Large transfer to external host,3,Database activity monitor,Exfiltration,T1048,SMP-DB-02,CS-00115
+AL-000512,25/11/2026 09:21,Unsigned binary run from temp folder,informational,Endpoint detection (EDR),Execution,T1059,SMP-EPG-03,
+AL-000513,25/11/2026 09:42,Remote service creation on peer host,Low,SIEM correlation,Lateral Movement,T1021,SMP-DC-02,
+AL-000514,25/11/2026 10:40,Unsigned binary run from temp folder,P4,Endpoint detection (EDR),Execution,T1059,SMP-DC-03,
+AL-000515,25/11/2026 11:03,Beaconing to newly registered domain,Medium,Perimeter firewall,Command and Control,T1071,SMP-FW-02,
+AL-000516,25/11/2026 11:05,Kerberoasting pattern,Critical,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-05,CS-00116
+AL-000517,25/11/2026 12:36,DNS tunnelling pattern,P2,Web proxy,Command and Control,T1071,SMP-WEB-01,
+AL-000518,25/11/2026 12:50,RDP from workstation to server,low,SIEM correlation,Lateral Movement,T1021,SMP-DC-01,
+AL-000519,25/11/2026 13:28,Macro-enabled attachment opened,High,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000520,25/11/2026 14:11,Large transfer to external host,High,Perimeter firewall,Exfiltration,T1048,SMP-FW-01,CS-00117
+AL-000521,25/11/2026 15:13,Encoded PowerShell command,Medium,Endpoint detection (EDR),Execution,T1059,SMP-WEB-02,
+AL-000522,25/11/2026 16:43,New service installed,moderate,SIEM correlation,Persistence,T1053,SMP-DC-01,
+AL-000523,25/11/2026 19:00,Internal port scan,low,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000524,25/11/2026 20:44,Macro-enabled attachment opened,Low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000525,25/11/2026 22:11,New service installed,high,SIEM correlation,Persistence,T1053,SMP-DC-03,
+AL-000526,26/11/2026 07:32,Event log cleared,low,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-03,
+AL-000527,26/11/2026 08:04,Web directory brute force,low,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000528,26/11/2026 09:16,Web directory brute force,2,Web proxy,Reconnaissance,T1595,SMP-WEB-02,
+AL-000529,26/11/2026 09:20,Large transfer to external host,Low,Perimeter firewall,Exfiltration,T1048,SMP-FW-01,
+AL-000530,26/11/2026 09:42,RDP from workstation to server,low,SIEM correlation,Lateral Movement,T1021,SMP-DC-01,
+AL-000531,26/11/2026 10:15,Account added to privileged group,2,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-WEB-03,
+AL-000532,26/11/2026 10:47,Macro-enabled attachment opened,informational,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000533,26/11/2026 10:55,Bulk LDAP enumeration,P2,Perimeter firewall,Discovery,T1046,SMP-FW-02,CS-00118
+AL-000534,26/11/2026 11:18,Macro-enabled attachment opened,moderate,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000535,26/11/2026 11:58,Login from new country after password spray,Low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000536,26/11/2026 12:00,Macro-enabled attachment opened,low,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000537,26/11/2026 12:01,Credential dumping tool signature,informational,Endpoint detection (EDR),Credential Access,T1110,SMP-WEB-01,
+AL-000538,26/11/2026 13:55,Macro-enabled attachment opened,Low,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000539,26/11/2026 14:30,Unsigned binary run from temp folder,Low,Endpoint detection (EDR),Execution,T1059,SMP-EPG-01,
+AL-000540,26/11/2026 14:35,Beaconing to newly registered domain,P3,Web proxy,Command and Control,T1071,SMP-WEB-02,
+AL-000541,26/11/2026 15:05,Account added to privileged group,2,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DC-03,
+AL-000542,26/11/2026 15:05,Registry run key added,P4,Endpoint detection (EDR),Persistence,T1053,SMP-DC-01,
+AL-000543,26/11/2026 15:08,Kerberoasting pattern,low,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-02,
+AL-000544,26/11/2026 16:05,SMB admin share access,Low,SIEM correlation,Lateral Movement,T1021,SMP-DC-04,
+AL-000545,26/11/2026 16:10,Account added to privileged group,low,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DC-04,
+AL-000546,26/11/2026 16:34,Macro-enabled attachment opened,Low,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000547,26/11/2026 17:45,DNS tunnelling pattern,P2,Perimeter firewall,Command and Control,T1071,SMP-FW-01,CS-00119
+AL-000548,26/11/2026 18:26,Scheduled task created on server,Low,Endpoint detection (EDR),Persistence,T1053,SMP-WEB-03,
+AL-000549,26/11/2026 19:53,Encoded PowerShell command,Low,Endpoint detection (EDR),Execution,T1059,SMP-EPG-03,
+AL-000550,26/11/2026 21:28,DNS tunnelling pattern,informational,Perimeter firewall,Command and Control,T1071,SMP-FW-01,
+AL-000551,26/11/2026 22:21,RDP from workstation to server,P4,SIEM correlation,Lateral Movement,T1021,SMP-DC-03,
+AL-000552,27/11/2026 04:21,Login from new country after password spray,P3,Web proxy,Initial Access,T1566,SMP-WEB-02,CS-00120
+AL-000553,27/11/2026 08:43,Script interpreter spawned by office application,Low,Endpoint detection (EDR),Execution,T1059,SMP-WEB-01,
+AL-000554,27/11/2026 09:11,Connection to known C2 address,4,Web proxy,Command and Control,T1071,SMP-WEB-01,CS-00121
+AL-000555,27/11/2026 09:15,External vulnerability scan,Medium,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,
+AL-000556,27/11/2026 09:16,Credential dumping tool signature,2,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-04,
+AL-000557,27/11/2026 09:21,Account added to privileged group,P4,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-WEB-03,
+AL-000558,27/11/2026 09:33,Encoded PowerShell command,High,Endpoint detection (EDR),Execution,T1059,SMP-DC-02,
+AL-000559,27/11/2026 10:32,Login from new country after password spray,3,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000560,27/11/2026 10:32,Security agent stopped,P3,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-05,
+AL-000561,27/11/2026 11:03,Process injection into lsass,2,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-04,
+AL-000562,27/11/2026 11:33,Scheduled task created on server,low,SIEM correlation,Persistence,T1053,SMP-DC-04,
+AL-000563,27/11/2026 11:39,External vulnerability scan,critical,Web proxy,Reconnaissance,T1595,SMP-WEB-02,CS-00122
+AL-000564,27/11/2026 11:40,DNS tunnelling pattern,high,Perimeter firewall,Command and Control,T1071,SMP-FW-01,CS-00123
+AL-000565,27/11/2026 12:05,Account added to privileged group,P2,SIEM correlation,Privilege Escalation,T1078,SMP-DC-04,CS-00124
+AL-000566,27/11/2026 12:55,Login from new country after password spray,P4,Web proxy,Initial Access,T1566,SMP-WEB-01,
+AL-000567,27/11/2026 13:30,Connection to known C2 address,P4,Perimeter firewall,Command and Control,T1071,SMP-FW-01,
+AL-000568,27/11/2026 13:58,Multiple failed logins followed by success,P4,SIEM correlation,Credential Access,T1110,SMP-DC-02,
+AL-000569,27/11/2026 15:14,Process injection into lsass,P3,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-02,
+AL-000570,27/11/2026 15:15,Script interpreter spawned by office application,P3,Endpoint detection (EDR),Execution,T1059,SMP-WEB-03,
+AL-000571,27/11/2026 16:41,Process injection into lsass,low,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DB-01,
+AL-000572,27/11/2026 17:02,Multiple failed logins followed by success,Low,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-01,
+AL-000573,27/11/2026 20:31,Scheduled task created on server,informational,Endpoint detection (EDR),Persistence,T1053,SMP-DC-02,
+AL-000574,27/11/2026 21:08,Script interpreter spawned by office application,3,Endpoint detection (EDR),Execution,T1059,SMP-DC-01,
+AL-000575,28/11/2026 07:11,Connection to known C2 address,P1,Web proxy,Command and Control,T1071,SMP-WEB-02,CS-00125
+AL-000576,28/11/2026 11:22,Web directory brute force,P4,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000577,28/11/2026 15:28,Web directory brute force,2,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,CS-00126
+AL-000578,28/11/2026 17:45,Multiple failed logins followed by success,4,Endpoint detection (EDR),Credential Access,T1110,SMP-DC-05,CS-00127
+AL-000579,28/11/2026 17:50,Unauthorised setpoint change,Low,Endpoint detection (EDR),Impact,T1486,SMP-WEB-02,
+AL-000580,28/11/2026 17:55,External vulnerability scan,P4,Web proxy,Reconnaissance,T1595,SMP-WEB-01,
+AL-000581,28/11/2026 19:28,Remote service creation on peer host,P2,SIEM correlation,Lateral Movement,T1021,SMP-DC-01,
+AL-000582,28/11/2026 20:15,DNS tunnelling pattern,low,Web proxy,Command and Control,T1071,SMP-WEB-02,
+AL-000583,29/11/2026 07:18,External vulnerability scan,2,Web proxy,Reconnaissance,T1595,SMP-WEB-01,
+AL-000584,29/11/2026 08:41,External vulnerability scan,moderate,Perimeter firewall,Reconnaissance,T1595,SMP-FW-01,
+AL-000585,29/11/2026 08:58,Bulk LDAP enumeration,informational,SIEM correlation,Discovery,T1046,SMP-DC-02,
+AL-000586,29/11/2026 08:58,Web directory brute force,4,Web proxy,Reconnaissance,T1595,SMP-WEB-01,CS-00128
+AL-000587,29/11/2026 09:43,Web directory brute force,P3,Web proxy,Reconnaissance,T1595,SMP-WEB-03,
+AL-000588,29/11/2026 10:13,Unsigned binary run from temp folder,informational,Endpoint detection (EDR),Execution,T1059,SMP-DC-01,
+AL-000589,29/11/2026 13:38,Web directory brute force,P3,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,CS-00129
+AL-000590,29/11/2026 13:38,Unsigned binary run from temp folder,High,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,CS-00130
+AL-000591,29/11/2026 16:11,New service installed,low,Endpoint detection (EDR),Persistence,T1053,SMP-EPG-01,
+AL-000592,29/11/2026 17:41,Backup deletion command,Critical,Endpoint detection (EDR),Impact,T1486,SMP-EPG-03,CS-00131
+AL-000593,29/11/2026 22:05,Process injection into lsass,moderate,Endpoint detection (EDR),Defense Evasion,T1562,SMP-WEB-02,
+AL-000594,29/11/2026 22:52,Account added to privileged group,P4,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DB-03,
+AL-000595,29/11/2026 23:49,Multiple failed logins followed by success,2,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-03,
+AL-000596,29/11/2026 23:52,New service installed,moderate,Endpoint detection (EDR),Persistence,T1053,SMP-DC-04,
+AL-000597,30/11/2026 00:15,Unsigned binary run from temp folder,P4,Endpoint detection (EDR),Execution,T1059,SMP-EPG-03,
+AL-000598,30/11/2026 04:59,Script interpreter spawned by office application,3,Endpoint detection (EDR),Execution,T1059,SMP-DC-05,CS-00132
+AL-000599,30/11/2026 08:48,Kerberoasting pattern,P4,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-03,
+AL-000600,30/11/2026 08:58,Phishing link clicked from external sender,High,Web proxy,Initial Access,T1566,SMP-WEB-03,CS-00133
+AL-000601,30/11/2026 09:27,Credential dumping tool signature,Low,SIEM correlation,Credential Access,T1110,SMP-DC-01,
+AL-000602,30/11/2026 09:43,Macro-enabled attachment opened,P3,Web proxy,Initial Access,T1566,SMP-WEB-02,
+AL-000603,30/11/2026 10:05,Bulk LDAP enumeration,low,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000604,30/11/2026 10:09,Kerberoasting pattern,P4,Endpoint detection (EDR),Credential Access,T1110,SMP-WEB-01,
+AL-000605,30/11/2026 10:32,Process injection into lsass,low,Endpoint detection (EDR),Defense Evasion,T1562,SMP-DC-04,
+AL-000606,30/11/2026 10:58,Web directory brute force,informational,Perimeter firewall,Reconnaissance,T1595,SMP-FW-02,
+AL-000607,30/11/2026 11:17,Kerberoasting pattern,P2,Endpoint detection (EDR),Credential Access,T1110,SMP-DB-01,CS-00134
+AL-000608,30/11/2026 11:44,Unauthorised setpoint change,P4,Endpoint detection (EDR),Impact,T1486,SMP-DC-04,
+AL-000609,30/11/2026 11:55,Unauthorised setpoint change,P2,Endpoint detection (EDR),Impact,T1486,SMP-WEB-02,CS-00135
+AL-000610,30/11/2026 13:08,Network share enumeration,3,Perimeter firewall,Discovery,T1046,SMP-FW-01,CS-00136
+AL-000611,30/11/2026 14:53,Internal port scan,informational,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000612,30/11/2026 15:23,Token manipulation detected,P3,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-DC-02,
+AL-000613,30/11/2026 16:35,Network share enumeration,2,Perimeter firewall,Discovery,T1046,SMP-FW-01,
+AL-000614,30/11/2026 16:56,Large transfer to external host,informational,Web proxy,Exfiltration,T1048,SMP-WEB-01,
+AL-000615,30/11/2026 17:21,Network share enumeration,P3,Perimeter firewall,Discovery,T1046,SMP-FW-02,
+AL-000616,30/11/2026 17:29,Login from new country after password spray,informational,Web proxy,Initial Access,T1566,SMP-WEB-03,
+AL-000617,30/11/2026 19:20,Connection to known C2 address,low,Perimeter firewall,Command and Control,T1071,SMP-FW-01,
+AL-000618,30/11/2026 19:51,New service installed,Low,Endpoint detection (EDR),Persistence,T1053,SMP-DC-05,
+AL-000619,30/11/2026 21:28,Kerberoasting pattern,high,Endpoint detection (EDR),Credential Access,T1110,SMP-WEB-03,CS-00137
+AL-000004,01/11/2026 08:59,Event log cleared,moderate,Endpoint detection (EDR),Defense Evasion,T1562,SMP-EPG-01,
+AL-000011,01/11/2026 14:23,Unauthorised setpoint change,Low,Endpoint detection (EDR),Impact,T1486,SMP-DB-03,
+AL-000026,02/11/2026 09:52,Account added to privileged group,moderate,Endpoint detection (EDR),Privilege Escalation,T1078,SMP-EPG-01,

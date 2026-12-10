@@ -15,13 +15,14 @@ range of financial exposure with budget-aware recommendations.
 
 ## Status
 
-Version **0.3.0**, Phase 2: the SOC records schema (12 tables) protected by PostgreSQL row-level security, a
-reproducible seed simulator with an answer key of planted weaknesses, a one-click read-only demo workspace, entity and
-supervisor dashboards, a records browser with case timelines, the expected-coverage view, and a UI/UX overhaul
-(animated forms, custom dropdowns, rotating headline, skeletons everywhere). See [PROJECT_STATE.md](PROJECT_STATE.md)
-for what is built and tested.
+Version **0.4.0**, Phase 3: universal upload. Any SOC export (CSV, TSV, JSON, JSON lines, Parquet, any column
+names) is recognised from its content, profiled for data quality, mapped onto the standard SOC schema with suggested
+column matches and a live preview, and imported in the background, with analyst names pseudonymised and email and IP
+addresses removed from notes. Also new: a 15-minute idle timeout with a warning, a redesigned logout, clickable
+dashboard tiles and wider toasts. See [PROJECT_STATE.md](PROJECT_STATE.md) for what is built and tested, and
+**[docs/USER_GUIDE.md](docs/USER_GUIDE.md) for how to use it and a 10-minute demo script**.
 
-## What you can do in v0.3.0
+## What you can do in v0.4.0
 
 - **Try it without an account:** the Live demo section on the home page (or the login page) opens a read-only
   workspace as a supervisor or as a bank's CISO. Six fictional entities, 90 days of simulated records each.
@@ -29,6 +30,8 @@ for what is built and tested.
   dashboard (alerts per day, triage times, escalations skipped, dispositions, ATT&CK tactics, raw indicators,
   monthly submission manifest), browse and filter every alert and case, open a case's full timeline, and see
   which critical assets' log sources went silent or were never connected.
+- **Submit real exports:** Submissions page; five sample files (one per export kind, in different formats) are
+  offered for trying it. Each upload can be removed with every record it imported.
 - **Supervisor workspace:** linked entities side by side with raw indicators, then any entity's dashboard,
   records and coverage.
 - **Platform admin:** create supervisor workspaces, read the audit chain, see the simulator's answer key and
@@ -91,7 +94,14 @@ Tests: `pytest` (backend, needs TEST_DATABASE_URL), `npm run lint` and `npm run 
 Postman collection and per-phase checklists in `docs/testing/`.
 
 Useful settings in `backend/.env`: `DEMO_ENABLED` (one-click demo on or off), `DEV_LATENCY_MS` (development only:
-slow data requests down to see the loading skeletons).
+slow data requests down to see the loading skeletons), `SESSION_IDLE_MINUTES` (default 15), `UPLOAD_DIR`,
+`UPLOAD_MAX_MB` (default 50), `UPLOAD_MAX_ROWS` (default 500,000).
+
+## Uploads
+
+Files are stored under `backend/storage/uploads/<organisation>/` with random names (ignored by Git) and read with
+DuckDB, locked down to that folder with no network or extensions. Regenerate the sample files with
+`python -m app.scripts.make_samples`.
 
 ## Seed simulator
 

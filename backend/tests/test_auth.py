@@ -169,7 +169,7 @@ def test_me_requires_login(api):
 
 def test_session_endpoint_answers_without_401(api, signup_body):
     r = api.get("/api/v1/auth/session")
-    assert r.status_code == 200 and r.json() == {"me": None}
+    assert r.status_code == 200 and r.json() == {"me": None, "idle_timeout_minutes": 15}
     api.post("/api/v1/auth/signup", signup_body)
     assert api.get("/api/v1/auth/session").json()["me"]["user"]["email"] == "asha@bank.example"
 

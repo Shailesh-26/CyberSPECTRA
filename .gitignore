@@ -18,8 +18,11 @@ dist/
 
 # Data files that can be large or private (sample data is added on purpose later)
 backend/data/raw/
+backend/storage/
 *.duckdb
 *.parquet
+# ...except the small, fake sample exports used to try the upload page
+!frontend/public/samples/*.parquet
 
 # Personal notes (keep them outside the repo, this is a safety net)
 thoughts.md
