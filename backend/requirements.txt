@@ -1,7 +1,7 @@
 # CyberSPECTRA backend - runtime packages.
 # Install with:  pip install -r requirements-dev.txt   (dev includes these)
 fastapi==0.165.0
-uvicorn[standard]==0.55.0
+uvicorn[standard]==0.56.0
 pydantic-settings==2.16.3
 SQLAlchemy==2.1.9
 psycopg[binary]==3.3.9
