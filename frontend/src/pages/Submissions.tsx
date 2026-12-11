@@ -4,11 +4,12 @@ import {
   Info, LoaderCircle, ShieldCheck, Table2, Trash2, Workflow, type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
 import { AppShell } from "../components/AppShell";
 import { Dialog } from "../components/Dialog";
+import { Dropzone } from "../components/Dropzone";
 import { RequireWorkspace } from "../components/RequireWorkspace";
 import { Button, ChoiceCards, SelectField, Skeleton } from "../components/ui";
 import { ApiError, api, type ExportKind, type Me, type Provenance, type SchemaKind, type Upload } from "../lib/api";
@@ -109,7 +110,7 @@ function SubmissionsHome({ me }: { me: Me }) {
         })}
       </ol>
 
-      {canUpload(me) ? <Dropzone orgId={orgId} /> : (
+      {canUpload(me) ? <UploadDropzone orgId={orgId} /> : (
         <p className="rounded-[16px] border border-dashed border-line px-5 py-6 text-[14.5px] text-muted">
           {me.user.is_demo ? "The demo is read-only, so uploads are switched off here. Create your own workspace to try them." :
             "Only your entity admin or data steward can upload. You can see every upload and its result below."}
@@ -155,88 +156,22 @@ function SubmissionsHome({ me }: { me: Me }) {
 
 /* ------------------------------------------------------------------ dropzone */
 
-function Dropzone({ orgId }: { orgId: string }) {
+function UploadDropzone({ orgId }: { orgId: string }) {
   const client = useQueryClient();
   const navigate = useNavigate();
-  const input = useRef<HTMLInputElement>(null);
-  const [over, setOver] = useState(false);
-  const [file, setFile] = useState<File | null>(null);
-  const [progress, setProgress] = useState(0);
-  const [error, setError] = useState<string>();
-  const send = useMutation({
-    mutationFn: (f: File) => api.uploads.send(orgId, f, crypto.randomUUID(), setProgress),
-    onSuccess: (upload) => {
-      client.invalidateQueries({ queryKey: ["uploads", orgId] });
-      if (upload.duplicate_of) toast("This exact file was imported before. Rows already in your workspace will be skipped.", "info");
-      navigate(`/app/entity/submissions/${upload.id}`);
-    },
-    onError: (e) => { setError(e instanceof ApiError ? e.message : "The upload failed."); },
-  });
-
-  const pick = (f: File | undefined) => {
-    if (!f) return;
-    setError(undefined);
-    setProgress(0);
-    if (f.size > MAX_MB * 1024 * 1024) return setError(`The file is larger than ${MAX_MB} MB.`);
-    if (f.size === 0) return setError("The file is empty.");
-    setFile(f);
-    send.mutate(f);
-  };
-  const onDrop = (e: DragEvent) => {
-    e.preventDefault();
-    setOver(false);
-    if (e.dataTransfer.files.length > 1) toast("One file at a time: the first one is being uploaded.", "info");
-    pick(e.dataTransfer.files[0]);
-  };
-
-  const busy = send.isPending;
   return (
-    <div>
-      <motion.button
-        type="button"
-        disabled={busy}
-        onClick={() => input.current?.click()}
-        onDragOver={(e) => { e.preventDefault(); setOver(true); }}
-        onDragLeave={() => setOver(false)}
-        onDrop={onDrop}
-        animate={{ scale: over ? 1.01 : 1 }}
-        transition={{ type: "spring", duration: 0.3, bounce: 0.2 }}
-        className={`dropzone relative flex w-full flex-col items-center justify-center overflow-hidden rounded-[22px] px-6 py-12 text-center transition-colors ${over ? "dropzone-active bg-accent/[0.06]" : "bg-surface hover:bg-surface-2/50"} disabled:cursor-progress`}
-        aria-label="Choose a file to upload, or drop it here"
-      >
-        <AnimatePresence mode="wait">
-          {busy && file ? (
-            <motion.div key="busy" className="w-full max-w-[460px]" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <p className="flex items-center justify-center gap-2 text-[15px] font-medium"><FileUp size={18} className="text-accent" aria-hidden /> {file.name}</p>
-              <div className="mt-4 h-2 overflow-hidden rounded-full bg-surface-2">
-                <motion.div className={`h-full rounded-full bg-accent ${progress >= 1 ? "skeleton-bar" : ""}`} animate={{ width: `${Math.max(4, progress * 100)}%` }} transition={{ duration: 0.2 }} />
-              </div>
-              <p className="mt-2.5 text-[13px] text-muted">
-                {progress < 1 ? `Uploading ${Math.round(progress * 100)}% of ${size(file.size)}` : "Reading the file and checking its quality"}
-              </p>
-            </motion.div>
-          ) : (
-            <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center">
-              <motion.span animate={{ y: over ? -6 : 0 }} className="flex size-14 items-center justify-center rounded-[16px] bg-accent text-accent-ink">
-                <FileUp size={26} strokeWidth={1.8} aria-hidden />
-              </motion.span>
-              <span className="mt-4 text-[17px] font-semibold" style={{ fontStretch: "108%" }}>{over ? "Drop to upload" : "Drop an export here, or choose a file"}</span>
-              <span className="mt-1.5 text-[13.5px] text-muted">CSV, TSV, JSON, JSON lines or Parquet, up to {MAX_MB} MB and 500,000 rows</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.button>
-      <input ref={input} type="file" className="sr-only" tabIndex={-1} accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson,.parquet"
-        onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
-      <AnimatePresence>
-        {error && (
-          <motion.p role="alert" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
-            className="mt-3 flex items-start gap-2 rounded-[12px] bg-fault-soft px-3.5 py-3 text-[14px] text-fault">
-            <CircleAlert size={17} className="mt-px shrink-0" aria-hidden /> {error}
-          </motion.p>
-        )}
-      </AnimatePresence>
-    </div>
+    <Dropzone
+      send={(f, onProgress) => api.uploads.send(orgId, f, crypto.randomUUID(), onProgress)}
+      onDone={(upload) => {
+        client.invalidateQueries({ queryKey: ["uploads", orgId] });
+        if (upload.duplicate_of) toast("This exact file was imported before. Rows already in your workspace will be skipped.", "info");
+        navigate(`/app/entity/submissions/${upload.id}`);
+      }}
+      title="Drop an export here, or choose a file"
+      hint={`CSV, TSV, JSON, JSON lines or Parquet, up to ${MAX_MB} MB and 500,000 rows`}
+      accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson,.parquet"
+      readingText="Reading the file and checking its quality"
+    />
   );
 }
 

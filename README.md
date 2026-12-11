@@ -15,14 +15,15 @@ range of financial exposure with budget-aware recommendations.
 
 ## Status
 
-Version **0.4.0**, Phase 3: universal upload. Any SOC export (CSV, TSV, JSON, JSON lines, Parquet, any column
-names) is recognised from its content, profiled for data quality, mapped onto the standard SOC schema with suggested
-column matches and a live preview, and imported in the background, with analyst names pseudonymised and email and IP
-addresses removed from notes. Also new: a 15-minute idle timeout with a warning, a redesigned logout, clickable
-dashboard tiles and wider toasts. See [PROJECT_STATE.md](PROJECT_STATE.md) for what is built and tested, and
-**[docs/USER_GUIDE.md](docs/USER_GUIDE.md) for how to use it and a 10-minute demo script**.
+Version **0.5.0**, Phase 4: Log Lens. Drop in any log file (web server, syslog, firewall CEF, Zeek, Windows or
+cloud audit JSON, key=value, plain text, CSV, JSON or Parquet) and CyberSPECTRA works out what each column is and
+builds dashboards for that file: insights such as quiet stretches and spikes, a timeline you can drag to zoom, top
+values you can click to filter everything else, busy hours, histograms and every matching row. Also new: a demo
+dataset pack in `demo/datasets` with one incident planted across nine log formats, and clickable coverage tiles.
+See [PROJECT_STATE.md](PROJECT_STATE.md) for what is built and tested, and
+**[docs/USER_GUIDE.md](docs/USER_GUIDE.md) for how to use it and a 12-minute demo script**.
 
-## What you can do in v0.4.0
+## What you can do in v0.5.0
 
 - **Try it without an account:** the Live demo section on the home page (or the login page) opens a read-only
   workspace as a supervisor or as a bank's CISO. Six fictional entities, 90 days of simulated records each.
@@ -32,6 +33,9 @@ dashboard tiles and wider toasts. See [PROJECT_STATE.md](PROJECT_STATE.md) for w
   which critical assets' log sources went silent or were never connected.
 - **Submit real exports:** Submissions page; five sample files (one per export kind, in different formats) are
   offered for trying it. Each upload can be removed with every record it imported.
+- **Explore any log file:** Log Lens page; four demo logs are ready in the demo CISO's workspace, and nine more
+  formats are in `demo/datasets/2-log-lens`. Files stay private to the entity; a CSV or JSON export can be sent on
+  to Submissions.
 - **Supervisor workspace:** linked entities side by side with raw indicators, then any entity's dashboard,
   records and coverage.
 - **Platform admin:** create supervisor workspaces, read the audit chain, see the simulator's answer key and
@@ -102,6 +106,19 @@ slow data requests down to see the loading skeletons), `SESSION_IDLE_MINUTES` (d
 Files are stored under `backend/storage/uploads/<organisation>/` with random names (ignored by Git) and read with
 DuckDB, locked down to that folder with no network or extensions. Regenerate the sample files with
 `python -m app.scripts.make_samples`.
+
+## Log Lens
+
+Each file is read once into a typed Parquet copy next to the original (same folder, random names). Column kinds
+(time, number, IP address, category, free text, identifier) come from the values; meanings (time, severity,
+outcome, event type, source and destination address, user, host, port, bytes, message) from the name and kind
+together. Filters are sent as structured data and checked against the file's own columns; values are never part of
+the SQL. Insights are fixed rules over the counts, not AI. Times are stored in UTC and shown in the viewer's zone.
+
+## Demo dataset pack
+
+`demo/datasets` holds fictional exports and logs for presentations; see its README. Rebuild it with
+`python -m app.scripts.make_demo_pack`.
 
 ## Seed simulator
 

@@ -488,7 +488,8 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
       {options.map((option) => {
         const checked = option.value === value;
         return (
-          <button key={option.value} type="button" role="radio" aria-checked={checked} tabIndex={checked ? 0 : -1} onClick={() => onChange(option.value)}
+          <button key={option.value} type="button" role="radio" aria-checked={checked}
+            tabIndex={checked || (option === options[0] && !options.some((o) => o.value === value)) ? 0 : -1} onClick={() => onChange(option.value)}
             className={`relative rounded-[7px] font-medium transition-colors ${size === "sm" ? "px-3 py-1.5 text-[13px]" : "px-4 py-2 text-[14px]"} ${checked ? "text-text" : "text-muted hover:text-text"}`}>
             {checked && <motion.span layoutId={`${id}-thumb`} className="absolute inset-0 rounded-[7px] bg-surface-2 shadow-sm" transition={{ type: "spring", duration: 0.35, bounce: 0.15 }} />}
             <span className="relative">{option.label}</span>

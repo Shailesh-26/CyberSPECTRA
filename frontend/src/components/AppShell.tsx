@@ -25,8 +25,8 @@ const NAV: Record<Workspace, NavItem[]> = {
     { label: "Submissions", icon: Upload, to: "/app/entity/submissions" },
     { label: "Records", icon: Table2, to: "/app/entity/records" },
     { label: "Assets and coverage", icon: Boxes, to: "/app/entity/coverage" },
+    { label: "Log Lens", icon: FileSearch, to: "/app/entity/lens" },
     { label: "Team", icon: Users, to: "/app/entity/team" },
-    { label: "Log Lens", icon: FileSearch, phase: "4" },
     { label: "Findings", icon: ListChecks, phase: "5" },
     { label: "Risk", icon: Gauge, phase: "8" },
     { label: "Investment planner", icon: Wallet, phase: "9" },
@@ -67,7 +67,7 @@ function NavList({ items, collapsed, onNavigate }: { items: NavItem[]; collapsed
     <ul className="m-0 list-none space-y-0.5 p-0">
       {items.map((item) => {
         const body = item.to ? (
-          <NavLink to={item.to} end onClick={onNavigate} aria-label={collapsed ? item.label : undefined}
+          <NavLink to={item.to} end={item.to.split("/").length <= 3} onClick={onNavigate} aria-label={collapsed ? item.label : undefined}
             className={({ isActive }) =>
               `relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-[14.5px] transition-colors ${
                 isActive ? "font-medium text-text" : "text-muted hover:bg-surface-2 hover:text-text"

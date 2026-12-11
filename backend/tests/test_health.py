@@ -18,7 +18,7 @@ def test_health_when_database_is_up(monkeypatch):
     assert body["status"] == "ok"
     assert body["database"] == "connected"
     assert body["name"] == "CyberSPECTRA"
-    assert body["version"] == "0.4.0"
+    assert body["version"] == "0.5.0"
     assert body["mode"] in {"online", "offline"}
 
 

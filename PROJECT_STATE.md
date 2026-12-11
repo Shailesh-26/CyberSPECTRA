@@ -1,6 +1,6 @@
 # PROJECT_STATE - CyberSPECTRA
 
-Last updated: 2026-12-08, Phase 3 (v0.4.0) delivered (status: AWAITING OWNER TEST). Phase 2 confirmed by owner and merged (PR #7).
+Last updated: 2026-12-10, Phase 4 (v0.5.0) delivered (status: AWAITING OWNER TEST). Phase 3 confirmed by owner 2026-12-10 (PR #8, to be merged by the owner).
 
 Working agreement: phase by phase; each phase ships as a zip with a test checklist and Git commands; nothing new is built until the owner says the current phase passed. Planning items (workflow, modules, roles, colour scheme) are agreed before Phase 1.
 
@@ -207,7 +207,43 @@ Design direction (owner's request, prototypes shown 2026-12-04, awaiting verdict
   log_source_health.parquet
 - New docs: docs/USER_GUIDE.md (purpose, why not a general AI, role hierarchy, status, 10-minute demo, journeys,
   what to look for); the same guide as a Claude doc: https://claude.ai/artifact/5WiohuAzprBArMF5iznB1e
-- Old file to delete in the repo: frontend/src/App.tsx (Phase 0 leftover; zips cannot delete files)
+- frontend/src/App.tsx removed by the owner in Phase 3 (git rm)
+
+## Phase 4 implementation notes
+- Log Lens (backend app/lens/, routes app/api/routes/lens.py, migration 0005 table lens_datasets with RLS FORCE):
+  - Accepts everything Submissions does plus raw text logs: Apache/Nginx access, RFC 5424 and BSD syslog (priority
+    decoded), CEF (escaped pipes, values with spaces), Zeek TSV (#fields), key=value, plain lines (time and level
+    picked out); JSON wrapped in an object ({"Records": [...]}) is unwrapped; nested JSON flattened to 4 levels.
+    XML, Office files, archives and programs are still refused
+  - Columns stored as c0..cN (original names only as labels); terminal escape codes and control characters removed;
+    values cut at 2,000 characters; 200 columns and 500,000 rows at most; 25 files per organisation; 30 an hour
+  - Kinds from values (time incl. day-first, epoch and Apache formats; number; IP; category; free text; identifier);
+    meanings from a scored name match per role (strong beats weak; generic names like host.name use the parent);
+    parser formats map known fields directly. Date-only columns get day buckets and no hour grid
+  - Typed Parquet copy built in a background task; DuckDB sandbox as in Phase 3, TimeZone UTC
+  - Dashboard API: structured filters (values include/exclude, number ranges, time range, text search) validated
+    against the profile and bound as parameters; each panel counted without its own filter (cross-filtering);
+    timeline split by severity or outcome with series fixed from the whole file (colours follow values); viewer
+    time zone offset (tz minutes) shifts what is shown, never what is filtered
+  - Insights are rules, not AI: busiest period (3x the median), longest silence measured between consecutive
+    events (30 min and 60x the median gap), one value over 25% of source address/user/host, failure-type outcome
+    share over 5%, rows without a readable time
+  - Private to the entity's members (a linked supervisor gets 404); viewing for every member, adding/removing/sending
+    for entity admin and data steward; demo read-only; a CSV/JSON/Parquet file can be sent to Submissions (same
+    register() path as a normal upload); raw logs cannot
+  - Demo: seed_demo builds four Log Lens files for the demo CISO from the demo pack
+- Frontend: pages/LogLens.tsx (list, explorer with sticky filter bar, chips, insights, timeline with drag-to-zoom,
+  ranked values with include/hide, histograms, hour grid, virtualised rows table with infinite loading and a row
+  dialog, columns dialog, quality notes, local/UTC switch, filters in the URL); components/Dropzone.tsx shared with
+  Submissions; RollingNumber and HoldButton modelled on reactbits.dev Counter and HoldButton (written from scratch,
+  no glow or wave; React Bits licence is MIT + Commons Clause); series colours validated with the dataviz checker
+- Coverage tiles are buttons that filter the list (?show=silent etc.), with a ring, a hint, and faded other sources
+- Demo dataset pack (demo/datasets, app/scripts/make_demo_pack.py): five November exports in five tool styles
+  (TSV CMDB, ServiceNow CSV, SOAR JSON, Sentinel JSON lines, Parquet collector health), nine log formats with one
+  planted incident, four files that must be refused or behave differently. Documentation IP ranges only
+- Submissions: ticket-style priorities ("1 - Critical", "P2 - High"), more Sentinel/Splunk column synonyms, more
+  workflow action words ("Investigation started", "Note added")
+- Not changed: .gitleaks.toml (the builder may not edit the secret-scan allowlist); CI scans the demo pack on the PR
 
 ## Phase plan
 | Phase | Version | Scope | Status |
@@ -216,8 +252,8 @@ Design direction (owner's request, prototypes shown 2026-12-04, awaiting verdict
 | 1.1 | v0.2.0 | Accounts, sessions, CSRF, rate limits, lockout, roles, admin, audit chain, landing page, themes | Done (owner confirmed 2026-12-04) |
 | 1.2 | v0.2.1 | MFA, password reset, invitations, supervisor link codes, device list, CSP, CI (tests, gitleaks, audits), UI makeover | Done (owner confirmed 2026-12-04) |
 | 2 | v0.3.0 | SOC records schema, RLS, seed simulator with answer key, demo workspace, dashboards, records browser, coverage view, UI/UX overhaul, branch workflow | Done (owner confirmed 2026-12-08) |
-| 3 | v0.4.0 | Universal upload (detection, quality report, mapping, preview, background import), idle timeout, logout makeover, clickable tiles | Delivered, awaiting owner test |
-| 4 | v0.5 | Log Lens auto dashboards | Planned |
+| 3 | v0.4.0 | Universal upload (detection, quality report, mapping, preview, background import), idle timeout, logout makeover, clickable tiles | Done (owner confirmed 2026-12-10) |
+| 4 | v0.5.0 | Log Lens auto dashboards, demo dataset pack, clickable coverage tiles | Delivered, awaiting owner test |
 | 5 | v0.6 | Execution-gap detectors and evidence explorer | Planned |
 | 6 | v0.7 | Negative space, peer benchmarking, anomaly ML | Planned |
 | 7 | v0.8 | Human review, audit trail, entity risk ranking | Planned |
@@ -254,7 +290,7 @@ CyberSPECTRA/
       services/access.py, services/records.py, api/routes/records.py, api/routes/demo.py
       ingest/                 upload pipeline (files, engine, schema, mapping, importer); api/routes/uploads.py
     storage/uploads/          uploaded files (ignored by Git)
-    tests/                    104 tests (health, auth, access, mfa, passwords and sessions, invitations, records, uploads)
+    tests/                    142 tests (health, auth, access, mfa, passwords and sessions, invitations, records, uploads)
     requirements.txt, requirements-dev.txt, .env.example, pytest.ini
   frontend/
     src/
@@ -310,4 +346,9 @@ CyberSPECTRA/
 | 3 | Builder: Postman Phase 3 folder via Newman, 14 requests, 18 assertions | Pass |
 | 3 | Builder: pip-audit and npm audit | No known vulnerabilities |
 | 3 | Builder: browser end-to-end (sign-up, five sample uploads through Check, Map, Import; overview from uploads; tile click; logout dialog; idle warning in real time with a 3-minute limit and automatic logout), no console errors | Pass |
-| 3 | Owner: docs/testing/phase-3.md (39 tests + merge steps) | Pending |
+| 3 | Owner: docs/testing/phase-3.md (39 tests + merge steps) | Pass (owner confirmed 2026-12-10) |
+| 4 | Builder: pytest 142 tests (nine log formats end to end, wrapped and nested JSON, UTC conversion, cross-filtering, exclusion, time/text/number filters, planted silence and beacon insights, date-only files, paging, bad and injected filters, refused files, hostile content, send to Submissions, removal of both stored copies, privacy from supervisors, roles, demo read-only, file limit, time zones; demo pack imports with suggested mappings only) | Pass |
+| 4 | Builder: migration 0005 upgrade, downgrade, upgrade | Pass |
+| 4 | Builder: Postman Phase 4 folder via Newman, 14 requests, 17 assertions | Pass |
+| 4 | Builder: browser end-to-end (demo CISO files, insights, zoom into silence, value filter, drag zoom, search, row and column dialogs, dark mode, coverage tiles, phone width), no console errors | Pass |
+| 4 | Owner: docs/testing/phase-4.md (46 tests + merge steps) | Pending |

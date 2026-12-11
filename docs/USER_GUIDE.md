@@ -69,7 +69,7 @@ An entity and a supervisor are connected by a **link code**: the lead examiner c
 After that the supervisor can read that entity's records and dashboards, never another entity's. Peer benchmarks show
 only anonymous averages.
 
-## What works today (v0.4.0) and what comes next
+## What works today (v0.5.0) and what comes next
 
 | Area | Status |
 | --- | --- |
@@ -78,7 +78,7 @@ only anonymous averages.
 | SOC records with row-level security, demo workspace, seed simulator with answer key | Working |
 | Entity dashboard, records browser with case timelines, coverage view, supervisor comparison | Working (raw indicators) |
 | Upload any export: detect, quality report, map, preview, import, remove | Working (phase 3) |
-| Log Lens: any log file turned into its own interactive dashboards | Phase 4 |
+| Log Lens: any log file turned into its own interactive dashboards, with insights and cross-filtering | Working (phase 4) |
 | Findings with evidence trail, three missing-evidence states | Phase 5 |
 | Peer benchmarks, anomaly models, GUIDE triage model | Phase 6 |
 | Examiner review (confirm or reject), risk ranking of entities | Phase 7 |
@@ -89,30 +89,35 @@ only anonymous averages.
 | Offline package, public deployment, full security test, evaluation | Phase 12 |
 
 Today the numbers are **raw indicators**: counted straight from the records, not yet reviewed findings. That is why it
-can look like a records viewer for now: phases 2 and 3 build the evidence base everything else stands on.
+can look like a records viewer for now: phases 2 to 4 build the evidence base everything else stands on.
 
-## The 10-minute demo for your mentor
+## The 12-minute demo for your mentor
 
-Have the backend and frontend running and the demo built (`python -m app.scripts.seed_demo`). Use the light theme on
-a projector.
+Have the backend and frontend running and the demo built (`python -m app.scripts.seed_demo`). Open the
+`demo/datasets` folder in Explorer beside the browser. Use the light theme on a projector. The demo files are
+described in `demo/datasets/README.md`.
 
 1. **Home page (1 min).** Let the headline rotate once. Say: "A supervisor only sees what entities claim. We read the
    SOC's own records and show where practice and policy disagree, and later what that could cost."
-2. **Supervisor view (2 min).** Live demo, then Supervisor. Six fictional entities side by side. Sort by "Most
-   escalations skipped": Kaveri Cooperative Bank and Narmada Power are at the top; Nilgiri Telecom and Godavari Metro
-   at the bottom. Say: "The simulator made Kaveri and Narmada weak on purpose. The indicators find them without being
-   told."
-3. **One entity (2 min).** Click Kaveri. Overview: alerts per day (hover a day), escalations skipped, closure bursts,
-   the submission manifest with a missing month. Click "Closed without the required escalation", open one case: the
-   timeline shows triage and closure, no escalation, and the warning that the policy required one.
-4. **Negative space (1 min).** Coverage tab: a critical server's log source going silent for days, and one expected
-   source never connected. A retired server's silence is greyed out: expected, so not a gap.
-5. **Your own data (3 min).** Log out, sign up a new entity, open Submissions, download `cases.json`, upload it. Show
-   the quality report, the automatic column mapping (it maps an IT-ticket export onto the SOC schema, and reads
-   "priority 1" as critical), the preview, then import. Mention that the analyst names became pseudonyms and an email
-   and IP were removed from a note. Upload `alerts.csv`: two unreadable dates and copies are reported, not imported.
-6. **Close (1 min).** "Next: Log Lens, then findings with evidence, review, and the rupee model." Show the roadmap in
-   the mentor notes.
+2. **Supervisor view (2 min).** Explore the demo, then Supervisor. Six fictional entities side by side. Sort by "Most
+   escalations skipped": Kaveri Cooperative Bank and Narmada Power are at the top. Say: "The simulator made Kaveri
+   and Narmada weak on purpose. The indicators find them without being told."
+3. **One entity (2 min).** Click Kaveri. Overview: alerts per day, escalations skipped, the submission manifest with a
+   missing month. Open one case that skipped escalation: its timeline shows triage and closure, but no escalation.
+   Coverage tab: click the "Went silent" tile. A critical server's log source stopped sending for days.
+4. **Log Lens (4 min).** Log out, sign up a new entity, open Log Lens and drop `2-log-lens/web_access.log`.
+   - Point at the insight "A quiet stretch: no events from 27 Nov 01:38 to 04:57". Press Zoom in: the gap is visible.
+     Say: "Nobody asked it to look for this. Missing evidence is what we care about most."
+   - Clear, click 401 in the status panel: the attacker address 203.0.113.45 jumps to the top. Drag across the spike
+     on the timeline to zoom.
+   - Drop `zeek_conn.log`, click 4444 in the port panel: the same number of connections in every 3 hours, day and night, from one internal host. A person does not work like that; a beacon does. Then
+     `windows_security_events.jsonl`: the password spray, and event 4720, an admin account created at 02:40.
+   - Say: "Nine different log formats, no setup, no column names typed in. And it all stays inside the organisation."
+5. **Records from real-looking exports (2 min).** Open Submissions and upload the five files in `1-submissions`
+   (Sentinel alerts, ServiceNow cases and so on). Each one maps itself; import them. Show the Overview filling up.
+   Drop one file from `3-refused` (the PDF renamed to .csv): refused, because the content is read, not the name.
+6. **Close (1 min).** "Next: findings with evidence, examiner review, and the rupee model." Show the roadmap in the
+   mentor notes.
 
 ## Using it yourself: an entity's full journey
 
@@ -130,9 +135,18 @@ a projector.
 3. **Overview.** The four tiles open the matching records (click Escalations skipped). The chart, dispositions,
    tactics, raw indicators and the monthly manifest now come from your uploads.
 4. **Records.** Filter, search, sort; open a case for its timeline. Filters stay in the address bar.
-5. **Assets and coverage.** Expected log sources per critical asset against what arrived.
-6. **Team.** Invite a data steward or executive viewer.
-7. **Account.** Two-step login, password, devices.
+5. **Assets and coverage.** Expected log sources per critical asset against what arrived. Click a tile (Went silent,
+   Never connected) to list only those assets.
+6. **Log Lens.** Drop any log file: web server, syslog, firewall CEF, Zeek, Windows or cloud audit JSON, key=value,
+   plain text, CSV or Parquet. You get:
+   - **Insights:** quiet stretches, spikes, one value dominating, failure shares, each with a button that applies it.
+   - **A timeline:** drag across it to zoom.
+   - **Panels of top values:** click a value to keep it, or the eye to hide it.
+   - **Busy hours, number histograms, and every matching row.**
+   Filters live in the address bar, so a view can be shared. Times show in your local zone or UTC. A CSV or JSON
+   export can be sent on to Submissions to become records; raw logs stay in Log Lens.
+7. **Team.** Invite a data steward or executive viewer.
+8. **Account.** Two-step login, password, devices.
 
 Alternatively, "Fill with simulated records" on an empty overview creates a labelled synthetic dataset in one click.
 
@@ -151,6 +165,8 @@ Alternatively, "Fill with simulated records" on an empty overview creates a labe
 - Anything that loads with a blank screen instead of a skeleton.
 - Any wording that is unclear to someone who is not a security specialist.
 - A file that should be accepted but is refused, or the reverse. Write down the file and the message.
+- In Log Lens: a column given the wrong meaning (Columns button), an insight that is wrong, or a filter that does not
+  change the counts.
 
 ## Why it is not a complaint tracker
 

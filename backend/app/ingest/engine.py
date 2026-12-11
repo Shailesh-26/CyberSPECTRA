@@ -27,6 +27,7 @@ def connect(folder: Path) -> duckdb.DuckDBPyConnection:
     spill.mkdir(exist_ok=True)
     con = duckdb.connect(config={"autoinstall_known_extensions": False, "autoload_known_extensions": False, "threads": 2,
                                  "memory_limit": "512MB", "temp_directory": str(spill)})
+    con.execute("SET TimeZone = 'UTC'")  # times without an offset are read as UTC, whatever the server's zone
     con.execute("SET allowed_directories = $1", [[str(folder) + "/"]])
     con.execute("SET enable_external_access = false")
     con.execute("SET lock_configuration = true")

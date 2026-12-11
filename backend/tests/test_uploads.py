@@ -273,3 +273,25 @@ def test_idle_sessions_end_and_activity_keeps_them_alive(make_api, signup_body):
     with SessionLocal() as db:
         assert db.scalar(select(AuthSession.revoked_at).limit(1)) is not None  # ended for good, not just refused
     assert client.get("/api/v1/auth/session").json()["me"] is None
+
+
+def test_the_demo_pack_exports_map_and_import_with_the_suggested_mapping_alone(make_api, signup_body):
+    """demo/datasets/1-submissions: five exports written like five different tools; no manual mapping needed."""
+    pack = Path(__file__).resolve().parents[2] / "demo" / "datasets" / "1-submissions"
+    client, org = entity(make_api, signup_body)
+    expected = {"asset_register.tsv": "asset_inventory", "servicenow_incidents.csv": "cases",
+                "soar_case_history.json": "case_events", "sentinel_alerts.jsonl": "alerts",
+                "collector_health.parquet": "log_source_health"}
+    for name, kind in expected.items():
+        upload = send(client, org, name, (pack / name).read_bytes()).json()
+        assert upload["export_kind"] == kind, (name, upload["export_kind"])
+        done = do_import(client, org, upload)
+        assert done["status"] == "imported", (name, done["error"], done["result"])
+        assert done["result"]["skipped_invalid"] == 0, (name, done["result"])
+    overview = client.get(f"/api/v1/organisations/{org}/overview").json()["indicators"]
+    assert overview["cases"] > 200 and overview["median_triage_minutes"] is not None
+    assert overview["qualifying_without_escalation"] > 0  # the weak SOC profile shows through
+
+
+def test_ticket_style_priorities():
+    assert [to_severity(v, True) for v in ("1 - Critical", "2 - High", "3 - Moderate", "4 - Planning", "P2 - High")] == [4, 3, 2, 1, 3]

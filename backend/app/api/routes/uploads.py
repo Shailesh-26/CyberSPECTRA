@@ -152,6 +152,13 @@ async def create_upload(
     except files.Rejected as exc:
         code = status.HTTP_413_CONTENT_TOO_LARGE if "larger than" in str(exc) else status.HTTP_422_UNPROCESSABLE_CONTENT
         raise HTTPException(status_code=code, detail=str(exc)) from None
+    upload, duplicate = await register(db, user, organisation_id, saved, file.filename, idempotency_key, client_ip(request))
+    return _out(upload, duplicate)
+
+
+async def register(db, user, organisation_id: uuid.UUID, saved: files.Saved, filename: str | None,  # noqa: ANN001
+                   idempotency_key: str | None, ip: str | None) -> tuple[Upload, uuid.UUID | None]:
+    """Profiles a saved file and records it as an upload ready for mapping. Also used by Log Lens to send a file on."""
     try:
         profile = await run_in_threadpool(engine.profile, saved.path, saved.fmt, get_settings().upload_max_rows)
     except files.Rejected as exc:
@@ -166,7 +173,7 @@ async def create_upload(
                                      "message": f"The file was in {saved.encoding.upper()} and was converted to UTF-8."})
     best = kinds[0]["kind"] if kinds[0]["score"] >= 0.5 else None
     upload = Upload(
-        id=uuid.uuid4(), organisation_id=organisation_id, uploaded_by=user.id, original_name=files.clean_name(file.filename),
+        id=uuid.uuid4(), organisation_id=organisation_id, uploaded_by=user.id, original_name=files.clean_name(filename),
         stored_name=saved.stored_name, size_bytes=saved.size, sha256=saved.sha256, idempotency_key=idempotency_key,
         detected_format=saved.fmt, encoding=saved.encoding, export_kind=best, status="profiled", row_count=profile["rows"],
         profile=profile, mapping={f: s["column"] for f, s in profile["suggestions"].get(best, {}).items()} if best else {},
@@ -175,10 +182,10 @@ async def create_upload(
                                                   Upload.status == "imported").limit(1))
     db.add(upload)
     audit.record(db, "records.upload_received", actor_user_id=user.id, organisation_id=organisation_id,
-                 ip=client_ip(request), detail={"upload_id": str(upload.id), "format": saved.fmt, "rows": profile["rows"],
-                                                "bytes": saved.size})
+                 ip=ip, detail={"upload_id": str(upload.id), "format": saved.fmt, "rows": profile["rows"],
+                                "bytes": saved.size})
     db.commit()
-    return _out(upload, duplicate)
+    return upload, duplicate
 
 
 @router.get("/organisations/{organisation_id}/uploads/{upload_id}", response_model=UploadOut, summary="One upload")
