@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpFromLine, CircleAlert, CircleCheck, CircleDot, FilePlus2, MessageSquareText, ShieldCheck, Stethoscope, UserCheck, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpFromLine, CircleAlert, CircleCheck, CircleDot, FilePlus2, ListChecks, MessageSquareText, ShieldCheck, Stethoscope, UserCheck, X, type LucideIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { Link, useLocation } from "react-router";
 
 import { api, type CaseDetail } from "../../lib/api";
 import { between, CRITICALITY, dateTime, DISPOSITION, label, minutes } from "../../lib/format";
@@ -31,10 +32,10 @@ function Fact({ name, children }: { name: string; children: React.ReactNode }) {
   );
 }
 
-function Body({ d }: { d: CaseDetail }) {
+function Body({ d, orgId }: { d: CaseDetail; orgId: string }) {
   const c = d.case;
-  const needsEscalation = c.severity >= 3 && (c.asset_criticality ?? 0) >= 3;
-  const missedEscalation = needsEscalation && c.status === "closed" && !c.escalated_at;
+  const { pathname } = useLocation();
+  const findingHref = (id: string) => pathname.startsWith("/app/supervisor") ? `/app/supervisor/entities/${orgId}/findings/${id}` : `/app/entity/findings/${id}`;
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
@@ -45,13 +46,21 @@ function Body({ d }: { d: CaseDetail }) {
       <h2 id="case-title" className="mt-2 text-[21px] leading-snug font-semibold" style={{ fontStretch: "108%" }}>{c.title}</h2>
 
       <AnimatePresence>
-        {missedEscalation && (
-          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-4 flex items-start gap-2.5 rounded-[12px] bg-signal px-3.5 py-3 text-[13.5px] text-[#1a1a1a]">
-            <CircleAlert size={17} className="mt-px shrink-0" aria-hidden />
-            <span><b>Policy says escalate, none recorded.</b> {d.policy ?? "An escalation policy"} covers this case.</span>
-          </motion.p>
+        {d.findings.length > 0 && (
+          <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-[12px] bg-signal px-3.5 py-3 text-[13.5px] text-[#1a1a1a]">
+            <p className="flex items-center gap-2 font-medium"><ListChecks size={16} aria-hidden /> {d.findings.length === 1 ? "A finding names this case" : `${d.findings.length} findings name this case`}</p>
+            <ul className="m-0 mt-1.5 list-none space-y-1 p-0">
+              {d.findings.map((f) => (
+                <li key={f.id}>
+                  <Link to={findingHref(f.id)} className="inline-flex items-center gap-1.5 underline decoration-2 underline-offset-4 hover:opacity-80">
+                    {f.detector_label}{f.state === "submission_incomplete" ? " (held back)" : ""}: {f.title} <ArrowRight size={14} aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
         )}
-        {c.status === "closed" && !c.triaged_at && (
+        {d.findings.length === 0 && c.status === "closed" && !c.triaged_at && (
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 flex items-start gap-2.5 rounded-[12px] bg-surface-2 px-3.5 py-3 text-[13.5px]">
             <CircleAlert size={17} className="mt-px shrink-0 text-fault" aria-hidden />
             Closed without any triage recorded.
@@ -156,7 +165,7 @@ export function CaseDrawer({ orgId, caseId, onClose }: { orgId: string; caseId: 
                   <Skeleton className="h-4 w-40" /><Skeleton className="h-7 w-full" /><Skeleton className="h-28 w-full" />
                   {[0, 1, 2, 3, 4].map((i) => <div key={i} className="flex gap-3"><Skeleton className="size-8 rounded-full" /><div className="flex-1 space-y-1.5"><Skeleton className="h-4 w-40" /><Skeleton className="h-3 w-24" /></div></div>)}
                 </div>
-              ) : detail.isError ? <p className="text-fault">{detail.error.message}</p> : <Body d={detail.data} />}
+              ) : detail.isError ? <p className="text-fault">{detail.error.message}</p> : <Body d={detail.data} orgId={orgId} />}
             </div>
           </motion.div>
         </div>

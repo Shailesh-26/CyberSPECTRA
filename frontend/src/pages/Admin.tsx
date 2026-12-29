@@ -295,6 +295,7 @@ function DemoContent() {
     onSuccess: (data) => {
       client.setQueryData(["admin", "demo"], data);
       client.invalidateQueries({ queryKey: ["demo-status"] });
+      client.invalidateQueries({ queryKey: ["admin", "scorecard"] });
       toast("Demo workspace rebuilt.");
     },
     onError: (e) => setError(e instanceof ApiError ? e.message : "The rebuild failed."),
@@ -305,7 +306,7 @@ function DemoContent() {
       <h2 className="text-[18px] font-semibold">Simulated records and their answer key</h2>
       <p className="mt-1.5 max-w-[68ch] text-[14.5px] leading-relaxed text-muted">
         The seed simulator plants known weaknesses (and decoys that must not be flagged) in six fictional entities. This answer
-        key is visible only here. In phases 5 and 6 every detector is scored against it for precision and recall.
+        key is visible only here. Every detector is scored against it for precision and recall (below).
       </p>
       {info.isPending ? (
         <div className="mt-6 space-y-2">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-8 w-full" />)}</div>
@@ -327,9 +328,10 @@ function DemoContent() {
           </ul>
         </>
       )}
+      <Scorecard />
       <section className="mt-10 border-t border-line pt-8">
         <h3 className="text-[16px] font-semibold">Rebuild</h3>
-        <p className="mt-1.5 text-[14px] text-muted">Deletes the demo records and generates them again up to today. Accounts and links stay. Takes about 10 seconds.</p>
+        <p className="mt-1.5 text-[14px] text-muted">Deletes the demo records and generates them again up to today, then runs every check. Accounts and links stay. Takes about 20 to 30 seconds.</p>
         <form className="mt-4 flex items-end gap-2" noValidate onSubmit={(e: FormEvent) => { e.preventDefault(); setError(undefined); reset.mutate(); }}>
           <TextField label="Seed" inputMode="numeric" maxLength={9} value={seed} onChange={(e) => setSeed(e.target.value.replace(/\D/g, ""))} className="w-40" />
           <Button type="submit" loading={reset.isPending} className="h-[46px]">Rebuild demo</Button>
@@ -378,5 +380,50 @@ function AdminTiles() {
       <AdminTile to="/app/admin/audit" icon={ScrollText} label="Audit chain" hint="Open" value={wait(chain, chain.data?.ok ? "Intact" : "Broken")}
         note={chain.data ? `${chain.data.checked.toLocaleString("en-IN")} entries checked` : "Checking every entry"} />
     </div>
+  );
+}
+
+/** Precision and recall of every check against the answer key. Aggregate counts only: no organisation's records. */
+function Scorecard() {
+  const card = useQuery({ queryKey: ["admin", "scorecard"], queryFn: api.admin.scorecard });
+  const pct = (v: number | null) => (v === null ? "n/a" : v.toFixed(3));
+  return (
+    <section className="mt-10 border-t border-line pt-8">
+      <h3 className="text-[16px] font-semibold">Detector scorecard</h3>
+      <p className="mt-1.5 max-w-[70ch] text-[14px] text-muted">
+        How the checks did on the demo records. Precision: of what a check flagged, how much was planted. Recall: of what was
+        planted, how much was flagged. Held back cases sit in months whose evidence export is missing; they count in neither.
+      </p>
+      {card.isPending ? <Skeleton className="mt-4 h-48 w-full" /> : card.isError ? <p className="mt-4 text-fault">{card.error.message}</p> : !card.data.ready ? (
+        <p className="mt-4 text-[14px] text-muted">Build the demo first; the scorecard is ready once the checks have run.</p>
+      ) : (
+        <div className="mt-4 overflow-x-auto rounded-[14px] border border-line bg-surface">
+          <table className="w-full min-w-[720px] border-collapse text-[14px]">
+            <thead className="border-b border-line bg-surface-2/40 text-[12.5px] text-muted">
+              <tr>{["Check", "Planted", "Flagged", "Correct", "Held back", "Precision", "Recall"].map((h, i) => <th key={h} className={`px-3 py-2.5 font-medium ${i ? "text-right" : "text-left"}`}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {card.data.scores.map((s) => {
+                const below = (v: number | null) => v !== null && v < card.data.target;
+                return (
+                  <tr key={s.detector} className="border-b border-line align-top last:border-0">
+                    <td className="px-3 py-2.5"><span className="font-medium">{s.label}</span><span className="block max-w-[340px] text-[12.5px] text-muted">{s.note}</span></td>
+                    <td className="px-3 py-2.5 text-right">{s.planted}</td>
+                    <td className="px-3 py-2.5 text-right">{s.flagged}</td>
+                    <td className="px-3 py-2.5 text-right">{s.true_positive}</td>
+                    <td className="px-3 py-2.5 text-right">{s.held_back}</td>
+                    <td className={`px-3 py-2.5 text-right font-medium ${below(s.precision) ? "text-fault" : ""}`}>{pct(s.precision)}</td>
+                    <td className={`px-3 py-2.5 text-right font-medium ${below(s.recall) ? "text-fault" : ""}`}>{pct(s.recall)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p className="border-t border-line px-3 py-2.5 text-[12.5px] text-muted">
+            Target {card.data.target} for both. The simulator plants weaknesses by the same definitions the checks use, so this shows the checks apply the rules exactly; comparison with human examiners is planned for phase 12.
+          </p>
+        </div>
+      )}
+    </section>
   );
 }

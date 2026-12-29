@@ -29,12 +29,14 @@ from sqlalchemy import (
     UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.session import Base
 from app.models.accounts import utcnow
 
 JSONType = JSON().with_variant(JSONB(), "postgresql")
+UUID_TYPE = PG_UUID(as_uuid=True)
 
 
 def org_fk() -> Mapped[uuid.UUID]:
@@ -152,19 +154,156 @@ class Analyst(Base):
 
 
 class EscalationPolicy(Base):
-    """A rule the SOC says it follows, e.g. high-severity cases on critical assets go to tier 2 within 60 minutes."""
+    """A rule the SOC says it follows, e.g. high-severity cases on critical assets go to tier 2 within 60 minutes.
+
+    A rule applies to a case when the case severity >= min_severity and the asset criticality >= min_criticality.
+    Triage is measured from the case opening; escalation from the start of triage (or the opening when there was
+    none). Rules that came with a dataset (simulator) keep its dataset_id; rules the entity writes or edits have
+    none, so removing a dataset never removes a rule someone chose.
+    """
 
     __tablename__ = "escalation_policies"
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     organisation_id: Mapped[uuid.UUID] = org_fk()
-    dataset_id: Mapped[uuid.UUID] = dataset_fk()
+    dataset_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("datasets.id", ondelete="CASCADE"), index=True)
     name: Mapped[str] = mapped_column(String(120))
     min_severity: Mapped[int] = mapped_column(SmallInteger)  # 1 low .. 4 critical
     min_criticality: Mapped[int] = mapped_column(SmallInteger)
-    escalate_within_minutes: Mapped[int] = mapped_column(Integer)
+    escalate_within_minutes: Mapped[int | None] = mapped_column(Integer)
     triage_within_minutes: Mapped[int] = mapped_column(Integer)
     reference: Mapped[str | None] = mapped_column(String(160))
+    requires_escalation: Mapped[bool] = mapped_column(Boolean, default=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    origin: Mapped[str] = mapped_column(String(20), default="records")  # records, baseline, custom
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    updated_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+
+
+class WorkflowStandards(Base):
+    """Organisation-wide workflow rules the detectors check, besides the escalation and triage rules.
+
+    No row means the CyberSPECTRA baseline values (app/detect/policies.py) are in use.
+    """
+
+    __tablename__ = "workflow_standards"
+
+    organisation_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("organisations.id", ondelete="CASCADE"), primary_key=True)
+    require_triage_before_close: Mapped[bool] = mapped_column(Boolean, default=True)
+    bulk_max_closures: Mapped[int] = mapped_column(SmallInteger, default=8)
+    bulk_window_minutes: Mapped[int] = mapped_column(SmallInteger, default=10)
+    note_reuse_max_share: Mapped[int] = mapped_column(SmallInteger, default=50)  # percent of one analyst's closures
+    note_reuse_min_closures: Mapped[int] = mapped_column(SmallInteger, default=20)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    updated_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+
+
+class PolicyChange(Base):
+    """Every change to an organisation's rules, readable by its members and its supervisors.
+
+    An entity could loosen its own rules to make gaps disappear, so each change keeps the values before and
+    after and whether the rule set ended up weaker than the CyberSPECTRA baseline.
+    """
+
+    __tablename__ = "policy_changes"
+    __table_args__ = (Index("ix_policy_changes_org", "organisation_id", "changed_at"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    organisation_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("organisations.id", ondelete="CASCADE"))
+    changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    changed_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    subject: Mapped[str] = mapped_column(String(20))  # rule, workflow
+    action: Mapped[str] = mapped_column(String(20))  # created, updated, deactivated, adopted_baseline
+    policy_id: Mapped[uuid.UUID | None] = mapped_column(UUID_TYPE)
+    before: Mapped[dict | None] = mapped_column(JSONType)
+    after: Mapped[dict | None] = mapped_column(JSONType)
+    weaker_than_baseline: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class DetectionRun(Base):
+    """One run of the detectors over one organisation's records."""
+
+    __tablename__ = "detection_runs"
+    __table_args__ = (Index("ix_detection_runs_org", "organisation_id", "started_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    organisation_id: Mapped[uuid.UUID] = org_fk()
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(20), default="running")  # running, done, failed
+    trigger: Mapped[str] = mapped_column(String(30))  # import, removal, sample, demo, policy, manual
+    triggered_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    engine_version: Mapped[str] = mapped_column(String(20))
+    as_of: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    summary: Mapped[dict] = mapped_column(JSONType, default=dict)
+    error: Mapped[str | None] = mapped_column(Text)
+
+
+class Finding(Base):
+    """Something the detectors found, with the records behind it (FindingEvidence).
+
+    fingerprint identifies the same finding across runs (detector + what it is about), so running the checks
+    again updates it instead of adding a copy. state is the three-way missing-evidence outcome:
+      potential_gap          the records needed were received and show the rule was not followed
+      submission_incomplete  the export that would hold the evidence is missing or unreadable, so absence of a
+                             record cannot be told apart from absence of the file
+    ("no evidence expected" is not a finding: it is a check that had nothing to check, kept in the run summary.)
+    status: open, or withdrawn when a later run no longer finds it (the records or the rules changed).
+    Review (confirm or reject) arrives in phase 7.
+    """
+
+    __tablename__ = "findings"
+    __table_args__ = (
+        UniqueConstraint("organisation_id", "fingerprint", name="uq_finding_fingerprint"),
+        Index("ix_findings_org_status_priority", "organisation_id", "status", "priority"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    organisation_id: Mapped[uuid.UUID] = org_fk()
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    detector: Mapped[str] = mapped_column(String(40))
+    state: Mapped[str] = mapped_column(String(30))
+    status: Mapped[str] = mapped_column(String(20), default="open")
+    priority: Mapped[int] = mapped_column(SmallInteger)
+    title: Mapped[str] = mapped_column(String(200))
+    summary: Mapped[str] = mapped_column(Text)
+    period: Mapped[date | None] = mapped_column(Date)  # first day of the month the finding belongs to
+    subject_kind: Mapped[str] = mapped_column(String(20))  # case, analyst, submission
+    subject_id: Mapped[str] = mapped_column(String(64))
+    subject_label: Mapped[str] = mapped_column(String(160))
+    severity: Mapped[int | None] = mapped_column(SmallInteger)  # of the case (or the highest in a group)
+    criticality: Mapped[int | None] = mapped_column(SmallInteger)  # of the asset (or the highest in a group)
+    facts: Mapped[dict] = mapped_column(JSONType, default=dict)
+    evidence_hash: Mapped[str] = mapped_column(String(64))
+    first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    first_run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("detection_runs.id", ondelete="SET NULL"))
+    last_run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("detection_runs.id", ondelete="SET NULL"))
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class FindingEvidence(Base):
+    """One record behind a finding. snapshot keeps the values the detector saw, so the evidence still reads the
+    same if the record is later removed. role: subject (what the finding is about), supporting, or expected
+    (a record the rule calls for that does not exist, e.g. the escalation step)."""
+
+    __tablename__ = "finding_evidence"
+    __table_args__ = (
+        Index("ix_finding_evidence_finding", "finding_id", "position"),
+        Index("ix_finding_evidence_record", "organisation_id", "record_kind", "record_id"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    organisation_id: Mapped[uuid.UUID] = org_fk()
+    finding_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("findings.id", ondelete="CASCADE"))
+    position: Mapped[int] = mapped_column(SmallInteger)
+    role: Mapped[str] = mapped_column(String(20))
+    record_kind: Mapped[str] = mapped_column(String(20))  # case, alert, case_event, submission, policy, expected
+    record_id: Mapped[str | None] = mapped_column(String(64))
+    label: Mapped[str] = mapped_column(String(200))
+    snapshot: Mapped[dict] = mapped_column(JSONType, default=dict)
 
 
 class Case(Base):
@@ -334,4 +473,5 @@ class LensDataset(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
-RLS_TABLES = (*RLS_TABLES, "lens_datasets")
+RLS_TABLES = (*RLS_TABLES, "lens_datasets", "workflow_standards", "policy_changes", "detection_runs", "findings",
+              "finding_evidence")

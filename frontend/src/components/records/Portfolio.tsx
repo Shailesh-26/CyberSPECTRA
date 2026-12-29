@@ -12,6 +12,7 @@ import { SelectField, Skeleton } from "../ui";
 
 type Entity = Portfolio["entities"][number];
 const SORTS: { value: string; label: string; key: (e: Entity) => number }[] = [
+  { value: "findings", label: "Most high-priority findings", key: (e) => (e.findings ? e.findings.high * 10000 + e.findings.open_gaps : -1) },
   { value: "escalation", label: "Most escalations skipped", key: (e) => (e.indicators ? e.indicators.qualifying_without_escalation / Math.max(1, e.indicators.qualifying) : -1) },
   { value: "silent", label: "Most silent sources", key: (e) => (e.indicators ? e.indicators.silent_sources + e.indicators.unmonitored_expected : -1) },
   { value: "triage", label: "Slowest triage", key: (e) => e.indicators?.median_triage_minutes ?? -1 },
@@ -43,7 +44,7 @@ export function PortfolioSkeleton() {
 /** A supervisor's entities side by side, with raw indicators. Ranking by reviewed findings comes in phase 7. */
 export function PortfolioTable({ orgId }: { orgId: string }) {
   const portfolio = useQuery({ queryKey: ["portfolio", orgId], queryFn: () => api.records.portfolio(orgId) });
-  const [sort, setSort] = useState("escalation");
+  const [sort, setSort] = useState("findings");
   const rows = useMemo(() => {
     const by = SORTS.find((s) => s.value === sort)!;
     return [...(portfolio.data?.entities ?? [])].sort((a, b) => by.key(b) - by.key(a));
@@ -56,14 +57,15 @@ export function PortfolioTable({ orgId }: { orgId: string }) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[13.5px] text-muted">Raw indicators from each entity's records. The highest value in each column is marked.</p>
+        <p className="text-[13.5px] text-muted">Findings from each entity's checks, then raw indicators from its records. The highest value in each column is marked.</p>
         <SelectField compact label="Sort by" placeholder="Sort by" className="w-[230px]" options={SORTS} value={sort} onChange={setSort} />
       </div>
       <div className="overflow-x-auto rounded-[18px] border border-line bg-surface">
-        <table className="w-full min-w-[920px] border-collapse text-[14px]">
+        <table className="w-full min-w-[1040px] border-collapse text-[14px]">
           <thead className="border-b border-line bg-surface-2/40 text-[12.5px] text-muted">
             <tr>
               <th className="px-4 py-2.5 text-left font-medium">Entity</th>
+              <th className="px-3 py-2.5 text-right font-medium">High-priority findings</th>
               <th className="px-3 py-2.5 text-left font-medium">Alerts, last 30 days</th>
               <th className="px-3 py-2.5 text-right font-medium">Escalations skipped</th>
               <th className="px-3 py-2.5 text-right font-medium">Median triage</th>
@@ -83,6 +85,14 @@ export function PortfolioTable({ orgId }: { orgId: string }) {
                     <Link to={`/app/supervisor/entities/${e.organisation.id}`} className="font-medium hover:text-accent">{e.organisation.name}</Link>
                     <span className="block text-[12.5px] text-muted">{labelOf(SECTORS, e.organisation.sector)}</span>
                   </td>
+                  {e.findings ? (
+                    <td className="px-3 py-3.5 text-right whitespace-nowrap">
+                      <Link to={`/app/supervisor/entities/${e.organisation.id}/findings`} className={`inline-flex min-w-[2.5rem] justify-end rounded-[6px] px-1.5 py-0.5 font-medium hover:underline ${e.findings.high > 0 && e.findings.high === Math.max(...rows.map((x) => x.findings?.high ?? 0)) ? "bg-signal text-[#1a1a1a]" : ""}`}>
+                        {num(e.findings.high)}
+                      </Link>
+                      <span className="block text-[12px] text-faint">of {num(e.findings.open_gaps)} gaps{e.findings.held_back ? `, ${num(e.findings.held_back)} held` : ""}</span>
+                    </td>
+                  ) : <td className="px-3 py-3.5 text-right text-[13px] text-faint">None yet</td>}
                   <td className="px-3 py-3.5">{e.has_data ? <Sparkline values={e.last_30_days} width={110} height={26} /> : <span className="text-[13px] text-faint">No records yet</span>}</td>
                   {ind ? (
                     <>

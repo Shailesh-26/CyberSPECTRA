@@ -14,7 +14,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 
 | Situation | How it is handled | Status |
 | --- | --- | --- |
-| Search with a typo | Fuzzy matching (PostgreSQL pg_trgm similarity) | Planned 5 (records search is exact substring for now) |
+| Search with a typo | Fuzzy matching (PostgreSQL pg_trgm similarity) | Done 5 (pg_trgm word similarity on case titles, alert rules and finding subjects, so one wrong letter still matches; substring matching kept; wildcards escaped; falls back to substring if a server refuses the extension) |
 | Search with an emoji or another language | Unicode NFC normalisation, UTF-8 everywhere, no crash; results simply match or not | Done 1.1 (forms); Done 2 (records search); Done 3 (uploads in UTF-16 or Windows-1252 converted to UTF-8) |
 | Empty search or form field | Server-side validation with a clear message; empty search shows the default list | Done 1.1 (forms); Done 2 (records search) |
 | Pasting a whole paragraph | Max lengths on every field, enforced on the server | Done 1.1 |
@@ -23,7 +23,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Very long username | Length limit on the server; long names truncate in the UI with the full name on hover | Done 1.1 |
 | File larger than allowed | Size checked in the browser and again on the server (streamed, rejected early) | Done 3 (50 MB, 500,000 rows, 200 columns; tested) |
 | Dashes in a phone number | Adapted: phone is optional; if collected, normalised with the country code (libphonenumber) | Planned 1 |
-| App open in two tabs | Session shared through the cookie; logout in one tab logs out the other (BroadcastChannel); edits use version checks | Done 1.1 (logout sync); version checks Planned 7 |
+| App open in two tabs | Session shared through the cookie; logout in one tab logs out the other (BroadcastChannel); edits use version checks | Done 1.1 (logout sync); Done 5 (rules and workflow standards carry a version: a save from a stale tab answers 409 with the current values); findings review Planned 7 |
 | Delete account, sign up again at once | Soft delete; email released for reuse; old data stays unreachable | Planned 1 |
 | Negative age, future birthday or dates | Server-side range checks on every date and number (e.g. a submission period cannot be in the future) | Done 2 (database CHECK constraints); Done 3 (uploaded dates before 2000 or in the future, negative counts and closures before opening are rejected per row with a reason) |
 | Tapping before the page loads | Actions disabled until data is ready; skeleton loaders | Done 1.1; Done 2 (skeleton shaped like the content on every data view; DEV_LATENCY_MS to see them) |
@@ -33,7 +33,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Item | How it is handled | Status |
 | --- | --- | --- |
 | Admin pages without auth | Every route checked on the server by role; hidden links are not protection | Done 1.1 (admin returns 404 to non-admins) |
-| Changing an ID in the URL (IDOR/BOLA) | Every query is scoped to the user's organisation; PostgreSQL row-level security as a second wall | Done 1.1 (scoped queries, 404); Done 2 (RLS on every SOC table, tested); Done 4 (Log Lens files: 404 for other organisations and for linked supervisors; RLS on lens_datasets) |
+| Changing an ID in the URL (IDOR/BOLA) | Every query is scoped to the user's organisation; PostgreSQL row-level security as a second wall | Done 1.1 (scoped queries, 404); Done 2 (RLS on every SOC table, tested); Done 4 (Log Lens files: 404 for other organisations and for linked supervisors; RLS on lens_datasets); Done 5 (findings, evidence, runs, rules history: RLS forced on all five new tables; other organisations and unlinked supervisors get 404; admins read no findings; tested) |
 | API keys visible in the browser (Ctrl+Shift+I / F12) | No secrets in frontend code; all keys stay on the server; source maps off in production | Done 0 (structure), checked every phase |
 | Changing button or element values in DevTools | The server never trusts the client: prices, roles, IDs and states are re-checked server-side | Done 1.1 |
 | Negative or fake payment, reusing a coupon | N/A: CyberSPECTRA has no payments or coupons. Same idea applied to budgets and amounts: server rejects negative or impossible values | Adapted 9 |
@@ -41,7 +41,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | MFA / 2FA | TOTP (RFC 6238, verified against official test vectors) with 8 single-use recovery codes; secrets encrypted at rest; codes cannot be replayed; mandatory for supervisors and admins | Done 1.2 |
 | SQL injection | SQLAlchemy parameterised queries only; no string-built SQL; DuckDB queries parameterised | Done 2 (records search tested with SQL and LIKE wildcards: treated as text); checked every phase; Done 4 (Log Lens filters are structured data checked against the file's own column keys, values bound as parameters; tested with injected column keys and values) |
 | XSS | React escaping, no raw HTML rendering, Content Security Policy, sanitised file names and log content | Done 1.2 (escaping, CSP); Done 4 (log content: terminal escape codes and control characters stripped on ingest, values capped at 2,000 characters, always rendered as text; tested with a script tag in a log) |
-| Malicious file uploads | Allow-list of types, content sniffing (not just extension), size limits, random stored names, never executed, zip-bomb and row limits, CSV formula-injection protection on export | Done 3 (content sniffing refuses programs, archives, PDFs, Office, images, binary and XML; random names outside the website; DuckDB sandboxed to the folder with no network or extensions and locked settings; hostile column names only ever quoted identifiers; formula-like cells flagged, escaping on export Planned 10); Done 4 (Log Lens: same refusals, raw text accepted only as data, hostile field names become labels for generated column keys) |
+| Malicious file uploads | Allow-list of types, content sniffing (not just extension), size limits, random stored names, never executed, zip-bomb and row limits, CSV formula-injection protection on export | Done 3 (content sniffing refuses programs, archives, PDFs, Office, images, binary and XML; random names outside the website; DuckDB sandboxed to the folder with no network or extensions and locked settings; hostile column names only ever quoted identifiers; formula-like cells flagged; Done 5: the findings CSV export prefixes cells starting with = + - @ with an apostrophe, tested); Done 4 (Log Lens: same refusals, raw text accepted only as data, hostile field names become labels for generated column keys) |
 | .env leaked from GitHub | .env in .gitignore; gitleaks scans the full history on every push (GitHub Actions) | Done 1.2 |
 | Forged JWT | Adapted: no JWT at all. Random 256-bit session tokens, stored hashed, revocable, in an HttpOnly cookie (not localStorage) | Done 1.1 |
 | Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Done 1.1 (login, sign-up); Done 2 (demo login, sample data, demo rebuild, page size max 100); Done 3 (30 uploads an hour per organisation, 50 MB, 500,000 rows); assistant Planned 11; Done 4 (30 Log Lens files an hour, 25 kept, 300 dashboard requests a minute per user) |
@@ -60,7 +60,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Command injection | No shell commands built from user input | Planned all |
 | Hashing vs encryption, salting | Passwords hashed with Argon2id (salted automatically); session tokens SHA-256 hashed | Done 1.1 |
 | Encryption in transit / at rest | TLS in transit; MFA secrets encrypted at rest (Fernet); managed database encryption; pseudonymised analyst names and IPs on ingest | Done 1.2 (MFA secrets); Done 3 (analyst names become keyed pseudonyms, emails and IPv4 addresses removed from notes); TLS Planned 12 |
-| Audit logs | Append-only (database trigger), hash-chained log of logins, sign-ups and admin actions; chain verification page | Done 1.1; Done 3 (upload received, imported, removed); decisions Planned 7; Done 4 (Log Lens file added and removed) |
+| Audit logs | Append-only (database trigger), hash-chained log of logins, sign-ups and admin actions; chain verification page | Done 1.1; Done 3 (upload received, imported, removed); decisions Planned 7; Done 4 (Log Lens file added and removed); Done 5 (every rule change, standards change and requested run, with whether the rules became weaker than the baseline) |
 | Log and monitor suspicious activity | Failed logins, lockouts and unknown-email attempts logged and shown to admins | Done 1.1 (basic) |
 | Webhook signature verification | N/A: no incoming webhooks planned | N/A |
 | Default credentials | No default accounts; the first admin is created by a one-time script with a strong password | Done 1.1 |
@@ -98,12 +98,12 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Database migrations (Alembic), indexing, normalisation, soft deletes | Done 1.1 (accounts); Done 2 (12 SOC tables, indexes on organisation and time, unique and CHECK constraints) |
 | Race conditions, concurrency control, optimistic locking (version column), pessimistic locking (SELECT FOR UPDATE on review decisions), two users editing one finding | Done 1.2 (sign-ups, invitations and link codes locked with SELECT FOR UPDATE, MFA challenge locked); review locking Planned 7 |
 | Pagination, selecting only needed columns, fixing N+1 queries | Done 1.1 (admin list); Done 2 (cases and alerts paginated server-side, joins instead of per-row queries) |
-| Background jobs (analysis runs off the request path), progress shown to the user | Done 3 (imports run in the background with saved progress; interrupted imports marked failed); analyses Planned 5 |
+| Background jobs (analysis runs off the request path), progress shown to the user | Done 3 (imports run in the background with saved progress; interrupted imports marked failed); Done 5 (the checks run in the background after every import, removal, sample, rule change or request; one run at a time per organisation (advisory lock); a run left unfinished for 15 minutes shows as failed) |
 | Idempotency keys | Done 3 (uploads) |
 | Caching and cache invalidation (in-process first; Redis only if measurements show a need) | Planned 6 |
 | Exponential backoff, retries, circuit breaker for threat feeds and the online AI model | Planned 8, 11 |
 | Streaming AI responses token by token | Planned 11 |
-| Server-Sent Events for analysis progress | Planned 5 |
+| Server-Sent Events for analysis progress | Adapted 5: the website asks every 2 seconds only while a run is going (a run takes about a second); a long-lived connection per viewer would add load for no visible gain. Revisit if runs get long |
 | Docker, reverse proxy (nginx), offline package | Planned 12 |
 | CI/CD (GitHub Actions: tests, lint, gitleaks, audit on every push) | Done 1.2 |
 | Branching strategy (main + one branch per phase), code review via pull requests | Done 2 (phase-2 branch, pull request, merge after CI is green; steps in docs/testing/phase-2.md) |
@@ -129,7 +129,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Optimistic updates, undo toasts | Done 1.2; Done 3 (toasts pause on hover, show a countdown, swipe away) |
 | Stale-while-revalidate data fetching | Done 1.1 (TanStack Query) |
 | Split JavaScript by page, lazy-load below-the-fold content | Done 1.1 (each page loads its own code) |
-| Virtualise long lists (alerts tables with thousands of rows) | Done 4 (Log Lens rows table renders only the visible rows and loads 200 at a time); evidence explorer Planned 5 |
+| Virtualise long lists (alerts tables with thousands of rows) | Done 4 (Log Lens rows table renders only the visible rows and loads 200 at a time); Adapted 5 (findings and the evidence explorer are paged 25 at a time on the server, so the page never holds a long list) |
 | Run independent requests in parallel | Done 2 (page sections fetch independently and in parallel) |
 | Command menu (Ctrl+K), shortcut hints | Done 1.2 (Ctrl+K, Ctrl+B with hints) |
 | View transitions | Done 1.2 (theme change reveal) |
@@ -178,7 +178,8 @@ longer fade in on scroll (only data marks such as bars animate the first time th
 
 Two examiners opening the same finding: each finding has a version number; saving with an old version returns
 409 Conflict with the latest data (optimistic locking). Final decisions (confirm or reject) take a row lock
-(SELECT ... FOR UPDATE) so only one wins. Role checks apply on every write. Planned 2 and 7.
+(SELECT ... FOR UPDATE) so only one wins. Role checks apply on every write. Done 5 for rules (version column, 409 with
+current values, row lock and one change at a time per organisation); findings review Planned 7.
 
 ## Added by builder
 
@@ -198,7 +199,8 @@ Two examiners opening the same finding: each finding has a version number; savin
   leak into what entities or supervisors see. Done 2
 - Creating sample data is serialised per organisation (advisory lock), so a double click cannot create two. Done 2
 
-- CSV formula injection when exporting findings to CSV (cells starting with =, +, -, @ are escaped). Planned 10
+- CSV formula injection when exporting findings to CSV (cells starting with =, +, -, @ are escaped). Done 5
+  (findings export, tested); report exports Planned 10
 - Upload row and column limits plus a memory cap on the file reader, so a hostile log file cannot exhaust memory.
   Done 3 (500,000 rows, 200 columns, 1 MB per JSON record, DuckDB limited to 512 MB and 2 threads); Done 4 (the same
   limits for Log Lens, 25 files per organisation, each value capped at 2,000 characters)
@@ -213,3 +215,12 @@ Two examiners opening the same finding: each finding has a version number; savin
   identified. Planned 6
 - The AI assistant answers only from retrieved, permission-filtered documents (no cross-organisation leakage),
   with prompt-injection defences on uploaded content. Planned 11
+- Findings are evidence-based and repeatable: rule-based checks, the same records and rules always give the same
+  findings; each keeps a fingerprint across runs, a snapshot of every record it rests on, and the rule it checked.
+  Findings that are no longer found are withdrawn, never deleted. Done 5
+- Missing evidence is never reported as a gap: when the export holding the evidence is missing or unreadable the
+  finding is held back as "submission incomplete". Done 5
+- Entities could loosen their own rules to make gaps disappear: every rule change is versioned and kept in a history
+  supervisors can read, and rules weaker than the CyberSPECTRA baseline are flagged to both sides. Done 5
+- The detectors are scored against the simulator's answer key (admin scorecard and
+  `python -m app.scripts.evaluate_detectors`); the admin sees aggregate scores only. Done 5

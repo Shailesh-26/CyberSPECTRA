@@ -1,5 +1,5 @@
 import {
-  Bot, Boxes, Building2, ChartNoAxesCombined, FileSearch, FileText, Gauge, Inbox, LayoutDashboard, ListChecks, LogOut,
+  BookCheck, Bot, Boxes, Building2, ChartNoAxesCombined, FileSearch, FileText, Gauge, Inbox, LayoutDashboard, ListChecks, LogOut,
   FlaskConical, Menu, Moon, PanelLeftClose, Table2, PanelLeftOpen, Radar, ScrollText, Search, ShieldCheck, Upload, UserRound, Users, Wallet,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -25,9 +25,10 @@ const NAV: Record<Workspace, NavItem[]> = {
     { label: "Submissions", icon: Upload, to: "/app/entity/submissions" },
     { label: "Records", icon: Table2, to: "/app/entity/records" },
     { label: "Assets and coverage", icon: Boxes, to: "/app/entity/coverage" },
+    { label: "Findings", icon: ListChecks, to: "/app/entity/findings" },
+    { label: "Rules", icon: BookCheck, to: "/app/entity/policies" },
     { label: "Log Lens", icon: FileSearch, to: "/app/entity/lens" },
     { label: "Team", icon: Users, to: "/app/entity/team" },
-    { label: "Findings", icon: ListChecks, phase: "5" },
     { label: "Risk", icon: Gauge, phase: "8" },
     { label: "Investment planner", icon: Wallet, phase: "9" },
     { label: "Compliance", icon: ShieldCheck, phase: "10" },
@@ -36,9 +37,9 @@ const NAV: Record<Workspace, NavItem[]> = {
   ],
   supervisor: [
     { label: "Overview", icon: LayoutDashboard, to: "/app/supervisor" },
+    { label: "Evidence explorer", icon: FileSearch, to: "/app/supervisor/evidence" },
     { label: "Entities", icon: Building2, to: "/app/supervisor/entities" },
     { label: "Team", icon: Users, to: "/app/supervisor/team" },
-    { label: "Evidence explorer", icon: FileSearch, phase: "5" },
     { label: "Coverage gaps", icon: Radar, phase: "6" },
     { label: "Benchmarks", icon: ChartNoAxesCombined, phase: "6" },
     { label: "Review queue", icon: Inbox, phase: "7" },
