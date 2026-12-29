@@ -395,15 +395,66 @@ async function request<T>(method: string, path: string, body?: unknown, timeoutM
   }
 }
 
+
+/* ------------------------------------------------------------------ Log Lens */
+
+export type LensKind = "time" | "number" | "ip" | "category" | "text" | "id" | "empty";
+export type LensRole = "time" | "severity" | "outcome" | "event" | "source_ip" | "destination_ip" | "user" | "host" | "port" | "bytes" | "message";
+export type LensColumn = {
+  key: string; name: string; kind: LensKind; role?: LensRole; non_empty: number; distinct: number;
+  min?: string | null; max?: string | null; top?: { value: string; count: number }[]; chart?: boolean;
+};
+export type LensSummary = {
+  id: string; name: string; source_format: string; format_label: string; status: "processing" | "ready" | "failed";
+  row_count: number; size_bytes: number; error: string | null; time_range: [string | null, string | null] | null;
+  created_at: string; can_send: boolean;
+};
+export type LensDataset = LensSummary & {
+  profile: { rows: number; format_label: string; columns: LensColumn[]; time_key: string | null; date_only?: boolean;
+    time_range: [string | null, string | null] | null; duplicates: number; truncated: boolean; issues: { level: string; message: string }[] };
+};
+export type LensFilters = {
+  time?: [string, string];
+  values?: { col: string; values: (string | null)[]; exclude?: boolean }[];
+  ranges?: { col: string; min: number; max: number }[];
+  q?: string;
+};
+export type LensPanel = {
+  key: string; name: string; role?: LensRole; kind: LensKind; values: { value: string | null; count: number }[];
+  more: boolean; rows: number; distinct: number; selected: (string | null)[];
+};
+export type LensNumber = {
+  key: string; name: string; role?: LensRole; min: number; max: number; mean: number; median: number; count: number;
+  bins: { from: number; to: number; count: number }[];
+};
+export type LensInsight =
+  | { kind: "peak"; text: string; at: string; until: string; count: number; ratio: number; bucket: string }
+  | { kind: "silence"; text: string; from: string; to: string; seconds: number; usual_seconds: number }
+  | { kind: "concentration"; text: string; key: string; column: string; value: string; count: number; rows: number }
+  | { kind: "failure"; text: string; key: string; column: string; values: string[]; count: number; rows: number }
+  | { kind: "quality"; text: string; count: number };
+export type LensView = {
+  total: number; matched: number; panels: LensPanel[]; numbers: LensNumber[]; insights: LensInsight[];
+  heatmap: number[][] | null;
+  timeline: null | { bucket: string; bucket_seconds: number; start: string[]; total: number[]; split_key: string | null;
+    split_name: string | null; series: { name: string; values: number[] }[]; tz_minutes: number };
+};
+export type LensRows = { keys: string[]; rows: (string | number | null)[][]; offset: number };
+
+const lensQuery = (filters: LensFilters, tz: number, extra = "") => {
+  const f = Object.keys(filters).length ? `f=${encodeURIComponent(JSON.stringify(filters))}&` : "";
+  return `?${f}tz=${tz}${extra}`;
+};
+
 /** File upload with real progress (fetch cannot report upload progress, XMLHttpRequest can). */
-async function uploadFile(path: string, file: File, idempotencyKey: string, onProgress: (share: number) => void): Promise<Upload> {
+async function uploadFile<T = Upload>(path: string, file: File, idempotencyKey: string | null, onProgress: (share: number) => void): Promise<T> {
   const csrf = await ensureCsrf();
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `${API_BASE}${path}`);
     xhr.withCredentials = true;
     xhr.setRequestHeader("X-CSRF-Token", csrf);
-    xhr.setRequestHeader("Idempotency-Key", idempotencyKey);
+    if (idempotencyKey) xhr.setRequestHeader("Idempotency-Key", idempotencyKey);
     xhr.setRequestHeader("Accept", "application/json");
     xhr.timeout = 180_000;
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
@@ -414,7 +465,7 @@ async function uploadFile(path: string, file: File, idempotencyKey: string, onPr
       } catch {
         /* not JSON */
       }
-      if (xhr.status >= 200 && xhr.status < 300) resolve(data as Upload);
+      if (xhr.status >= 200 && xhr.status < 300) resolve(data as T);
       else reject(new ApiError(typeof data.detail === "string" ? data.detail : `The server answered with status ${xhr.status}.`, xhr.status));
     };
     xhr.onerror = () => reject(new ApiError("The server could not be reached. Check that the backend is running."));
@@ -493,6 +544,18 @@ export const api = {
     start: (orgId: string, id: string, export_kind: string, mapping: Record<string, string>, provenance: Provenance) =>
       request<Upload>("POST", `/api/v1/organisations/${orgId}/uploads/${id}/import`, { export_kind, mapping, provenance }),
     remove: (orgId: string, id: string) => request<void>("DELETE", `/api/v1/organisations/${orgId}/uploads/${id}`),
+  },
+  lens: {
+    list: (orgId: string) => request<LensSummary[]>("GET", `/api/v1/organisations/${orgId}/lens`),
+    get: (orgId: string, id: string) => request<LensDataset>("GET", `/api/v1/organisations/${orgId}/lens/${id}`),
+    add: (orgId: string, file: File, onProgress: (share: number) => void) =>
+      uploadFile<LensSummary>(`/api/v1/organisations/${orgId}/lens`, file, null, onProgress),
+    view: (orgId: string, id: string, filters: LensFilters, tz: number) =>
+      request<LensView>("GET", `/api/v1/organisations/${orgId}/lens/${id}/view${lensQuery(filters, tz)}`, undefined, 30000),
+    rows: (orgId: string, id: string, filters: LensFilters, tz: number, offset: number, limit = 200) =>
+      request<LensRows>("GET", `/api/v1/organisations/${orgId}/lens/${id}/rows${lensQuery(filters, tz, `&offset=${offset}&limit=${limit}`)}`, undefined, 30000),
+    send: (orgId: string, id: string) => request<{ upload_id: string }>("POST", `/api/v1/organisations/${orgId}/lens/${id}/send`, undefined, 60000),
+    remove: (orgId: string, id: string) => request<void>("DELETE", `/api/v1/organisations/${orgId}/lens/${id}`),
   },
   records: {
     overview: (orgId: string) => request<Overview>("GET", `/api/v1/organisations/${orgId}/overview`),

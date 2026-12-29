@@ -44,15 +44,15 @@ TIME = ("timestamp", "time", "datetime", "date_time", "@timestamp", "event_time"
 
 SCHEMAS: dict[str, KindSchema] = {
     "alerts": KindSchema("alerts", (
-        Field("external_id", "Alert ID", "text", True, ("alert_id", "alertid", "id", "alert_number", "event_id", "uid"), max_len=40),
-        Field("detected_at", "Detected at", "datetime", True, ("detected_at", "detected", "detection_time", "alert_time", "first_seen", *TIME)),
-        Field("rule_name", "Rule or title", "text", True, ("rule", "rule_name", "title", "alert_name", "name", "signature", "detection", "description"), max_len=160),
-        Field("severity", "Severity", "severity", True, ("severity", "priority", "level", "risk", "risk_level", "criticality", "sev")),
-        Field("detector", "Detecting tool", "text", False, ("detector", "source", "product", "tool", "vendor", "detection_source", "sensor"), max_len=60),
-        Field("tactic", "ATT&CK tactic", "text", False, ("tactic", "mitre_tactic", "attack_tactic", "category", "kill_chain_phase"), max_len=40),
-        Field("technique", "ATT&CK technique", "text", False, ("technique", "mitre_technique", "technique_id", "attack_technique"), max_len=20),
-        Field("asset", "Asset or host", "text", False, ("asset", "host", "hostname", "device", "device_name", "computer", "endpoint", "server"), max_len=120),
-        Field("case_ref", "Case ID", "text", False, ("case_id", "case", "incident_id", "incident", "ticket", "ticket_id", "case_number"), max_len=40),
+        Field("external_id", "Alert ID", "text", True, ("alert_id", "alertid", "id", "alert_number", "event_id", "uid", "system_alert_id", "notable_id"), max_len=40),
+        Field("detected_at", "Detected at", "datetime", True, ("detected_at", "detected", "detection_time", "alert_time", "first_seen", "time_generated", "_time", *TIME)),
+        Field("rule_name", "Rule or title", "text", True, ("rule", "rule_name", "title", "alert_name", "name", "signature", "detection", "description", "search_name", "display_name"), max_len=160),
+        Field("severity", "Severity", "severity", True, ("severity", "priority", "level", "risk", "risk_level", "criticality", "sev", "alert_severity", "urgency")),
+        Field("detector", "Detecting tool", "text", False, ("detector", "source", "product", "tool", "vendor", "detection_source", "sensor", "provider_name", "product_name"), max_len=60),
+        Field("tactic", "ATT&CK tactic", "text", False, ("tactic", "mitre_tactic", "attack_tactic", "category", "kill_chain_phase", "tactics"), max_len=40),
+        Field("technique", "ATT&CK technique", "text", False, ("technique", "mitre_technique", "technique_id", "attack_technique", "techniques"), max_len=20),
+        Field("asset", "Asset or host", "text", False, ("asset", "host", "hostname", "device", "device_name", "computer", "endpoint", "server", "compromised_entity", "dest"), max_len=120),
+        Field("case_ref", "Case ID", "text", False, ("case_id", "case", "incident_id", "incident", "ticket", "ticket_id", "case_number", "incident_number"), max_len=40),
     )),
     "cases": KindSchema("cases", (
         Field("external_id", "Case ID", "text", True, ("case_id", "caseid", "id", "incident_id", "ticket_id", "ticket", "case_number", "number"), max_len=40),
@@ -98,7 +98,7 @@ SCHEMAS: dict[str, KindSchema] = {
 # ---------------------------------------------------------------- value conversion
 
 _SEVERITY = {
-    "informational": 1, "info": 1, "low": 1, "minor": 1, "p4": 1, "p5": 1, "sev4": 1,
+    "informational": 1, "info": 1, "low": 1, "minor": 1, "planning": 1, "p4": 1, "p5": 1, "sev4": 1,
     "medium": 2, "moderate": 2, "med": 2, "p3": 2, "sev3": 2, "warning": 2,
     "high": 3, "major": 3, "important": 3, "p2": 3, "sev2": 3,
     "critical": 4, "crit": 4, "severe": 4, "urgent": 4, "emergency": 4, "p1": 4, "sev1": 4,
@@ -123,8 +123,10 @@ _ACTION = {
     "assigned": "assigned", "assign": "assigned", "reassigned": "assigned", "assignment": "assigned",
     "triage": "triage_started", "triage started": "triage_started", "triage_started": "triage_started",
     "in progress": "triage_started", "investigating": "triage_started", "acknowledged": "triage_started",
+    "investigation started": "triage_started", "investigation": "triage_started", "analysis started": "triage_started",
     "escalated": "escalated", "escalate": "escalated", "escalation": "escalated", "transferred": "escalated",
     "note": "note", "comment": "note", "commented": "note", "update": "note", "updated": "note", "work note": "note",
+    "note added": "note", "comment added": "note", "work note added": "note",
     "contained": "contained", "containment": "contained", "mitigated": "contained", "isolated": "contained",
     "closed": "closed", "close": "closed", "resolved": "closed", "completed": "closed", "done": "closed",
     "reopened": "reopened", "reopen": "reopened",
@@ -193,6 +195,14 @@ def to_severity(raw: str, priority_scale: bool = False) -> int:
     key = raw.strip().lower()
     if key in _SEVERITY:
         return _SEVERITY[key]
+    # Ticketing tools often write a number and its name together: "1 - Critical", "P2 - High", "3 (Moderate)".
+    if m := re.fullmatch(r"(p?\d)\s*[-:(]\s*([a-z ]+?)\)?", key):
+        word = m.group(2).strip()
+        if word in _SEVERITY:
+            return _SEVERITY[word]
+        key = m.group(1)
+        if key in _SEVERITY:
+            return _SEVERITY[key]
     try:
         n = float(key)
     except ValueError as exc:

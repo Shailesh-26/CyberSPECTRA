@@ -1,0 +1,2144 @@
+2026-11-24 00:11:17,139 INFO [payments-api] Statement generated for account ****3305
+2026-11-24 00:22:53,169 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 00:43:14,682 INFO [payments-api] Session refreshed for customer
+2026-11-24 01:20:01,867 INFO [payments-api] Downstream core banking call took 78 ms
+2026-11-24 01:40:03,555 INFO [payments-api] Downstream core banking call took 750 ms
+2026-11-24 01:41:32,186 INFO [payments-api] Session refreshed for customer
+2026-11-24 01:44:07,324 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 02:06:12,760 INFO [payments-api] Statement generated for account ****3153
+2026-11-24 02:19:12,462 INFO [payments-api] Payment authorised ref=PAY214985
+2026-11-24 02:32:11,186 INFO [payments-api] Payment authorised ref=PAY346250
+2026-11-24 02:57:38,436 INFO [payments-api] Payment authorised ref=PAY785249
+2026-11-24 03:29:13,861 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 03:39:24,254 INFO [payments-api] Payment authorised ref=PAY567933
+2026-11-24 03:41:05,939 INFO [payments-api] Payment authorised ref=PAY873685
+2026-11-24 03:56:05,215 INFO [payments-api] Session refreshed for customer
+2026-11-24 04:04:26,645 WARN [payments-api] Payment authorised ref=PAY313348
+2026-11-24 04:15:03,307 DEBUG [payments-api] Session refreshed for customer
+2026-11-24 04:26:03,759 ERROR [payments-api] Payment authorised ref=PAY260526
+2026-11-24 04:42:09,589 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-24 04:43:48,217 INFO [payments-api] Payment authorised ref=PAY941021
+2026-11-24 04:45:49,136 INFO [payments-api] Downstream core banking call took 570 ms
+2026-11-24 04:57:26,703 INFO [payments-api] Payment authorised ref=PAY796295
+2026-11-24 05:01:22,697 INFO [payments-api] Downstream core banking call took 520 ms
+2026-11-24 05:23:04,195 INFO [payments-api] Payment authorised ref=PAY728357
+2026-11-24 05:23:38,454 INFO [payments-api] Downstream core banking call took 528 ms
+2026-11-24 05:30:52,379 DEBUG [payments-api] Session refreshed for customer
+2026-11-24 05:33:55,810 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 05:44:29,926 DEBUG [payments-api] Downstream core banking call took 853 ms
+2026-11-24 06:06:47,981 INFO [payments-api] Session refreshed for customer
+2026-11-24 06:11:26,906 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 06:41:01,513 INFO [payments-api] Session refreshed for customer
+2026-11-24 06:58:31,010 INFO [payments-api] Downstream core banking call took 650 ms
+2026-11-24 06:58:34,707 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 07:07:45,141 ERROR [payments-api] Session refreshed for customer
+2026-11-24 07:08:23,716 ERROR [payments-api] Beneficiary added pending cooling period
+2026-11-24 07:11:49,991 INFO [payments-api] Payment authorised ref=PAY690970
+2026-11-24 07:17:12,020 INFO [payments-api] Payment authorised ref=PAY701439
+2026-11-24 07:37:03,490 INFO [payments-api] Payment authorised ref=PAY707139
+2026-11-24 07:37:06,561 INFO [payments-api] Statement generated for account ****1781
+2026-11-24 07:44:12,622 WARN [payments-api] Downstream core banking call took 206 ms
+2026-11-24 07:48:23,090 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 07:51:33,441 ERROR [payments-api] Statement generated for account ****3816
+2026-11-24 07:54:40,937 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 07:55:03,194 INFO [payments-api] Payment authorised ref=PAY910555
+2026-11-24 08:11:04,815 INFO [payments-api] Downstream core banking call took 170 ms
+2026-11-24 08:16:40,908 INFO [payments-api] Payment authorised ref=PAY123913
+2026-11-24 08:26:32,741 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 08:32:52,128 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 08:38:47,217 INFO [payments-api] Downstream core banking call took 357 ms
+2026-11-24 08:41:54,653 INFO [payments-api] Session refreshed for customer
+2026-11-24 08:50:27,151 INFO [payments-api] Downstream core banking call took 231 ms
+2026-11-24 08:59:46,599 INFO [payments-api] Downstream core banking call took 755 ms
+2026-11-24 09:00:32,309 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 09:07:57,895 INFO [payments-api] Statement generated for account ****3697
+2026-11-24 09:13:12,583 INFO [payments-api] Session refreshed for customer
+2026-11-24 09:16:37,039 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 09:19:36,253 INFO [payments-api] Downstream core banking call took 326 ms
+2026-11-24 09:25:58,133 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 09:26:18,445 INFO [payments-api] Downstream core banking call took 96 ms
+2026-11-24 09:28:14,201 INFO [payments-api] Payment authorised ref=PAY973130
+2026-11-24 09:31:06,782 DEBUG [payments-api] Payment authorised ref=PAY663882
+2026-11-24 09:46:44,780 INFO [payments-api] Session refreshed for customer
+2026-11-24 09:56:07,559 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-24 09:57:50,801 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-24 09:57:57,480 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 10:01:36,860 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 10:02:24,985 INFO [payments-api] Statement generated for account ****7949
+2026-11-24 10:04:35,790 INFO [payments-api] Downstream core banking call took 879 ms
+2026-11-24 10:04:36,909 INFO [payments-api] Statement generated for account ****6124
+2026-11-24 10:05:33,611 DEBUG [payments-api] Statement generated for account ****1988
+2026-11-24 10:06:38,827 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 10:15:38,913 WARN [payments-api] Downstream core banking call took 56 ms
+2026-11-24 10:17:06,082 INFO [payments-api] Session refreshed for customer
+2026-11-24 10:21:32,486 INFO [payments-api] Statement generated for account ****9810
+2026-11-24 10:23:16,358 INFO [payments-api] Payment authorised ref=PAY834419
+2026-11-24 10:23:46,885 INFO [payments-api] Downstream core banking call took 837 ms
+2026-11-24 10:25:14,707 INFO [payments-api] Statement generated for account ****1358
+2026-11-24 10:29:27,080 INFO [payments-api] Session refreshed for customer
+2026-11-24 10:35:17,163 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 10:36:28,493 INFO [payments-api] Statement generated for account ****6422
+2026-11-24 10:46:42,284 INFO [payments-api] Session refreshed for customer
+2026-11-24 10:52:16,114 INFO [payments-api] Statement generated for account ****6842
+2026-11-24 10:59:02,224 INFO [payments-api] Downstream core banking call took 693 ms
+2026-11-24 11:01:20,471 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 11:02:52,780 INFO [payments-api] Statement generated for account ****8797
+2026-11-24 11:05:53,555 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 11:08:53,548 INFO [payments-api] Downstream core banking call took 223 ms
+2026-11-24 11:08:54,759 INFO [payments-api] Session refreshed for customer
+2026-11-24 11:10:06,143 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 11:11:55,632 INFO [payments-api] Payment authorised ref=PAY484782
+2026-11-24 11:18:47,465 DEBUG [payments-api] Downstream core banking call took 690 ms
+2026-11-24 11:21:57,452 INFO [payments-api] Payment authorised ref=PAY565680
+2026-11-24 11:25:47,734 ERROR [payments-api] Beneficiary added pending cooling period
+2026-11-24 11:26:18,872 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 11:27:58,958 WARN [payments-api] Statement generated for account ****3659
+2026-11-24 11:34:57,965 INFO [payments-api] Downstream core banking call took 72 ms
+2026-11-24 11:35:11,842 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 11:36:05,642 INFO [payments-api] Downstream core banking call took 775 ms
+2026-11-24 11:40:14,639 INFO [payments-api] Downstream core banking call took 832 ms
+2026-11-24 12:02:40,527 INFO [payments-api] Session refreshed for customer
+2026-11-24 12:04:03,532 INFO [payments-api] Payment authorised ref=PAY598696
+2026-11-24 12:06:26,537 INFO [payments-api] Session refreshed for customer
+2026-11-24 12:09:06,019 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 12:10:50,520 INFO [payments-api] Payment authorised ref=PAY585259
+2026-11-24 12:13:34,802 INFO [payments-api] Payment authorised ref=PAY309698
+2026-11-24 12:20:01,329 INFO [payments-api] Downstream core banking call took 570 ms
+2026-11-24 12:21:06,862 INFO [payments-api] Payment authorised ref=PAY196513
+2026-11-24 12:24:21,774 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 12:25:20,919 INFO [payments-api] Downstream core banking call took 206 ms
+2026-11-24 12:28:30,534 WARN [payments-api] Statement generated for account ****4827
+2026-11-24 12:28:47,814 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-24 12:29:04,200 DEBUG [payments-api] Payment authorised ref=PAY215386
+2026-11-24 12:29:13,079 ERROR [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 12:30:05,901 INFO [payments-api] Statement generated for account ****6973
+2026-11-24 12:30:50,884 DEBUG [payments-api] Statement generated for account ****4862
+2026-11-24 12:34:22,628 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 12:36:35,065 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 12:41:21,153 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 12:50:59,393 WARN [payments-api] Downstream core banking call took 239 ms
+2026-11-24 12:52:12,456 INFO [payments-api] Session refreshed for customer
+2026-11-24 12:55:52,538 DEBUG [payments-api] Statement generated for account ****7356
+2026-11-24 12:56:09,272 INFO [payments-api] Statement generated for account ****7814
+2026-11-24 13:03:31,558 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:06:53,788 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:09:14,474 INFO [payments-api] Payment authorised ref=PAY407771
+2026-11-24 13:09:31,231 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:10:26,018 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:12:17,790 WARN [payments-api] Statement generated for account ****5539
+2026-11-24 13:16:38,666 INFO [payments-api] Statement generated for account ****4617
+2026-11-24 13:18:15,199 INFO [payments-api] Session refreshed for customer
+2026-11-24 13:19:48,104 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:23:05,044 DEBUG [payments-api] Statement generated for account ****7223
+2026-11-24 13:24:32,826 DEBUG [payments-api] Payment authorised ref=PAY604975
+2026-11-24 13:27:39,824 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:31:12,137 INFO [payments-api] Statement generated for account ****9833
+2026-11-24 13:34:27,872 ERROR [payments-api] Downstream core banking call took 782 ms
+2026-11-24 13:34:34,383 INFO [payments-api] Downstream core banking call took 353 ms
+2026-11-24 13:35:57,535 INFO [payments-api] Downstream core banking call took 792 ms
+2026-11-24 13:36:10,470 DEBUG [payments-api] Downstream core banking call took 44 ms
+2026-11-24 13:37:20,229 DEBUG [payments-api] Payment authorised ref=PAY938506
+2026-11-24 13:37:57,421 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 13:40:33,686 DEBUG [payments-api] Payment authorised ref=PAY945604
+2026-11-24 13:44:11,142 INFO [payments-api] Downstream core banking call took 451 ms
+2026-11-24 13:44:32,999 INFO [payments-api] Statement generated for account ****9055
+2026-11-24 13:44:51,267 INFO [payments-api] Payment authorised ref=PAY916920
+2026-11-24 13:45:24,248 INFO [payments-api] Downstream core banking call took 867 ms
+2026-11-24 13:46:56,625 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:47:41,516 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:48:33,091 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:48:51,933 INFO [payments-api] Statement generated for account ****4537
+2026-11-24 13:49:40,676 WARN [payments-api] Session refreshed for customer
+2026-11-24 13:51:44,497 INFO [payments-api] Downstream core banking call took 672 ms
+2026-11-24 13:51:46,473 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 13:54:35,918 INFO [payments-api] Payment authorised ref=PAY718741
+2026-11-24 13:57:06,286 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 13:57:45,615 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 14:02:35,751 INFO [payments-api] Session refreshed for customer
+2026-11-24 14:02:41,665 INFO [payments-api] Session refreshed for customer
+2026-11-24 14:04:45,827 INFO [payments-api] Downstream core banking call took 390 ms
+2026-11-24 14:06:50,784 INFO [payments-api] Payment authorised ref=PAY212465
+2026-11-24 14:07:52,792 INFO [payments-api] Downstream core banking call took 122 ms
+2026-11-24 14:08:46,085 INFO [payments-api] Statement generated for account ****5564
+2026-11-24 14:10:42,329 INFO [payments-api] Downstream core banking call took 576 ms
+2026-11-24 14:11:04,013 INFO [payments-api] Session refreshed for customer
+2026-11-24 14:11:45,435 INFO [payments-api] Payment authorised ref=PAY308943
+2026-11-24 14:12:20,946 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 14:15:23,293 INFO [payments-api] Session refreshed for customer
+2026-11-24 14:18:09,985 INFO [payments-api] Payment authorised ref=PAY485213
+2026-11-24 14:18:50,303 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 14:19:15,433 INFO [payments-api] Downstream core banking call took 849 ms
+2026-11-24 14:21:49,893 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 14:22:09,732 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 14:24:28,257 INFO [payments-api] Downstream core banking call took 120 ms
+2026-11-24 14:25:31,290 INFO [payments-api] Payment authorised ref=PAY312301
+2026-11-24 14:25:40,568 INFO [payments-api] Payment authorised ref=PAY516235
+2026-11-24 14:27:18,202 ERROR [payments-api] Downstream core banking call took 567 ms
+2026-11-24 14:28:39,121 INFO [payments-api] Session refreshed for customer
+2026-11-24 14:29:02,408 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-24 14:36:42,203 INFO [payments-api] Payment authorised ref=PAY153411
+2026-11-24 14:36:57,738 INFO [payments-api] Session refreshed for customer
+2026-11-24 14:43:13,168 INFO [payments-api] Session refreshed for customer
+2026-11-24 14:46:42,525 INFO [payments-api] Downstream core banking call took 215 ms
+2026-11-24 14:48:36,386 DEBUG [payments-api] Payment authorised ref=PAY640095
+2026-11-24 14:50:46,741 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 14:51:04,100 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 14:55:43,161 INFO [payments-api] Session refreshed for customer
+2026-11-24 15:03:15,160 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 15:08:28,068 INFO [payments-api] Statement generated for account ****8786
+2026-11-24 15:10:27,213 INFO [payments-api] Statement generated for account ****8687
+2026-11-24 15:10:36,092 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-24 15:10:37,955 INFO [payments-api] Session refreshed for customer
+2026-11-24 15:11:30,834 INFO [payments-api] Downstream core banking call took 778 ms
+2026-11-24 15:22:02,094 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 15:23:11,672 DEBUG [payments-api] Downstream core banking call took 572 ms
+2026-11-24 15:25:01,326 INFO [payments-api] Statement generated for account ****9858
+2026-11-24 15:26:25,383 INFO [payments-api] Payment authorised ref=PAY757057
+2026-11-24 15:28:31,688 INFO [payments-api] Session refreshed for customer
+2026-11-24 15:34:13,634 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-24 15:34:17,884 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 15:35:44,688 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 15:41:46,187 INFO [payments-api] Session refreshed for customer
+2026-11-24 15:41:57,269 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 15:42:16,610 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 15:45:39,252 INFO [payments-api] Statement generated for account ****8370
+2026-11-24 15:57:45,412 INFO [payments-api] Session refreshed for customer
+2026-11-24 15:58:19,104 INFO [payments-api] Downstream core banking call took 788 ms
+2026-11-24 16:01:45,264 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 16:03:26,618 DEBUG [payments-api] Statement generated for account ****7319
+2026-11-24 16:04:32,722 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 16:05:02,502 INFO [payments-api] Payment authorised ref=PAY452396
+2026-11-24 16:15:58,290 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 16:16:37,719 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 16:22:27,664 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 16:28:29,738 INFO [payments-api] Downstream core banking call took 784 ms
+2026-11-24 16:29:00,065 INFO [payments-api] Payment authorised ref=PAY651963
+2026-11-24 16:33:51,516 INFO [payments-api] Statement generated for account ****5963
+2026-11-24 16:35:08,459 INFO [payments-api] Statement generated for account ****2198
+2026-11-24 16:35:14,233 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 16:38:23,066 INFO [payments-api] Session refreshed for customer
+2026-11-24 16:39:18,997 INFO [payments-api] Downstream core banking call took 677 ms
+2026-11-24 16:40:32,325 ERROR [payments-api] Downstream core banking call took 387 ms
+2026-11-24 16:41:47,146 INFO [payments-api] Payment authorised ref=PAY698783
+2026-11-24 16:43:42,610 INFO [payments-api] Payment authorised ref=PAY262230
+2026-11-24 16:43:42,790 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-24 16:46:58,442 INFO [payments-api] Downstream core banking call took 117 ms
+2026-11-24 16:53:51,694 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 17:04:29,103 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 17:05:28,226 INFO [payments-api] Payment authorised ref=PAY785784
+2026-11-24 17:15:22,188 INFO [payments-api] Downstream core banking call took 388 ms
+2026-11-24 17:23:12,951 INFO [payments-api] Payment authorised ref=PAY747314
+2026-11-24 17:24:37,379 INFO [payments-api] Session refreshed for customer
+2026-11-24 17:40:40,405 INFO [payments-api] Statement generated for account ****6178
+2026-11-24 17:40:55,178 INFO [payments-api] Downstream core banking call took 96 ms
+2026-11-24 17:41:11,013 DEBUG [payments-api] Downstream core banking call took 202 ms
+2026-11-24 17:45:16,189 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 17:47:44,416 INFO [payments-api] Payment authorised ref=PAY267678
+2026-11-24 17:55:50,427 INFO [payments-api] Session refreshed for customer
+2026-11-24 17:57:45,951 INFO [payments-api] Session refreshed for customer
+2026-11-24 18:05:26,983 INFO [payments-api] Payment authorised ref=PAY556782
+2026-11-24 18:07:09,235 INFO [payments-api] Session refreshed for customer
+2026-11-24 18:11:02,766 INFO [payments-api] Downstream core banking call took 121 ms
+2026-11-24 18:11:45,502 INFO [payments-api] Session refreshed for customer
+2026-11-24 18:15:50,442 DEBUG [payments-api] Statement generated for account ****8720
+2026-11-24 18:16:54,640 ERROR [payments-api] Beneficiary added pending cooling period
+2026-11-24 18:22:06,539 INFO [payments-api] Statement generated for account ****4379
+2026-11-24 18:24:09,012 INFO [payments-api] Payment authorised ref=PAY207131
+2026-11-24 18:26:33,793 INFO [payments-api] Downstream core banking call took 623 ms
+2026-11-24 18:29:08,814 INFO [payments-api] Statement generated for account ****4119
+2026-11-24 18:31:32,716 INFO [payments-api] Payment authorised ref=PAY186012
+2026-11-24 18:40:10,590 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 18:44:23,749 INFO [payments-api] Session refreshed for customer
+2026-11-24 18:52:30,775 INFO [payments-api] Statement generated for account ****5776
+2026-11-24 18:56:42,058 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 19:01:35,226 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 19:16:40,505 INFO [payments-api] Session refreshed for customer
+2026-11-24 19:22:16,344 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 19:30:00,649 INFO [payments-api] Downstream core banking call took 267 ms
+2026-11-24 19:35:04,565 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 19:44:42,054 INFO [payments-api] Session refreshed for customer
+2026-11-24 19:44:43,052 INFO [payments-api] Session refreshed for customer
+2026-11-24 19:47:52,466 INFO [payments-api] Payment authorised ref=PAY247984
+2026-11-24 19:59:57,876 INFO [payments-api] Session refreshed for customer
+2026-11-24 20:01:03,436 INFO [payments-api] Payment authorised ref=PAY533894
+2026-11-24 20:10:50,836 INFO [payments-api] Statement generated for account ****5731
+2026-11-24 20:23:15,003 INFO [payments-api] Payment authorised ref=PAY715742
+2026-11-24 20:28:19,532 DEBUG [payments-api] Statement generated for account ****4401
+2026-11-24 20:29:05,596 INFO [payments-api] Downstream core banking call took 228 ms
+2026-11-24 20:35:12,385 INFO [payments-api] Downstream core banking call took 349 ms
+2026-11-24 20:40:04,471 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 20:40:29,208 INFO [payments-api] Statement generated for account ****5923
+2026-11-24 20:44:16,386 INFO [payments-api] Session refreshed for customer
+2026-11-24 20:47:04,566 INFO [payments-api] Downstream core banking call took 348 ms
+2026-11-24 21:13:55,224 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 21:25:08,331 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-24 21:47:16,870 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-24 22:09:52,017 INFO [payments-api] Payment authorised ref=PAY452240
+2026-11-24 22:13:14,927 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-24 22:26:46,656 INFO [payments-api] Statement generated for account ****5330
+2026-11-24 23:07:38,301 DEBUG [payments-api] Payment authorised ref=PAY985026
+2026-11-24 23:12:10,731 INFO [payments-api] Downstream core banking call took 875 ms
+2026-11-24 23:26:08,598 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 00:16:07,284 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 00:20:48,383 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 00:33:37,825 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 01:18:19,863 DEBUG [payments-api] Payment authorised ref=PAY772682
+2026-11-25 01:46:46,974 INFO [payments-api] Statement generated for account ****5759
+2026-11-25 01:58:02,522 INFO [payments-api] Downstream core banking call took 478 ms
+2026-11-25 02:02:21,291 INFO [payments-api] Payment authorised ref=PAY949665
+2026-11-25 02:14:19,483 INFO [payments-api] Session refreshed for customer
+2026-11-25 02:20:34,924 INFO [payments-api] Statement generated for account ****8844
+2026-11-25 03:38:07,405 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 03:52:17,567 INFO [payments-api] Downstream core banking call took 881 ms
+2026-11-25 03:59:10,595 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 04:02:03,336 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 04:04:27,450 INFO [payments-api] Payment authorised ref=PAY461019
+2026-11-25 04:06:11,089 ERROR [payments-api] Statement generated for account ****3097
+2026-11-25 04:20:13,213 INFO [payments-api] Statement generated for account ****2044
+2026-11-25 04:31:42,197 INFO [payments-api] Session refreshed for customer
+2026-11-25 04:37:41,711 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 04:46:25,501 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 05:07:45,454 INFO [payments-api] Statement generated for account ****7752
+2026-11-25 05:19:17,414 DEBUG [payments-api] Downstream core banking call took 46 ms
+2026-11-25 05:39:56,922 INFO [payments-api] Downstream core banking call took 95 ms
+2026-11-25 05:42:03,186 ERROR [payments-api] Payment authorised ref=PAY870490
+2026-11-25 05:42:34,975 INFO [payments-api] Payment authorised ref=PAY298690
+2026-11-25 05:45:35,784 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 05:59:51,000 INFO [payments-api] Statement generated for account ****1540
+2026-11-25 06:06:09,773 DEBUG [payments-api] Statement generated for account ****5381
+2026-11-25 06:37:29,302 INFO [payments-api] Statement generated for account ****5651
+2026-11-25 06:52:24,480 INFO [payments-api] Statement generated for account ****5709
+2026-11-25 07:00:21,617 INFO [payments-api] Statement generated for account ****6421
+2026-11-25 07:03:29,051 INFO [payments-api] Downstream core banking call took 800 ms
+2026-11-25 07:22:31,810 INFO [payments-api] Statement generated for account ****9420
+2026-11-25 07:37:42,464 INFO [payments-api] Downstream core banking call took 345 ms
+2026-11-25 08:15:05,255 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 08:29:18,634 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 08:39:18,811 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 08:46:45,944 INFO [payments-api] Payment authorised ref=PAY888340
+2026-11-25 08:47:26,702 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-25 08:51:58,367 INFO [payments-api] Statement generated for account ****4577
+2026-11-25 08:58:14,482 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-25 09:01:46,379 INFO [payments-api] Payment authorised ref=PAY911087
+2026-11-25 09:16:35,777 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 09:17:33,745 INFO [payments-api] Payment authorised ref=PAY948195
+2026-11-25 09:25:47,143 INFO [payments-api] Session refreshed for customer
+2026-11-25 09:28:46,683 INFO [payments-api] Session refreshed for customer
+2026-11-25 09:33:38,311 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 09:50:25,726 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 09:58:46,454 INFO [payments-api] Statement generated for account ****8644
+2026-11-25 10:00:43,929 INFO [payments-api] Downstream core banking call took 504 ms
+2026-11-25 10:03:25,117 INFO [payments-api] Statement generated for account ****6707
+2026-11-25 10:10:52,719 INFO [payments-api] Payment authorised ref=PAY771979
+2026-11-25 10:13:00,414 INFO [payments-api] Session refreshed for customer
+2026-11-25 10:16:13,317 INFO [payments-api] Statement generated for account ****8529
+2026-11-25 10:31:13,952 INFO [payments-api] Statement generated for account ****6163
+2026-11-25 10:38:59,898 INFO [payments-api] Downstream core banking call took 267 ms
+2026-11-25 10:46:56,040 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 10:51:04,889 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 10:55:06,105 INFO [payments-api] Session refreshed for customer
+2026-11-25 10:59:38,836 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 11:00:16,763 INFO [payments-api] Downstream core banking call took 724 ms
+2026-11-25 11:01:25,195 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 11:04:35,926 DEBUG [payments-api] Payment authorised ref=PAY107657
+2026-11-25 11:13:44,514 INFO [payments-api] Session refreshed for customer
+2026-11-25 11:15:17,899 ERROR [payments-api] Statement generated for account ****7041
+2026-11-25 11:19:00,332 INFO [payments-api] Downstream core banking call took 81 ms
+2026-11-25 11:26:25,143 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 11:26:56,645 INFO [payments-api] Downstream core banking call took 570 ms
+2026-11-25 11:32:33,652 INFO [payments-api] Downstream core banking call took 673 ms
+2026-11-25 11:35:59,321 INFO [payments-api] Session refreshed for customer
+2026-11-25 11:38:08,004 INFO [payments-api] Payment authorised ref=PAY448382
+2026-11-25 11:40:22,501 INFO [payments-api] Statement generated for account ****8835
+2026-11-25 11:41:57,162 INFO [payments-api] Session refreshed for customer
+2026-11-25 11:42:35,861 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 11:43:57,398 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 11:45:54,162 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 11:50:22,255 INFO [payments-api] Payment authorised ref=PAY924268
+2026-11-25 11:55:20,543 DEBUG [payments-api] Downstream core banking call took 775 ms
+2026-11-25 11:59:47,161 INFO [payments-api] Downstream core banking call took 472 ms
+2026-11-25 12:00:05,727 INFO [payments-api] Payment authorised ref=PAY108546
+2026-11-25 12:06:08,652 DEBUG [payments-api] Payment authorised ref=PAY293077
+2026-11-25 12:08:02,176 INFO [payments-api] Payment authorised ref=PAY234760
+2026-11-25 12:08:02,397 ERROR [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 12:14:23,753 INFO [payments-api] Payment authorised ref=PAY573533
+2026-11-25 12:15:30,011 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 12:18:15,854 ERROR [payments-api] Session refreshed for customer
+2026-11-25 12:19:08,266 WARN [payments-api] Session refreshed for customer
+2026-11-25 12:19:55,105 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 12:20:43,559 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 12:23:21,465 WARN [payments-api] Session refreshed for customer
+2026-11-25 12:23:34,434 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 12:25:18,091 INFO [payments-api] Statement generated for account ****9765
+2026-11-25 12:26:03,697 DEBUG [payments-api] Payment authorised ref=PAY714847
+2026-11-25 12:32:15,555 WARN [payments-api] Payment authorised ref=PAY613392
+2026-11-25 12:35:13,484 DEBUG [payments-api] Statement generated for account ****7717
+2026-11-25 12:45:10,794 INFO [payments-api] Downstream core banking call took 590 ms
+2026-11-25 12:45:18,022 INFO [payments-api] Payment authorised ref=PAY134725
+2026-11-25 12:46:42,142 INFO [payments-api] Payment authorised ref=PAY162089
+2026-11-25 12:49:04,522 INFO [payments-api] Payment authorised ref=PAY592611
+2026-11-25 12:54:28,222 DEBUG [payments-api] Payment authorised ref=PAY244541
+2026-11-25 12:59:14,175 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 13:01:02,989 INFO [payments-api] Payment authorised ref=PAY677764
+2026-11-25 13:04:08,366 INFO [payments-api] Payment authorised ref=PAY720695
+2026-11-25 13:04:15,430 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 13:07:55,642 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 13:15:15,636 WARN [payments-api] Downstream core banking call took 321 ms
+2026-11-25 13:15:28,551 INFO [payments-api] Downstream core banking call took 517 ms
+2026-11-25 13:16:11,173 INFO [payments-api] Downstream core banking call took 872 ms
+2026-11-25 13:17:09,923 INFO [payments-api] Payment authorised ref=PAY785290
+2026-11-25 13:17:42,536 INFO [payments-api] Payment authorised ref=PAY540550
+2026-11-25 13:18:04,184 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 13:18:21,202 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 13:20:31,717 INFO [payments-api] Downstream core banking call took 55 ms
+2026-11-25 13:20:39,920 DEBUG [payments-api] Session refreshed for customer
+2026-11-25 13:22:55,181 INFO [payments-api] Statement generated for account ****8985
+2026-11-25 13:27:43,774 INFO [payments-api] Payment authorised ref=PAY794269
+2026-11-25 13:28:55,288 INFO [payments-api] Session refreshed for customer
+2026-11-25 13:31:56,092 INFO [payments-api] Payment authorised ref=PAY511439
+2026-11-25 13:40:23,018 INFO [payments-api] Session refreshed for customer
+2026-11-25 13:41:47,751 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 13:45:14,663 INFO [payments-api] Statement generated for account ****2369
+2026-11-25 13:47:37,099 INFO [payments-api] Statement generated for account ****9949
+2026-11-25 13:49:42,082 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 13:52:50,811 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 13:54:29,938 INFO [payments-api] Payment authorised ref=PAY457001
+2026-11-25 14:00:57,018 INFO [payments-api] Downstream core banking call took 64 ms
+2026-11-25 14:02:59,927 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 14:06:30,659 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 14:07:30,596 WARN [payments-api] Payment authorised ref=PAY409806
+2026-11-25 14:09:28,216 INFO [payments-api] Statement generated for account ****3591
+2026-11-25 14:10:12,529 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 14:12:57,196 INFO [payments-api] Statement generated for account ****5255
+2026-11-25 14:14:33,099 INFO [payments-api] Session refreshed for customer
+2026-11-25 14:15:38,597 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 14:15:59,548 INFO [payments-api] Statement generated for account ****5440
+2026-11-25 14:16:04,757 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 14:16:46,590 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 14:19:38,136 INFO [payments-api] Payment authorised ref=PAY313700
+2026-11-25 14:23:02,666 INFO [payments-api] Session refreshed for customer
+2026-11-25 14:23:32,115 INFO [payments-api] Payment authorised ref=PAY537931
+2026-11-25 14:25:28,224 INFO [payments-api] Payment authorised ref=PAY432841
+2026-11-25 14:30:11,871 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 14:30:39,770 ERROR [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 14:31:32,963 DEBUG [payments-api] Downstream core banking call took 176 ms
+2026-11-25 14:42:58,379 INFO [payments-api] Downstream core banking call took 498 ms
+2026-11-25 14:47:12,701 ERROR [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 14:47:53,460 INFO [payments-api] Payment authorised ref=PAY794416
+2026-11-25 14:48:04,276 INFO [payments-api] Downstream core banking call took 116 ms
+2026-11-25 14:53:38,681 DEBUG [payments-api] Session refreshed for customer
+2026-11-25 14:53:53,333 INFO [payments-api] Session refreshed for customer
+2026-11-25 14:54:49,949 INFO [payments-api] Statement generated for account ****7759
+2026-11-25 14:57:46,468 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 14:58:02,671 INFO [payments-api] Statement generated for account ****8862
+2026-11-25 15:04:19,599 INFO [payments-api] Statement generated for account ****9281
+2026-11-25 15:06:52,076 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 15:13:38,966 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 15:17:07,208 INFO [payments-api] Downstream core banking call took 554 ms
+2026-11-25 15:18:13,023 INFO [payments-api] Payment authorised ref=PAY667088
+2026-11-25 15:23:08,691 INFO [payments-api] Statement generated for account ****4897
+2026-11-25 15:25:05,223 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 15:27:10,143 INFO [payments-api] Statement generated for account ****4393
+2026-11-25 15:30:25,582 INFO [payments-api] Payment authorised ref=PAY178197
+2026-11-25 15:31:26,372 INFO [payments-api] Session refreshed for customer
+2026-11-25 15:31:57,457 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 15:33:00,222 INFO [payments-api] Downstream core banking call took 622 ms
+2026-11-25 15:33:22,397 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 15:36:40,015 INFO [payments-api] Session refreshed for customer
+2026-11-25 15:38:27,768 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 15:38:49,400 INFO [payments-api] Statement generated for account ****8335
+2026-11-25 15:38:52,635 INFO [payments-api] Payment authorised ref=PAY910879
+2026-11-25 15:44:39,658 INFO [payments-api] Statement generated for account ****4097
+2026-11-25 15:47:14,252 INFO [payments-api] Session refreshed for customer
+2026-11-25 15:47:58,385 INFO [payments-api] Session refreshed for customer
+2026-11-25 15:49:22,247 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 15:50:46,213 INFO [payments-api] Payment authorised ref=PAY305637
+2026-11-25 15:54:23,352 INFO [payments-api] Statement generated for account ****4049
+2026-11-25 15:54:58,277 INFO [payments-api] Payment authorised ref=PAY556507
+2026-11-25 15:55:41,624 INFO [payments-api] Statement generated for account ****2126
+2026-11-25 15:55:45,860 INFO [payments-api] Downstream core banking call took 895 ms
+2026-11-25 16:01:37,009 WARN [payments-api] Downstream core banking call took 149 ms
+2026-11-25 16:02:44,138 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 16:02:58,998 INFO [payments-api] Statement generated for account ****5800
+2026-11-25 16:04:05,005 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 16:05:44,062 WARN [payments-api] Statement generated for account ****4467
+2026-11-25 16:09:44,246 INFO [payments-api] Payment authorised ref=PAY681154
+2026-11-25 16:10:46,371 ERROR [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 16:12:09,956 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 16:16:59,259 INFO [payments-api] Payment authorised ref=PAY109822
+2026-11-25 16:17:28,497 INFO [payments-api] Payment authorised ref=PAY418327
+2026-11-25 16:18:41,148 WARN [payments-api] Session refreshed for customer
+2026-11-25 16:19:08,811 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 16:23:10,567 INFO [payments-api] Payment authorised ref=PAY400522
+2026-11-25 16:28:57,450 INFO [payments-api] Session refreshed for customer
+2026-11-25 16:38:10,739 WARN [payments-api] Statement generated for account ****5959
+2026-11-25 16:38:15,623 INFO [payments-api] Downstream core banking call took 677 ms
+2026-11-25 16:40:00,946 INFO [payments-api] Downstream core banking call took 509 ms
+2026-11-25 16:41:14,035 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 16:46:54,656 INFO [payments-api] Downstream core banking call took 291 ms
+2026-11-25 16:49:38,526 INFO [payments-api] Session refreshed for customer
+2026-11-25 16:56:17,963 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 16:58:19,316 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 16:59:18,713 INFO [payments-api] Statement generated for account ****5968
+2026-11-25 17:02:44,677 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 17:02:51,444 INFO [payments-api] Session refreshed for customer
+2026-11-25 17:03:52,605 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 17:08:17,179 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 17:12:36,620 INFO [payments-api] Statement generated for account ****5929
+2026-11-25 17:16:54,695 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 17:21:35,886 INFO [payments-api] Session refreshed for customer
+2026-11-25 17:27:19,571 DEBUG [payments-api] Payment authorised ref=PAY854060
+2026-11-25 17:28:27,585 INFO [payments-api] Downstream core banking call took 853 ms
+2026-11-25 17:37:00,326 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 17:39:23,840 INFO [payments-api] Statement generated for account ****4459
+2026-11-25 17:40:16,995 INFO [payments-api] Statement generated for account ****8809
+2026-11-25 17:43:17,459 INFO [payments-api] Session refreshed for customer
+2026-11-25 17:45:01,179 INFO [payments-api] Payment authorised ref=PAY901164
+2026-11-25 18:00:28,147 ERROR [payments-api] Downstream core banking call took 589 ms
+2026-11-25 18:01:53,375 INFO [payments-api] Downstream core banking call took 747 ms
+2026-11-25 18:13:22,647 INFO [payments-api] Payment authorised ref=PAY286983
+2026-11-25 18:15:56,096 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 18:17:38,433 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 18:24:21,412 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 18:29:45,970 INFO [payments-api] Statement generated for account ****3014
+2026-11-25 18:35:33,986 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 18:35:51,428 INFO [payments-api] Downstream core banking call took 889 ms
+2026-11-25 18:38:05,520 INFO [payments-api] Downstream core banking call took 360 ms
+2026-11-25 18:41:33,054 INFO [payments-api] Payment authorised ref=PAY590092
+2026-11-25 18:44:50,048 INFO [payments-api] Session refreshed for customer
+2026-11-25 19:16:01,854 INFO [payments-api] Statement generated for account ****2716
+2026-11-25 19:17:57,980 INFO [payments-api] Payment authorised ref=PAY997591
+2026-11-25 19:24:10,009 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 19:29:07,123 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 19:32:04,674 INFO [payments-api] Session refreshed for customer
+2026-11-25 19:40:10,221 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-25 19:41:26,395 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-25 19:42:16,141 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-25 19:47:49,567 WARN [payments-api] Statement generated for account ****3544
+2026-11-25 19:52:50,448 DEBUG [payments-api] Session refreshed for customer
+2026-11-25 19:55:16,305 INFO [payments-api] Statement generated for account ****6600
+2026-11-25 20:01:45,693 WARN [payments-api] Session refreshed for customer
+2026-11-25 20:06:14,392 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 20:15:20,294 INFO [payments-api] Statement generated for account ****2109
+2026-11-25 21:16:03,775 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 21:16:31,287 INFO [payments-api] Session refreshed for customer
+2026-11-25 21:20:19,773 DEBUG [payments-api] Session refreshed for customer
+2026-11-25 21:36:43,913 INFO [payments-api] Statement generated for account ****3990
+2026-11-25 21:38:40,301 INFO [payments-api] Payment authorised ref=PAY589438
+2026-11-25 21:40:01,925 INFO [payments-api] Statement generated for account ****3631
+2026-11-25 21:42:31,453 INFO [payments-api] Payment authorised ref=PAY979627
+2026-11-25 21:48:41,413 INFO [payments-api] Downstream core banking call took 760 ms
+2026-11-25 21:48:48,136 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 21:52:19,542 INFO [payments-api] Payment authorised ref=PAY992869
+2026-11-25 22:03:55,928 INFO [payments-api] Payment authorised ref=PAY161260
+2026-11-25 22:23:00,003 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 22:34:00,898 INFO [payments-api] Downstream core banking call took 183 ms
+2026-11-25 23:03:06,806 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-25 23:33:55,374 DEBUG [payments-api] Downstream core banking call took 53 ms
+2026-11-25 23:45:30,905 INFO [payments-api] Statement generated for account ****9836
+2026-11-26 00:13:12,966 INFO [payments-api] Statement generated for account ****4557
+2026-11-26 00:18:59,877 INFO [payments-api] Downstream core banking call took 627 ms
+2026-11-26 00:57:47,415 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 01:07:22,687 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 01:12:23,597 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 01:21:21,674 INFO [payments-api] Session refreshed for customer
+2026-11-26 01:22:19,715 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 01:23:21,007 INFO [payments-api] Session refreshed for customer
+2026-11-26 01:27:13,063 INFO [payments-api] Downstream core banking call took 810 ms
+2026-11-26 01:38:56,310 INFO [payments-api] Statement generated for account ****3516
+2026-11-26 01:45:28,115 DEBUG [payments-api] Statement generated for account ****3913
+2026-11-26 01:52:47,910 INFO [payments-api] Downstream core banking call took 291 ms
+2026-11-26 01:55:09,809 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 02:22:36,050 ERROR [payments-api] Downstream core banking call took 91 ms
+2026-11-26 02:38:55,923 INFO [payments-api] Session refreshed for customer
+2026-11-26 02:44:27,268 INFO [payments-api] Payment authorised ref=PAY107127
+2026-11-26 03:01:49,095 INFO [payments-api] Session refreshed for customer
+2026-11-26 03:29:05,525 WARN [payments-api] Session refreshed for customer
+2026-11-26 03:56:25,687 INFO [payments-api] Downstream core banking call took 637 ms
+2026-11-26 04:05:07,819 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-26 04:13:11,623 INFO [payments-api] Session refreshed for customer
+2026-11-26 04:16:13,962 INFO [payments-api] Payment authorised ref=PAY813375
+2026-11-26 04:18:29,806 INFO [payments-api] Statement generated for account ****2405
+2026-11-26 04:22:29,386 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 04:25:42,220 INFO [payments-api] Downstream core banking call took 669 ms
+2026-11-26 04:33:07,043 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 04:49:00,940 INFO [payments-api] Session refreshed for customer
+2026-11-26 04:59:46,822 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 05:20:23,221 INFO [payments-api] Statement generated for account ****1324
+2026-11-26 05:33:47,410 INFO [payments-api] Downstream core banking call took 849 ms
+2026-11-26 05:51:04,160 WARN [payments-api] Statement generated for account ****6459
+2026-11-26 06:04:12,971 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 06:05:51,887 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 06:12:12,049 DEBUG [payments-api] Session refreshed for customer
+2026-11-26 06:14:50,706 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 06:19:02,117 INFO [payments-api] Session refreshed for customer
+2026-11-26 06:23:37,629 INFO [payments-api] Downstream core banking call took 255 ms
+2026-11-26 06:30:26,206 INFO [payments-api] Statement generated for account ****9564
+2026-11-26 06:33:25,827 INFO [payments-api] Statement generated for account ****4613
+2026-11-26 06:41:38,920 INFO [payments-api] Session refreshed for customer
+2026-11-26 06:45:22,977 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 06:54:58,533 INFO [payments-api] Session refreshed for customer
+2026-11-26 07:13:51,253 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 07:23:43,458 INFO [payments-api] Downstream core banking call took 536 ms
+2026-11-26 07:39:28,432 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 07:46:57,430 INFO [payments-api] Payment authorised ref=PAY197914
+2026-11-26 07:47:35,266 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 07:52:29,926 INFO [payments-api] Session refreshed for customer
+2026-11-26 07:57:40,319 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 08:04:21,064 INFO [payments-api] Session refreshed for customer
+2026-11-26 08:14:45,808 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 08:18:01,087 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 08:52:15,602 INFO [payments-api] Payment authorised ref=PAY957039
+2026-11-26 08:52:44,955 INFO [payments-api] Session refreshed for customer
+2026-11-26 08:58:23,402 INFO [payments-api] Payment authorised ref=PAY246414
+2026-11-26 09:02:39,492 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 09:15:56,722 INFO [payments-api] Statement generated for account ****7644
+2026-11-26 09:21:24,853 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 09:21:32,386 INFO [payments-api] Downstream core banking call took 125 ms
+2026-11-26 09:24:35,295 INFO [payments-api] Downstream core banking call took 64 ms
+2026-11-26 09:27:08,306 WARN [payments-api] Downstream core banking call took 444 ms
+2026-11-26 09:33:19,974 DEBUG [payments-api] Session refreshed for customer
+2026-11-26 09:34:02,306 INFO [payments-api] Downstream core banking call took 835 ms
+2026-11-26 09:52:07,328 INFO [payments-api] Statement generated for account ****4195
+2026-11-26 09:53:47,247 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 09:57:40,965 INFO [payments-api] Session refreshed for customer
+2026-11-26 10:02:32,137 INFO [payments-api] Statement generated for account ****6087
+2026-11-26 10:04:52,387 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-26 10:10:09,876 INFO [payments-api] Downstream core banking call took 609 ms
+2026-11-26 10:10:13,306 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 10:11:56,816 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 10:18:53,955 INFO [payments-api] Session refreshed for customer
+2026-11-26 10:20:20,797 INFO [payments-api] Downstream core banking call took 271 ms
+2026-11-26 10:31:20,934 INFO [payments-api] Downstream core banking call took 346 ms
+2026-11-26 10:32:47,247 INFO [payments-api] Downstream core banking call took 821 ms
+2026-11-26 10:32:52,109 INFO [payments-api] Session refreshed for customer
+2026-11-26 10:35:05,152 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 10:40:51,241 INFO [payments-api] Session refreshed for customer
+2026-11-26 10:44:03,386 DEBUG [payments-api] Session refreshed for customer
+2026-11-26 10:47:57,678 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 10:51:51,349 INFO [payments-api] Session refreshed for customer
+2026-11-26 10:54:15,975 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 10:57:40,979 INFO [payments-api] Downstream core banking call took 730 ms
+2026-11-26 11:04:06,773 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 11:09:51,542 INFO [payments-api] Payment authorised ref=PAY659322
+2026-11-26 11:16:23,424 INFO [payments-api] Statement generated for account ****7516
+2026-11-26 11:18:32,529 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 11:19:53,391 INFO [payments-api] Session refreshed for customer
+2026-11-26 11:20:52,702 DEBUG [payments-api] Payment authorised ref=PAY248222
+2026-11-26 11:21:45,807 INFO [payments-api] Payment authorised ref=PAY559905
+2026-11-26 11:27:18,222 INFO [payments-api] Statement generated for account ****8921
+2026-11-26 11:28:57,907 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 11:29:41,536 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 11:31:25,839 INFO [payments-api] Statement generated for account ****3006
+2026-11-26 11:45:39,975 INFO [payments-api] Session refreshed for customer
+2026-11-26 11:46:04,173 INFO [payments-api] Downstream core banking call took 130 ms
+2026-11-26 11:48:48,624 INFO [payments-api] Downstream core banking call took 772 ms
+2026-11-26 11:49:19,715 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 11:52:23,391 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 11:56:55,934 INFO [payments-api] Downstream core banking call took 487 ms
+2026-11-26 11:57:30,212 INFO [payments-api] Session refreshed for customer
+2026-11-26 12:03:34,152 INFO [payments-api] Statement generated for account ****5098
+2026-11-26 12:08:26,816 INFO [payments-api] Payment authorised ref=PAY705264
+2026-11-26 12:09:21,849 INFO [payments-api] Statement generated for account ****3363
+2026-11-26 12:12:14,591 WARN [payments-api] Downstream core banking call took 95 ms
+2026-11-26 12:12:52,320 INFO [payments-api] Downstream core banking call took 81 ms
+2026-11-26 12:13:13,079 INFO [payments-api] Statement generated for account ****7914
+2026-11-26 12:16:23,680 INFO [payments-api] Payment authorised ref=PAY108715
+2026-11-26 12:16:47,640 INFO [payments-api] Downstream core banking call took 799 ms
+2026-11-26 12:18:42,440 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 12:23:38,716 INFO [payments-api] Payment authorised ref=PAY765816
+2026-11-26 12:24:20,793 ERROR [payments-api] Session refreshed for customer
+2026-11-26 12:28:47,810 INFO [payments-api] Downstream core banking call took 416 ms
+2026-11-26 12:28:56,568 INFO [payments-api] Downstream core banking call took 189 ms
+2026-11-26 12:30:50,640 INFO [payments-api] Payment authorised ref=PAY248794
+2026-11-26 12:34:16,683 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 12:35:40,988 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 12:37:34,942 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 12:41:06,520 DEBUG [payments-api] Downstream core banking call took 707 ms
+2026-11-26 12:54:52,164 INFO [payments-api] Downstream core banking call took 760 ms
+2026-11-26 12:57:50,966 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 12:58:01,744 DEBUG [payments-api] Statement generated for account ****7963
+2026-11-26 13:01:06,247 INFO [payments-api] Payment authorised ref=PAY886606
+2026-11-26 13:03:55,184 INFO [payments-api] Session refreshed for customer
+2026-11-26 13:04:22,761 INFO [payments-api] Downstream core banking call took 800 ms
+2026-11-26 13:04:28,295 INFO [payments-api] Downstream core banking call took 849 ms
+2026-11-26 13:08:18,333 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 13:15:01,422 DEBUG [payments-api] Payment authorised ref=PAY149384
+2026-11-26 13:16:17,273 WARN [payments-api] Session refreshed for customer
+2026-11-26 13:16:32,402 INFO [payments-api] Statement generated for account ****2623
+2026-11-26 13:18:07,378 INFO [payments-api] Payment authorised ref=PAY138682
+2026-11-26 13:19:47,373 INFO [payments-api] Downstream core banking call took 374 ms
+2026-11-26 13:20:11,944 INFO [payments-api] Session refreshed for customer
+2026-11-26 13:21:04,803 DEBUG [payments-api] Statement generated for account ****3062
+2026-11-26 13:21:09,296 INFO [payments-api] Session refreshed for customer
+2026-11-26 13:23:24,888 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 13:25:01,411 INFO [payments-api] Downstream core banking call took 734 ms
+2026-11-26 13:27:09,967 WARN [payments-api] Statement generated for account ****5584
+2026-11-26 13:32:29,162 INFO [payments-api] Session refreshed for customer
+2026-11-26 13:33:45,002 INFO [payments-api] Downstream core banking call took 296 ms
+2026-11-26 13:33:49,650 INFO [payments-api] Session refreshed for customer
+2026-11-26 13:34:03,015 INFO [payments-api] Downstream core banking call took 74 ms
+2026-11-26 13:36:59,920 INFO [payments-api] Downstream core banking call took 577 ms
+2026-11-26 13:38:10,949 INFO [payments-api] Payment authorised ref=PAY272322
+2026-11-26 13:42:49,565 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 13:46:38,772 INFO [payments-api] Session refreshed for customer
+2026-11-26 13:52:34,887 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 13:56:09,706 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 13:56:55,444 INFO [payments-api] Downstream core banking call took 599 ms
+2026-11-26 13:59:21,108 INFO [payments-api] Statement generated for account ****1675
+2026-11-26 14:00:22,990 INFO [payments-api] Payment authorised ref=PAY423968
+2026-11-26 14:01:04,968 INFO [payments-api] Session refreshed for customer
+2026-11-26 14:09:56,378 INFO [payments-api] Session refreshed for customer
+2026-11-26 14:14:17,539 INFO [payments-api] Session refreshed for customer
+2026-11-26 14:14:40,704 INFO [payments-api] Payment authorised ref=PAY174246
+2026-11-26 14:15:07,391 INFO [payments-api] Payment authorised ref=PAY155251
+2026-11-26 14:15:20,272 INFO [payments-api] Statement generated for account ****3633
+2026-11-26 14:16:37,731 INFO [payments-api] Session refreshed for customer
+2026-11-26 14:20:41,411 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 14:22:27,441 INFO [payments-api] Statement generated for account ****3531
+2026-11-26 14:24:45,787 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 14:27:56,090 DEBUG [payments-api] Downstream core banking call took 46 ms
+2026-11-26 14:29:32,141 INFO [payments-api] Payment authorised ref=PAY633454
+2026-11-26 14:30:57,891 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 14:31:11,887 INFO [payments-api] Statement generated for account ****4091
+2026-11-26 14:32:52,137 DEBUG [payments-api] Downstream core banking call took 626 ms
+2026-11-26 14:35:26,820 INFO [payments-api] Session refreshed for customer
+2026-11-26 14:37:37,179 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 14:38:33,590 INFO [payments-api] Session refreshed for customer
+2026-11-26 14:41:27,644 INFO [payments-api] Statement generated for account ****2270
+2026-11-26 14:41:37,667 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 14:43:04,558 INFO [payments-api] Payment authorised ref=PAY903501
+2026-11-26 14:46:17,092 INFO [payments-api] Statement generated for account ****4004
+2026-11-26 14:47:12,924 INFO [payments-api] Statement generated for account ****7053
+2026-11-26 14:52:46,113 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 14:54:23,370 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 14:56:07,194 INFO [payments-api] Payment authorised ref=PAY685827
+2026-11-26 14:56:13,575 ERROR [payments-api] Statement generated for account ****4411
+2026-11-26 14:59:00,362 INFO [payments-api] Payment authorised ref=PAY433043
+2026-11-26 15:04:00,100 ERROR [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 15:13:05,747 DEBUG [payments-api] Payment authorised ref=PAY201866
+2026-11-26 15:13:19,934 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 15:18:38,716 INFO [payments-api] Statement generated for account ****3593
+2026-11-26 15:19:56,709 INFO [payments-api] Payment authorised ref=PAY313726
+2026-11-26 15:20:18,224 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 15:21:22,269 INFO [payments-api] Downstream core banking call took 283 ms
+2026-11-26 15:23:11,495 INFO [payments-api] Statement generated for account ****5787
+2026-11-26 15:31:25,198 INFO [payments-api] Payment authorised ref=PAY764640
+2026-11-26 15:33:04,705 INFO [payments-api] Statement generated for account ****4141
+2026-11-26 15:38:06,888 INFO [payments-api] Downstream core banking call took 400 ms
+2026-11-26 15:39:33,739 INFO [payments-api] Session refreshed for customer
+2026-11-26 15:40:33,315 INFO [payments-api] Downstream core banking call took 793 ms
+2026-11-26 15:42:17,641 INFO [payments-api] Session refreshed for customer
+2026-11-26 15:45:31,315 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 15:45:38,300 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 15:48:30,291 INFO [payments-api] Statement generated for account ****3323
+2026-11-26 15:48:59,661 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 15:52:39,481 INFO [payments-api] Session refreshed for customer
+2026-11-26 15:53:04,291 ERROR [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 16:02:08,230 INFO [payments-api] Payment authorised ref=PAY827866
+2026-11-26 16:03:12,023 INFO [payments-api] Downstream core banking call took 703 ms
+2026-11-26 16:06:15,493 INFO [payments-api] Statement generated for account ****2401
+2026-11-26 16:08:15,921 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 16:09:14,955 DEBUG [payments-api] Payment authorised ref=PAY271258
+2026-11-26 16:10:43,209 INFO [payments-api] Statement generated for account ****5372
+2026-11-26 16:13:10,765 DEBUG [payments-api] Payment authorised ref=PAY229340
+2026-11-26 16:15:54,717 INFO [payments-api] Statement generated for account ****6125
+2026-11-26 16:18:14,042 INFO [payments-api] Session refreshed for customer
+2026-11-26 16:19:43,099 INFO [payments-api] Payment authorised ref=PAY478172
+2026-11-26 16:22:00,215 DEBUG [payments-api] Downstream core banking call took 416 ms
+2026-11-26 16:22:30,922 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 16:22:57,211 INFO [payments-api] Payment authorised ref=PAY430565
+2026-11-26 16:28:38,600 INFO [payments-api] Statement generated for account ****3253
+2026-11-26 16:35:11,020 ERROR [payments-api] Payment authorised ref=PAY129860
+2026-11-26 16:38:56,933 INFO [payments-api] Payment authorised ref=PAY611433
+2026-11-26 16:43:23,447 DEBUG [payments-api] Downstream core banking call took 773 ms
+2026-11-26 16:47:08,084 INFO [payments-api] Payment authorised ref=PAY820321
+2026-11-26 16:49:40,539 INFO [payments-api] Downstream core banking call took 850 ms
+2026-11-26 16:50:37,942 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 16:51:41,876 INFO [payments-api] Downstream core banking call took 250 ms
+2026-11-26 16:53:03,315 WARN [payments-api] Payment authorised ref=PAY431811
+2026-11-26 17:00:57,834 INFO [payments-api] Payment authorised ref=PAY956966
+2026-11-26 17:04:20,616 INFO [payments-api] Payment authorised ref=PAY856632
+2026-11-26 17:10:35,683 INFO [payments-api] Statement generated for account ****6861
+2026-11-26 17:17:04,247 INFO [payments-api] Payment authorised ref=PAY488614
+2026-11-26 17:21:38,320 INFO [payments-api] Downstream core banking call took 50 ms
+2026-11-26 17:22:48,381 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 17:25:28,233 INFO [payments-api] Downstream core banking call took 592 ms
+2026-11-26 17:28:28,495 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 17:48:47,168 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 17:49:11,933 INFO [payments-api] Downstream core banking call took 593 ms
+2026-11-26 17:49:12,769 INFO [payments-api] Downstream core banking call took 830 ms
+2026-11-26 17:51:15,980 INFO [payments-api] Session refreshed for customer
+2026-11-26 17:51:57,322 ERROR [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 17:52:23,548 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 17:52:27,788 INFO [payments-api] Payment authorised ref=PAY651827
+2026-11-26 17:54:11,096 INFO [payments-api] Statement generated for account ****9531
+2026-11-26 17:55:45,922 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 17:57:33,388 WARN [payments-api] Downstream core banking call took 514 ms
+2026-11-26 17:57:36,444 INFO [payments-api] Downstream core banking call took 462 ms
+2026-11-26 18:03:02,746 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 18:03:35,978 INFO [payments-api] Session refreshed for customer
+2026-11-26 18:05:51,726 INFO [payments-api] Payment authorised ref=PAY999777
+2026-11-26 18:12:36,816 DEBUG [payments-api] Payment authorised ref=PAY546965
+2026-11-26 18:13:05,110 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-26 18:28:25,623 INFO [payments-api] Session refreshed for customer
+2026-11-26 18:36:10,182 WARN [payments-api] Downstream core banking call took 717 ms
+2026-11-26 18:39:53,262 INFO [payments-api] Statement generated for account ****4414
+2026-11-26 18:39:55,541 DEBUG [payments-api] Payment authorised ref=PAY759075
+2026-11-26 18:59:49,232 INFO [payments-api] Payment authorised ref=PAY669440
+2026-11-26 19:06:40,139 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 19:07:28,735 INFO [payments-api] Payment authorised ref=PAY364661
+2026-11-26 19:08:27,937 INFO [payments-api] Payment authorised ref=PAY802412
+2026-11-26 19:10:38,138 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 19:16:04,254 INFO [payments-api] Payment authorised ref=PAY308063
+2026-11-26 19:19:25,570 INFO [payments-api] Statement generated for account ****2616
+2026-11-26 19:40:03,503 INFO [payments-api] Session refreshed for customer
+2026-11-26 19:40:07,887 INFO [payments-api] Payment authorised ref=PAY624499
+2026-11-26 19:45:59,436 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 20:20:13,591 DEBUG [payments-api] Session refreshed for customer
+2026-11-26 20:27:25,653 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-26 20:39:42,135 INFO [payments-api] Downstream core banking call took 600 ms
+2026-11-26 20:41:06,990 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 20:44:44,360 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 21:02:12,327 DEBUG [payments-api] Session refreshed for customer
+2026-11-26 21:05:25,674 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 21:23:27,681 WARN [payments-api] Payment authorised ref=PAY411965
+2026-11-26 21:25:31,004 INFO [payments-api] Session refreshed for customer
+2026-11-26 21:36:13,518 WARN [payments-api] Session refreshed for customer
+2026-11-26 21:36:48,480 INFO [payments-api] Downstream core banking call took 210 ms
+2026-11-26 21:40:29,696 INFO [payments-api] Statement generated for account ****9219
+2026-11-26 21:41:02,130 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 21:49:55,251 INFO [payments-api] Session refreshed for customer
+2026-11-26 21:58:26,890 INFO [payments-api] Downstream core banking call took 550 ms
+2026-11-26 22:02:28,278 INFO [payments-api] Statement generated for account ****4542
+2026-11-26 22:31:36,867 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 22:59:58,297 INFO [payments-api] Session refreshed for customer
+2026-11-26 23:00:58,489 INFO [payments-api] Payment authorised ref=PAY901853
+2026-11-26 23:29:20,884 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-26 23:34:58,222 INFO [payments-api] Payment authorised ref=PAY870044
+2026-11-26 23:49:03,162 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-26 23:53:46,479 INFO [payments-api] Statement generated for account ****6871
+2026-11-27 00:09:19,223 INFO [payments-api] Payment authorised ref=PAY935552
+2026-11-27 00:20:51,560 WARN [payments-api] Payment authorised ref=PAY561072
+2026-11-27 00:25:43,463 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 00:57:23,079 INFO [payments-api] Session refreshed for customer
+2026-11-27 01:13:45,186 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-27 01:32:05,875 INFO [payments-api] Payment authorised ref=PAY930848
+2026-11-27 01:44:00,241 INFO [payments-api] Payment authorised ref=PAY308816
+2026-11-27 02:03:07,287 DEBUG [payments-api] Payment authorised ref=PAY659368
+2026-11-27 02:04:53,806 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-27 02:19:01,611 DEBUG [payments-api] Session refreshed for customer
+2026-11-27 02:29:24,970 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 02:29:56,280 INFO [payments-api] Statement generated for account ****1058
+2026-11-27 02:36:01,469 DEBUG [payments-api] Statement generated for account ****4820
+2026-11-27 02:40:38,180 INFO [payments-api] Session refreshed for customer
+2026-11-27 02:43:56,988 DEBUG [payments-api] Downstream core banking call took 120 ms
+2026-11-27 02:53:49,910 INFO [payments-api] Statement generated for account ****8623
+2026-11-27 03:14:22,367 INFO [payments-api] Statement generated for account ****3847
+2026-11-27 03:33:38,601 INFO [payments-api] Payment authorised ref=PAY554348
+2026-11-27 03:41:06,119 WARN [payments-api] Statement generated for account ****5633
+2026-11-27 04:26:05,361 INFO [payments-api] Statement generated for account ****1486
+2026-11-27 04:43:56,857 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 04:56:33,943 INFO [payments-api] Session refreshed for customer
+2026-11-27 05:14:36,702 DEBUG [payments-api] Statement generated for account ****7991
+2026-11-27 05:21:32,198 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-27 05:32:57,284 INFO [payments-api] Statement generated for account ****3453
+2026-11-27 05:57:24,873 INFO [payments-api] Payment authorised ref=PAY925074
+2026-11-27 06:13:48,379 INFO [payments-api] Payment authorised ref=PAY650594
+2026-11-27 06:13:52,578 INFO [payments-api] Session refreshed for customer
+2026-11-27 06:15:13,512 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 06:15:22,527 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 06:24:39,125 WARN [payments-api] Session refreshed for customer
+2026-11-27 06:32:44,255 INFO [payments-api] Statement generated for account ****4661
+2026-11-27 06:35:40,568 INFO [payments-api] Downstream core banking call took 768 ms
+2026-11-27 06:38:27,289 INFO [payments-api] Payment authorised ref=PAY866513
+2026-11-27 06:46:23,063 INFO [payments-api] Session refreshed for customer
+2026-11-27 06:52:39,056 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 07:41:27,440 INFO [payments-api] Downstream core banking call took 456 ms
+2026-11-27 07:48:33,246 INFO [payments-api] Session refreshed for customer
+2026-11-27 07:51:46,248 DEBUG [payments-api] Downstream core banking call took 672 ms
+2026-11-27 08:12:27,068 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 08:12:28,548 INFO [payments-api] Payment authorised ref=PAY104067
+2026-11-27 08:12:41,885 WARN [payments-api] Downstream core banking call took 533 ms
+2026-11-27 08:16:51,654 INFO [payments-api] Session refreshed for customer
+2026-11-27 08:18:58,957 INFO [payments-api] Session refreshed for customer
+2026-11-27 08:37:56,531 INFO [payments-api] Statement generated for account ****3675
+2026-11-27 08:53:16,806 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 09:00:45,296 INFO [payments-api] Payment authorised ref=PAY719007
+2026-11-27 09:06:13,358 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 09:06:39,077 INFO [payments-api] Session refreshed for customer
+2026-11-27 09:08:23,025 INFO [payments-api] Payment authorised ref=PAY949421
+2026-11-27 09:23:43,327 INFO [payments-api] Statement generated for account ****5234
+2026-11-27 09:27:37,753 INFO [payments-api] Payment authorised ref=PAY657844
+2026-11-27 09:33:34,060 INFO [payments-api] Statement generated for account ****2650
+2026-11-27 09:37:45,972 INFO [payments-api] Payment authorised ref=PAY811721
+2026-11-27 09:40:19,478 INFO [payments-api] Downstream core banking call took 730 ms
+2026-11-27 09:40:23,040 INFO [payments-api] Session refreshed for customer
+2026-11-27 09:48:44,050 INFO [payments-api] Payment authorised ref=PAY574743
+2026-11-27 09:53:44,855 INFO [payments-api] Downstream core banking call took 118 ms
+2026-11-27 10:04:12,159 INFO [payments-api] Payment authorised ref=PAY669163
+2026-11-27 10:17:52,730 INFO [payments-api] Statement generated for account ****8293
+2026-11-27 10:18:07,682 INFO [payments-api] Session refreshed for customer
+2026-11-27 10:19:45,440 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 10:21:28,218 INFO [payments-api] Payment authorised ref=PAY764432
+2026-11-27 10:27:31,752 INFO [payments-api] Downstream core banking call took 719 ms
+2026-11-27 10:30:34,475 INFO [payments-api] Downstream core banking call took 198 ms
+2026-11-27 10:35:41,464 INFO [payments-api] Session refreshed for customer
+2026-11-27 10:37:37,489 INFO [payments-api] Statement generated for account ****1976
+2026-11-27 10:37:46,031 INFO [payments-api] Statement generated for account ****9990
+2026-11-27 10:50:37,548 ERROR [payments-api] Beneficiary added pending cooling period
+2026-11-27 10:51:33,911 INFO [payments-api] Statement generated for account ****4459
+2026-11-27 10:58:28,121 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 11:03:35,941 DEBUG [payments-api] Downstream core banking call took 653 ms
+2026-11-27 11:10:53,166 DEBUG [payments-api] Payment authorised ref=PAY369331
+2026-11-27 11:11:53,549 INFO [payments-api] Payment authorised ref=PAY898998
+2026-11-27 11:18:22,981 DEBUG [payments-api] Payment authorised ref=PAY518568
+2026-11-27 11:23:23,137 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 11:33:09,236 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 11:33:25,005 INFO [payments-api] Session refreshed for customer
+2026-11-27 11:34:32,156 INFO [payments-api] Session refreshed for customer
+2026-11-27 11:35:21,852 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 11:39:46,141 INFO [payments-api] Session refreshed for customer
+2026-11-27 11:42:14,668 INFO [payments-api] Session refreshed for customer
+2026-11-27 11:47:40,050 INFO [payments-api] Statement generated for account ****8102
+2026-11-27 11:58:23,814 INFO [payments-api] Session refreshed for customer
+2026-11-27 11:58:42,419 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 12:03:21,960 INFO [payments-api] Payment authorised ref=PAY557591
+2026-11-27 12:03:33,995 INFO [payments-api] Session refreshed for customer
+2026-11-27 12:11:48,209 INFO [payments-api] Downstream core banking call took 518 ms
+2026-11-27 12:16:57,033 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 12:17:11,889 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 12:17:59,182 INFO [payments-api] Statement generated for account ****6822
+2026-11-27 12:18:18,816 INFO [payments-api] Payment authorised ref=PAY869158
+2026-11-27 12:18:35,427 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 12:19:12,457 INFO [payments-api] Session refreshed for customer
+2026-11-27 12:20:13,536 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 12:21:45,282 INFO [payments-api] Payment authorised ref=PAY632677
+2026-11-27 12:22:11,915 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 12:24:01,272 INFO [payments-api] Statement generated for account ****5364
+2026-11-27 12:28:08,383 DEBUG [payments-api] Session refreshed for customer
+2026-11-27 12:29:38,351 INFO [payments-api] Payment authorised ref=PAY151765
+2026-11-27 12:30:33,684 DEBUG [payments-api] Session refreshed for customer
+2026-11-27 12:35:48,503 INFO [payments-api] Payment authorised ref=PAY861868
+2026-11-27 12:36:35,849 INFO [payments-api] Payment authorised ref=PAY416818
+2026-11-27 12:43:04,683 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 12:43:38,133 ERROR [payments-api] Session refreshed for customer
+2026-11-27 12:52:17,875 INFO [payments-api] Payment authorised ref=PAY513034
+2026-11-27 12:55:22,472 ERROR [payments-api] Statement generated for account ****1431
+2026-11-27 12:57:11,800 INFO [payments-api] Downstream core banking call took 764 ms
+2026-11-27 12:58:16,845 WARN [payments-api] Payment authorised ref=PAY655401
+2026-11-27 13:03:28,467 INFO [payments-api] Downstream core banking call took 879 ms
+2026-11-27 13:05:09,414 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 13:05:45,425 WARN [payments-api] Session refreshed for customer
+2026-11-27 13:09:27,387 INFO [payments-api] Session refreshed for customer
+2026-11-27 13:13:07,134 INFO [payments-api] Payment authorised ref=PAY488621
+2026-11-27 13:23:43,774 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 13:23:45,608 DEBUG [payments-api] Downstream core banking call took 800 ms
+2026-11-27 13:26:10,296 ERROR [payments-api] Downstream core banking call took 385 ms
+2026-11-27 13:31:24,222 WARN [payments-api] Session refreshed for customer
+2026-11-27 13:32:24,868 INFO [payments-api] Payment authorised ref=PAY271734
+2026-11-27 13:34:35,996 INFO [payments-api] Downstream core banking call took 419 ms
+2026-11-27 13:34:44,619 INFO [payments-api] Downstream core banking call took 162 ms
+2026-11-27 13:35:02,588 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 13:35:37,350 INFO [payments-api] Statement generated for account ****3286
+2026-11-27 13:39:15,318 INFO [payments-api] Statement generated for account ****1119
+2026-11-27 13:42:56,421 INFO [payments-api] Payment authorised ref=PAY655123
+2026-11-27 13:50:26,997 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 13:51:17,889 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 13:52:41,967 WARN [payments-api] Session refreshed for customer
+2026-11-27 13:52:50,630 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 13:53:21,148 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 13:58:24,343 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 13:58:46,423 INFO [payments-api] Statement generated for account ****3944
+2026-11-27 14:02:20,094 INFO [payments-api] Statement generated for account ****8849
+2026-11-27 14:03:13,786 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 14:05:32,588 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-27 14:05:49,235 INFO [payments-api] Payment authorised ref=PAY114133
+2026-11-27 14:07:52,246 INFO [payments-api] Session refreshed for customer
+2026-11-27 14:10:19,781 WARN [payments-api] Session refreshed for customer
+2026-11-27 14:11:12,893 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 14:11:13,900 INFO [payments-api] Statement generated for account ****3018
+2026-11-27 14:12:48,146 INFO [payments-api] Session refreshed for customer
+2026-11-27 14:13:09,314 WARN [payments-api] Session refreshed for customer
+2026-11-27 14:14:11,124 INFO [payments-api] Payment authorised ref=PAY680957
+2026-11-27 14:18:51,734 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 14:20:16,494 INFO [payments-api] Statement generated for account ****2804
+2026-11-27 14:22:27,102 INFO [payments-api] Statement generated for account ****8909
+2026-11-27 14:22:46,118 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 14:27:51,790 INFO [payments-api] Downstream core banking call took 560 ms
+2026-11-27 14:33:34,178 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 14:36:50,863 INFO [payments-api] Statement generated for account ****7631
+2026-11-27 14:40:07,166 INFO [payments-api] Statement generated for account ****4493
+2026-11-27 14:41:47,720 INFO [payments-api] Downstream core banking call took 235 ms
+2026-11-27 14:46:41,016 INFO [payments-api] Statement generated for account ****4826
+2026-11-27 14:50:43,351 WARN [payments-api] Session refreshed for customer
+2026-11-27 14:50:47,220 INFO [payments-api] Statement generated for account ****4134
+2026-11-27 14:53:34,017 INFO [payments-api] Statement generated for account ****6485
+2026-11-27 14:53:42,368 DEBUG [payments-api] Session refreshed for customer
+2026-11-27 14:55:09,085 INFO [payments-api] Session refreshed for customer
+2026-11-27 14:56:04,152 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 15:00:11,738 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 15:00:41,501 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 15:01:47,992 INFO [payments-api] Session refreshed for customer
+2026-11-27 15:01:52,731 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 15:04:11,878 INFO [payments-api] Downstream core banking call took 204 ms
+2026-11-27 15:05:54,108 INFO [payments-api] Session refreshed for customer
+2026-11-27 15:08:52,823 INFO [payments-api] Statement generated for account ****4808
+2026-11-27 15:12:21,428 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 15:17:11,285 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 15:19:31,660 INFO [payments-api] Payment authorised ref=PAY397121
+2026-11-27 15:20:48,499 DEBUG [payments-api] Payment authorised ref=PAY549765
+2026-11-27 15:22:32,401 WARN [payments-api] Downstream core banking call took 128 ms
+2026-11-27 15:22:53,971 INFO [payments-api] Session refreshed for customer
+2026-11-27 15:24:51,555 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 15:26:04,141 INFO [payments-api] Session refreshed for customer
+2026-11-27 15:27:59,713 INFO [payments-api] Statement generated for account ****5519
+2026-11-27 15:30:30,302 DEBUG [payments-api] Session refreshed for customer
+2026-11-27 15:36:01,498 INFO [payments-api] Downstream core banking call took 247 ms
+2026-11-27 15:38:04,238 INFO [payments-api] Session refreshed for customer
+2026-11-27 15:39:18,924 INFO [payments-api] Statement generated for account ****7419
+2026-11-27 15:42:48,133 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 15:48:14,123 ERROR [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 15:48:39,787 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 15:48:59,970 INFO [payments-api] Statement generated for account ****4497
+2026-11-27 15:52:06,452 INFO [payments-api] Session refreshed for customer
+2026-11-27 15:52:33,058 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 15:54:58,187 INFO [payments-api] Payment authorised ref=PAY607619
+2026-11-27 15:56:30,621 INFO [payments-api] Downstream core banking call took 420 ms
+2026-11-27 16:02:19,128 INFO [payments-api] Session refreshed for customer
+2026-11-27 16:08:59,873 INFO [payments-api] Payment authorised ref=PAY510665
+2026-11-27 16:13:32,446 ERROR [payments-api] Downstream core banking call took 150 ms
+2026-11-27 16:16:03,277 ERROR [payments-api] Downstream core banking call took 563 ms
+2026-11-27 16:19:22,390 INFO [payments-api] Payment authorised ref=PAY478933
+2026-11-27 16:28:55,862 INFO [payments-api] Downstream core banking call took 780 ms
+2026-11-27 16:29:50,340 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 16:33:05,717 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 16:36:08,899 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 16:40:10,487 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 16:41:29,354 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 16:43:30,263 INFO [payments-api] Downstream core banking call took 755 ms
+2026-11-27 16:44:14,760 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 16:45:15,584 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 16:56:28,675 WARN [payments-api] Payment authorised ref=PAY154566
+2026-11-27 17:05:23,300 DEBUG [payments-api] Downstream core banking call took 293 ms
+2026-11-27 17:05:27,544 INFO [payments-api] Statement generated for account ****4449
+2026-11-27 17:05:59,737 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 17:08:25,379 INFO [payments-api] Session refreshed for customer
+2026-11-27 17:08:49,682 INFO [payments-api] Statement generated for account ****7127
+2026-11-27 17:11:04,787 INFO [payments-api] Session refreshed for customer
+2026-11-27 17:13:29,185 INFO [payments-api] Payment authorised ref=PAY338454
+2026-11-27 17:14:45,500 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 17:15:11,222 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-27 17:18:33,975 WARN [payments-api] Downstream core banking call took 256 ms
+2026-11-27 17:21:49,377 INFO [payments-api] Downstream core banking call took 568 ms
+2026-11-27 17:22:15,646 INFO [payments-api] Session refreshed for customer
+2026-11-27 17:31:34,918 INFO [payments-api] Statement generated for account ****2520
+2026-11-27 17:34:15,415 INFO [payments-api] Payment authorised ref=PAY543802
+2026-11-27 17:47:37,625 INFO [payments-api] Payment authorised ref=PAY152290
+2026-11-27 17:48:46,339 INFO [payments-api] Payment authorised ref=PAY477789
+2026-11-27 17:56:10,031 INFO [payments-api] Session refreshed for customer
+2026-11-27 17:58:24,407 INFO [payments-api] Statement generated for account ****2972
+2026-11-27 18:00:48,305 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 18:07:22,146 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 18:10:24,747 INFO [payments-api] Downstream core banking call took 562 ms
+2026-11-27 18:10:29,196 DEBUG [payments-api] Session refreshed for customer
+2026-11-27 18:21:26,523 INFO [payments-api] Downstream core banking call took 784 ms
+2026-11-27 18:25:10,632 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 18:25:48,395 INFO [payments-api] Downstream core banking call took 203 ms
+2026-11-27 18:33:55,444 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 18:36:11,933 INFO [payments-api] Payment authorised ref=PAY614518
+2026-11-27 18:36:52,967 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 18:37:25,620 INFO [payments-api] Session refreshed for customer
+2026-11-27 18:40:28,838 INFO [payments-api] Downstream core banking call took 331 ms
+2026-11-27 18:40:44,937 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 18:42:42,368 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 18:45:09,149 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 18:51:05,230 INFO [payments-api] Payment authorised ref=PAY594542
+2026-11-27 18:55:11,150 INFO [payments-api] Statement generated for account ****8467
+2026-11-27 18:58:46,559 INFO [payments-api] Downstream core banking call took 461 ms
+2026-11-27 18:59:27,978 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 19:09:19,940 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 19:13:34,865 INFO [payments-api] Statement generated for account ****8994
+2026-11-27 19:24:05,123 INFO [payments-api] Session refreshed for customer
+2026-11-27 19:27:33,331 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 19:32:01,107 INFO [payments-api] Statement generated for account ****4187
+2026-11-27 19:33:05,854 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 19:33:31,753 INFO [payments-api] Downstream core banking call took 215 ms
+2026-11-27 19:34:39,588 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 19:36:04,780 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 19:37:35,818 INFO [payments-api] Statement generated for account ****7097
+2026-11-27 19:59:13,601 INFO [payments-api] Downstream core banking call took 701 ms
+2026-11-27 20:00:55,706 INFO [payments-api] Payment authorised ref=PAY795583
+2026-11-27 20:09:37,103 INFO [payments-api] Payment authorised ref=PAY504489
+2026-11-27 20:23:45,076 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 20:24:55,123 INFO [payments-api] Downstream core banking call took 344 ms
+2026-11-27 20:29:53,579 INFO [payments-api] Session refreshed for customer
+2026-11-27 20:42:01,655 DEBUG [payments-api] Downstream core banking call took 674 ms
+2026-11-27 20:53:11,523 INFO [payments-api] Downstream core banking call took 224 ms
+2026-11-27 21:11:00,214 INFO [payments-api] Session refreshed for customer
+2026-11-27 21:18:52,172 INFO [payments-api] Session refreshed for customer
+2026-11-27 21:26:42,092 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 21:35:47,088 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 21:48:43,330 INFO [payments-api] Payment authorised ref=PAY450970
+2026-11-27 21:51:04,422 INFO [payments-api] Payment authorised ref=PAY331552
+2026-11-27 21:59:13,054 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 21:59:43,818 INFO [payments-api] Downstream core banking call took 877 ms
+2026-11-27 22:28:06,409 INFO [payments-api] Downstream core banking call took 491 ms
+2026-11-27 22:36:03,809 WARN [payments-api] Payment authorised ref=PAY124064
+2026-11-27 22:45:40,582 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 23:03:18,115 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-27 23:05:13,883 INFO [payments-api] Session refreshed for customer
+2026-11-27 23:06:19,860 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 23:11:12,672 INFO [payments-api] Statement generated for account ****4185
+2026-11-27 23:12:29,282 INFO [payments-api] Statement generated for account ****1173
+2026-11-27 23:18:53,949 INFO [payments-api] Session refreshed for customer
+2026-11-27 23:27:38,946 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-27 23:30:13,911 INFO [payments-api] Downstream core banking call took 394 ms
+2026-11-27 23:40:17,609 INFO [payments-api] Downstream core banking call took 281 ms
+2026-11-27 23:59:24,340 INFO [payments-api] Payment authorised ref=PAY578656
+2026-11-28 00:31:57,912 INFO [payments-api] Session refreshed for customer
+2026-11-28 00:36:51,008 INFO [payments-api] Session refreshed for customer
+2026-11-28 00:43:39,255 WARN [payments-api] Downstream core banking call took 120 ms
+2026-11-28 01:06:05,813 WARN [payments-api] Session refreshed for customer
+2026-11-28 01:08:43,600 INFO [payments-api] Payment authorised ref=PAY871144
+2026-11-28 01:16:24,951 DEBUG [payments-api] Payment authorised ref=PAY373725
+2026-11-28 01:18:30,279 INFO [payments-api] Downstream core banking call took 62 ms
+2026-11-28 01:22:49,691 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 01:37:16,308 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 01:39:32,925 INFO [payments-api] Payment authorised ref=PAY821626
+2026-11-28 01:44:26,952 INFO [payments-api] Downstream core banking call took 476 ms
+2026-11-28 01:50:33,587 ERROR [payments-api] Statement generated for account ****8704
+2026-11-28 01:51:43,530 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 02:15:27,160 WARN [payments-api] Statement generated for account ****1618
+2026-11-28 02:43:08,242 WARN [payments-api] Downstream core banking call took 117 ms
+2026-11-28 02:58:09,240 INFO [payments-api] Payment authorised ref=PAY848403
+2026-11-28 03:04:30,668 INFO [payments-api] Statement generated for account ****8584
+2026-11-28 03:27:51,621 INFO [payments-api] Session refreshed for customer
+2026-11-28 03:30:32,222 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 03:32:01,806 WARN [payments-api] Downstream core banking call took 866 ms
+2026-11-28 03:59:08,053 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 04:04:39,030 DEBUG [payments-api] Statement generated for account ****6964
+2026-11-28 04:05:30,241 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 04:36:58,302 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 04:39:41,240 INFO [payments-api] Statement generated for account ****9047
+2026-11-28 04:56:27,484 INFO [payments-api] Downstream core banking call took 163 ms
+2026-11-28 04:59:41,078 DEBUG [payments-api] Downstream core banking call took 78 ms
+2026-11-28 05:17:49,936 INFO [payments-api] Session refreshed for customer
+2026-11-28 05:36:24,506 INFO [payments-api] Session refreshed for customer
+2026-11-28 05:46:25,129 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 06:01:33,548 INFO [payments-api] Downstream core banking call took 254 ms
+2026-11-28 06:12:56,987 DEBUG [payments-api] Statement generated for account ****3774
+2026-11-28 06:39:16,870 INFO [payments-api] Statement generated for account ****4092
+2026-11-28 07:03:56,238 INFO [payments-api] Downstream core banking call took 166 ms
+2026-11-28 07:10:04,697 WARN [payments-api] Downstream core banking call took 255 ms
+2026-11-28 07:13:46,416 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 07:31:53,921 INFO [payments-api] Downstream core banking call took 695 ms
+2026-11-28 07:34:48,652 INFO [payments-api] Downstream core banking call took 616 ms
+2026-11-28 07:42:30,385 INFO [payments-api] Downstream core banking call took 601 ms
+2026-11-28 07:45:17,746 INFO [payments-api] Session refreshed for customer
+2026-11-28 08:06:30,431 INFO [payments-api] Downstream core banking call took 74 ms
+2026-11-28 08:13:25,322 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 08:16:26,168 WARN [payments-api] Downstream core banking call took 89 ms
+2026-11-28 08:20:45,204 ERROR [payments-api] Downstream core banking call took 83 ms
+2026-11-28 08:20:55,943 INFO [payments-api] Statement generated for account ****2975
+2026-11-28 08:24:24,246 INFO [payments-api] Downstream core banking call took 769 ms
+2026-11-28 08:29:09,113 INFO [payments-api] Payment authorised ref=PAY158621
+2026-11-28 08:34:04,073 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 08:36:50,242 INFO [payments-api] Statement generated for account ****9912
+2026-11-28 08:37:51,730 INFO [payments-api] Session refreshed for customer
+2026-11-28 09:01:07,830 INFO [payments-api] Session refreshed for customer
+2026-11-28 09:09:50,624 INFO [payments-api] Session refreshed for customer
+2026-11-28 09:10:08,591 INFO [payments-api] Statement generated for account ****7013
+2026-11-28 09:10:48,568 WARN [payments-api] Payment authorised ref=PAY729281
+2026-11-28 09:11:18,710 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 09:14:03,242 INFO [payments-api] Payment authorised ref=PAY244440
+2026-11-28 09:19:57,552 INFO [payments-api] Payment authorised ref=PAY431077
+2026-11-28 09:23:07,130 INFO [payments-api] Downstream core banking call took 662 ms
+2026-11-28 09:25:46,620 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 09:34:54,108 INFO [payments-api] Payment authorised ref=PAY642621
+2026-11-28 09:38:26,799 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 09:48:57,330 INFO [payments-api] Payment authorised ref=PAY932177
+2026-11-28 09:53:35,085 INFO [payments-api] Session refreshed for customer
+2026-11-28 10:10:13,784 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 10:24:46,431 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 10:25:34,805 INFO [payments-api] Payment authorised ref=PAY575849
+2026-11-28 10:28:35,251 INFO [payments-api] Downstream core banking call took 218 ms
+2026-11-28 10:42:02,762 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-28 10:47:00,922 INFO [payments-api] Payment authorised ref=PAY220651
+2026-11-28 10:48:00,565 INFO [payments-api] Payment authorised ref=PAY786828
+2026-11-28 10:54:44,663 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 10:55:53,403 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 10:56:45,952 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 11:05:18,931 INFO [payments-api] Payment authorised ref=PAY166030
+2026-11-28 11:11:48,569 INFO [payments-api] Session refreshed for customer
+2026-11-28 11:16:44,684 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 11:19:01,635 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 11:20:08,889 INFO [payments-api] Downstream core banking call took 98 ms
+2026-11-28 11:21:35,693 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 11:22:17,155 DEBUG [payments-api] Statement generated for account ****6546
+2026-11-28 11:23:03,392 INFO [payments-api] Statement generated for account ****5455
+2026-11-28 11:25:52,040 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 11:28:42,239 INFO [payments-api] Statement generated for account ****3550
+2026-11-28 11:29:47,450 INFO [payments-api] Session refreshed for customer
+2026-11-28 11:30:08,531 INFO [payments-api] Downstream core banking call took 740 ms
+2026-11-28 11:33:29,245 INFO [payments-api] Session refreshed for customer
+2026-11-28 11:35:39,216 INFO [payments-api] Session refreshed for customer
+2026-11-28 11:37:56,534 INFO [payments-api] Session refreshed for customer
+2026-11-28 11:40:09,057 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 11:44:05,356 INFO [payments-api] Payment authorised ref=PAY771202
+2026-11-28 11:44:41,887 INFO [payments-api] Session refreshed for customer
+2026-11-28 11:56:04,965 INFO [payments-api] Downstream core banking call took 579 ms
+2026-11-28 11:56:37,837 INFO [payments-api] Downstream core banking call took 881 ms
+2026-11-28 11:58:09,357 INFO [payments-api] Statement generated for account ****7308
+2026-11-28 11:58:44,378 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 11:58:57,350 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 12:01:41,869 DEBUG [payments-api] Session refreshed for customer
+2026-11-28 12:04:22,062 INFO [payments-api] Statement generated for account ****6167
+2026-11-28 12:04:31,183 INFO [payments-api] Payment authorised ref=PAY598943
+2026-11-28 12:06:06,781 INFO [payments-api] Session refreshed for customer
+2026-11-28 12:07:29,901 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 12:09:06,454 INFO [payments-api] Downstream core banking call took 376 ms
+2026-11-28 12:09:26,965 INFO [payments-api] Payment authorised ref=PAY874060
+2026-11-28 12:10:37,051 DEBUG [payments-api] Payment authorised ref=PAY151584
+2026-11-28 12:11:26,285 DEBUG [payments-api] Statement generated for account ****4356
+2026-11-28 12:20:33,164 INFO [payments-api] Downstream core banking call took 103 ms
+2026-11-28 12:23:14,275 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 12:26:30,614 INFO [payments-api] Session refreshed for customer
+2026-11-28 12:30:15,844 INFO [payments-api] Session refreshed for customer
+2026-11-28 12:33:35,508 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 12:34:35,640 DEBUG [payments-api] Session refreshed for customer
+2026-11-28 12:36:19,884 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 12:36:45,336 INFO [payments-api] Session refreshed for customer
+2026-11-28 12:38:52,052 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 12:41:26,105 INFO [payments-api] Downstream core banking call took 894 ms
+2026-11-28 12:42:09,680 DEBUG [payments-api] Statement generated for account ****4253
+2026-11-28 12:42:34,316 INFO [payments-api] Statement generated for account ****6620
+2026-11-28 12:43:13,139 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 12:51:02,149 INFO [payments-api] Session refreshed for customer
+2026-11-28 12:54:48,667 WARN [payments-api] Payment authorised ref=PAY214306
+2026-11-28 12:57:17,179 INFO [payments-api] Payment authorised ref=PAY893196
+2026-11-28 12:58:12,596 INFO [payments-api] Downstream core banking call took 779 ms
+2026-11-28 13:00:00,708 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 13:03:55,253 INFO [payments-api] Statement generated for account ****3536
+2026-11-28 13:04:28,887 WARN [payments-api] Payment authorised ref=PAY620610
+2026-11-28 13:10:32,580 INFO [payments-api] Payment authorised ref=PAY789528
+2026-11-28 13:16:14,892 INFO [payments-api] Statement generated for account ****2111
+2026-11-28 13:26:58,052 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 13:27:13,512 DEBUG [payments-api] Downstream core banking call took 584 ms
+2026-11-28 13:33:41,127 INFO [payments-api] Payment authorised ref=PAY995885
+2026-11-28 13:34:20,154 INFO [payments-api] Session refreshed for customer
+2026-11-28 13:34:50,854 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 13:35:10,008 INFO [payments-api] Session refreshed for customer
+2026-11-28 13:40:10,850 INFO [payments-api] Session refreshed for customer
+2026-11-28 13:41:17,446 DEBUG [payments-api] Payment authorised ref=PAY837131
+2026-11-28 13:41:22,753 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-28 13:41:23,657 INFO [payments-api] Payment authorised ref=PAY223994
+2026-11-28 13:43:23,095 INFO [payments-api] Session refreshed for customer
+2026-11-28 13:44:02,677 INFO [payments-api] Statement generated for account ****2044
+2026-11-28 13:47:30,106 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 13:51:47,906 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 13:52:40,180 DEBUG [payments-api] Payment authorised ref=PAY210287
+2026-11-28 13:59:36,164 INFO [payments-api] Session refreshed for customer
+2026-11-28 14:00:24,320 INFO [payments-api] Downstream core banking call took 623 ms
+2026-11-28 14:03:30,560 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 14:05:16,644 INFO [payments-api] Downstream core banking call took 548 ms
+2026-11-28 14:06:12,540 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 14:10:47,233 INFO [payments-api] Session refreshed for customer
+2026-11-28 14:10:47,270 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 14:18:37,686 INFO [payments-api] Statement generated for account ****3349
+2026-11-28 14:19:11,352 DEBUG [payments-api] Payment authorised ref=PAY390714
+2026-11-28 14:20:16,945 INFO [payments-api] Session refreshed for customer
+2026-11-28 14:21:58,485 INFO [payments-api] Statement generated for account ****6594
+2026-11-28 14:22:23,111 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-28 14:23:46,775 INFO [payments-api] Session refreshed for customer
+2026-11-28 14:24:20,656 INFO [payments-api] Statement generated for account ****2060
+2026-11-28 14:25:39,344 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 14:26:48,702 INFO [payments-api] Payment authorised ref=PAY808894
+2026-11-28 14:30:16,127 INFO [payments-api] Statement generated for account ****6588
+2026-11-28 14:31:38,495 INFO [payments-api] Downstream core banking call took 153 ms
+2026-11-28 14:38:54,154 INFO [payments-api] Payment authorised ref=PAY941484
+2026-11-28 14:39:05,332 INFO [payments-api] Downstream core banking call took 56 ms
+2026-11-28 14:42:46,733 INFO [payments-api] Downstream core banking call took 141 ms
+2026-11-28 14:46:51,395 INFO [payments-api] Downstream core banking call took 895 ms
+2026-11-28 14:47:53,388 INFO [payments-api] Statement generated for account ****6931
+2026-11-28 14:49:22,278 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 14:51:47,733 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 14:52:49,647 INFO [payments-api] Payment authorised ref=PAY921207
+2026-11-28 14:54:05,132 INFO [payments-api] Downstream core banking call took 193 ms
+2026-11-28 14:56:29,916 INFO [payments-api] Downstream core banking call took 251 ms
+2026-11-28 14:56:55,007 INFO [payments-api] Statement generated for account ****7965
+2026-11-28 14:59:02,719 WARN [payments-api] Payment authorised ref=PAY281676
+2026-11-28 14:59:32,818 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 15:00:43,984 INFO [payments-api] Statement generated for account ****7792
+2026-11-28 15:13:43,918 INFO [payments-api] Session refreshed for customer
+2026-11-28 15:16:09,694 INFO [payments-api] Payment authorised ref=PAY762877
+2026-11-28 15:16:13,702 INFO [payments-api] Statement generated for account ****6414
+2026-11-28 15:16:35,861 WARN [payments-api] Payment authorised ref=PAY689073
+2026-11-28 15:16:52,834 INFO [payments-api] Payment authorised ref=PAY762934
+2026-11-28 15:21:34,855 DEBUG [payments-api] Payment authorised ref=PAY673862
+2026-11-28 15:29:31,755 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 15:34:06,237 INFO [payments-api] Payment authorised ref=PAY991278
+2026-11-28 15:37:28,239 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 15:38:24,878 INFO [payments-api] Downstream core banking call took 649 ms
+2026-11-28 15:42:45,159 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 15:42:57,839 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 15:45:29,521 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-28 15:48:12,883 INFO [payments-api] Session refreshed for customer
+2026-11-28 15:48:38,885 DEBUG [payments-api] Downstream core banking call took 132 ms
+2026-11-28 15:49:18,798 INFO [payments-api] Payment authorised ref=PAY285211
+2026-11-28 15:51:05,133 INFO [payments-api] Downstream core banking call took 684 ms
+2026-11-28 15:54:02,995 INFO [payments-api] Downstream core banking call took 829 ms
+2026-11-28 15:54:30,193 WARN [payments-api] Downstream core banking call took 471 ms
+2026-11-28 15:56:15,375 DEBUG [payments-api] Payment authorised ref=PAY499832
+2026-11-28 15:58:15,379 INFO [payments-api] Payment authorised ref=PAY836396
+2026-11-28 16:04:56,282 INFO [payments-api] Statement generated for account ****4166
+2026-11-28 16:05:22,097 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 16:08:57,324 INFO [payments-api] Session refreshed for customer
+2026-11-28 16:12:06,424 INFO [payments-api] Downstream core banking call took 582 ms
+2026-11-28 16:16:09,781 INFO [payments-api] Session refreshed for customer
+2026-11-28 16:16:36,184 DEBUG [payments-api] Payment authorised ref=PAY810214
+2026-11-28 16:21:08,310 INFO [payments-api] Downstream core banking call took 704 ms
+2026-11-28 16:21:23,561 DEBUG [payments-api] Payment authorised ref=PAY901553
+2026-11-28 16:23:33,783 INFO [payments-api] Session refreshed for customer
+2026-11-28 16:32:53,089 INFO [payments-api] Statement generated for account ****9250
+2026-11-28 16:34:06,593 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 16:35:03,676 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:03,910 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:04,680 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:06,489 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:13,898 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:15,413 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:17,324 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:27,428 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:32,891 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:33,692 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:41,746 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:43,550 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:45,917 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:46,678 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:48,467 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:35:54,098 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:00,980 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:02,023 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:03,447 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:07,930 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:17,323 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:18,827 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:18,971 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:19,093 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:19,984 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:20,867 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:22,687 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:23,213 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:24,594 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:26,788 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:32,093 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:33,162 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:48,084 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:49,860 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:52,899 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:55,235 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:57,938 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:36:58,753 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:00,151 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:01,728 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:05,418 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:06,929 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:08,063 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:13,270 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:16,252 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:22,546 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:23,475 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:24,692 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:24,735 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:28,654 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:50,692 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:53,058 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:37:59,191 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:05,726 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:18,787 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:23,255 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:24,393 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:29,148 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:30,706 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:31,243 INFO [payments-api] Statement generated for account ****3127
+2026-11-28 16:38:36,485 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:37,129 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:38,911 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:46,836 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:55,790 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:38:59,812 INFO [payments-api] Statement generated for account ****6238
+2026-11-28 16:39:02,417 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:02,745 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:07,875 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:09,251 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:11,731 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:16,646 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:22,642 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:35,615 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:37,672 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:39,567 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:41,967 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:43,822 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:44,927 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:46,023 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:53,176 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:55,645 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:56,898 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:57,302 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:57,963 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:39:58,381 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:03,721 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:06,813 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:11,575 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:15,656 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:25,426 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:25,919 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:28,654 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:35,170 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:39,207 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:39,213 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:39,921 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:51,486 INFO [payments-api] Statement generated for account ****6549
+2026-11-28 16:40:51,812 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:57,235 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:40:57,852 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:09,139 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:12,241 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:15,683 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:19,862 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 16:41:25,862 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:31,700 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:31,805 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:34,394 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:36,404 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:49,149 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:52,471 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:41:57,352 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:00,187 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:00,997 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:10,764 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:10,896 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:10,946 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:11,095 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:16,784 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:17,594 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:18,544 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:27,781 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:31,255 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:40,281 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:40,397 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:43,982 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:45,198 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:42:54,761 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:07,610 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:16,853 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:22,600 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:25,078 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:27,352 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:29,773 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:30,301 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:33,752 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:43,778 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:48,919 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:48,978 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:52,309 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:57,483 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:43:59,214 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:06,971 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:07,971 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:19,739 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:23,029 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:27,603 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:34,409 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:36,250 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:42,431 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:42,568 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:44,036 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:46,792 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:47,101 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:52,549 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:44:56,545 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:45:10,467 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:45:13,996 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:45:14,879 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:45:16,271 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:45:33,629 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:45:44,101 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:45:47,093 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:45:52,033 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:45:55,219 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:01,290 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:01,715 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:07,021 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:10,881 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:11,821 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:19,415 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:25,494 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:26,983 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:30,150 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:30,421 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:35,076 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:35,946 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:36,913 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:44,402 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:45,415 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:46:51,042 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:07,350 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:09,876 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:14,531 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:21,536 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:24,340 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:27,823 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:36,025 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:39,065 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:39,341 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:41,930 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:44,960 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:45,684 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:50,045 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:51,958 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:47:54,774 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:05,800 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:09,248 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:23,340 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:26,469 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:29,433 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:39,079 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:41,466 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:46,292 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:47,369 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:52,975 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:48:55,308 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:09,439 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:10,221 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:11,766 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:11,981 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:19,196 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:22,507 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:26,014 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:26,466 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:30,949 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:38,699 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:40,024 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:49:44,838 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-28 16:50:02,959 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:09,249 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:14,267 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:14,628 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:18,063 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:20,575 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:25,760 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:27,961 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:29,418 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:32,925 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:40,929 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:41,468 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:50:56,507 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:00,203 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:00,530 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:04,276 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:12,165 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:16,683 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:17,798 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:19,315 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:19,686 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:26,708 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:29,625 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:30,035 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:36,747 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:38,100 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:51:51,758 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:03,669 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:05,070 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:10,808 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:14,681 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 16:52:25,415 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:31,021 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:32,328 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:32,772 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:33,602 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:37,330 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:38,337 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:47,833 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:51,072 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:52,631 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:52:55,978 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:12,785 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:15,627 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:15,725 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:16,004 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:27,149 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:28,293 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:29,617 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:32,111 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:35,970 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:37,644 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:38,687 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:38,864 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:51,151 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:51,938 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:53:55,076 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:11,991 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:14,899 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:15,851 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:28,316 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:29,864 INFO [payments-api] Downstream core banking call took 691 ms
+2026-11-28 16:54:30,075 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:31,982 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:36,160 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:38,290 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:39,986 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:41,369 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:42,581 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:49,165 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:53,013 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:55,039 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:57,977 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:54:59,023 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:10,666 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:28,350 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:29,439 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:32,573 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:32,614 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:33,596 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:35,408 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:36,482 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:38,508 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:40,137 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:49,417 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:53,210 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:55:54,525 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:02,055 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:04,650 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:12,891 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:13,085 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:16,128 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:20,632 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:20,895 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:22,921 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:33,549 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:41,827 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:42,014 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:42,356 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:46,197 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:47,889 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:48,869 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:51,960 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 16:56:53,902 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:56:58,445 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:00,053 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:00,937 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:01,605 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:06,573 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:07,798 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:14,402 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:21,512 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:25,229 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:32,440 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:35,231 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:41,905 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:41,952 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:52,873 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:53,355 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:57:54,362 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:58:14,241 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:58:19,242 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:58:25,917 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:58:39,032 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:58:48,657 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:58:51,701 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:58:55,038 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:03,374 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:08,736 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:09,012 DEBUG [payments-api] Statement generated for account ****8831
+2026-11-28 16:59:09,318 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:15,661 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:22,481 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:41,091 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:42,629 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:45,026 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:47,541 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:49,223 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:49,537 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:53,001 INFO [payments-api] Statement generated for account ****6277
+2026-11-28 16:59:55,026 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 16:59:58,013 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:08,336 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:10,409 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:14,948 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:17,174 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:19,069 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:23,101 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:26,557 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:31,077 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:44,692 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:47,493 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:50,086 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:00:53,539 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:12,948 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:13,593 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:13,697 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:16,187 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:21,093 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:25,747 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:26,007 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:31,142 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:32,948 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:33,303 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:33,337 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:47,212 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:52,622 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:57,155 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:59,535 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:01:59,625 ERROR [payments-api] Core banking connection pool exhausted (timeout 30000 ms)
+2026-11-28 17:06:12,897 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 17:12:25,386 INFO [payments-api] Downstream core banking call took 90 ms
+2026-11-28 17:13:49,388 INFO [payments-api] Downstream core banking call took 349 ms
+2026-11-28 17:17:17,249 INFO [payments-api] Payment authorised ref=PAY544254
+2026-11-28 17:18:02,437 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 17:21:52,933 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 17:25:31,210 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 17:26:08,041 INFO [payments-api] Session refreshed for customer
+2026-11-28 17:27:29,875 INFO [payments-api] Downstream core banking call took 440 ms
+2026-11-28 17:28:18,617 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 17:30:51,330 INFO [payments-api] Statement generated for account ****5006
+2026-11-28 17:38:17,823 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 17:39:07,652 INFO [payments-api] Payment authorised ref=PAY656949
+2026-11-28 17:44:03,439 INFO [payments-api] Session refreshed for customer
+2026-11-28 17:49:30,055 INFO [payments-api] Payment authorised ref=PAY762196
+2026-11-28 17:55:46,542 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 18:00:57,007 INFO [payments-api] Session refreshed for customer
+2026-11-28 18:09:20,496 INFO [payments-api] Payment authorised ref=PAY258229
+2026-11-28 18:12:52,801 INFO [payments-api] Session refreshed for customer
+2026-11-28 18:20:13,603 INFO [payments-api] Session refreshed for customer
+2026-11-28 18:21:43,720 INFO [payments-api] Payment authorised ref=PAY567193
+2026-11-28 18:29:08,963 DEBUG [payments-api] Payment authorised ref=PAY637589
+2026-11-28 18:30:16,471 DEBUG [payments-api] Statement generated for account ****2896
+2026-11-28 18:33:06,308 INFO [payments-api] Payment authorised ref=PAY251227
+2026-11-28 18:37:51,290 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-28 18:39:54,854 INFO [payments-api] Downstream core banking call took 289 ms
+2026-11-28 18:41:28,227 INFO [payments-api] Payment authorised ref=PAY228285
+2026-11-28 18:44:24,749 INFO [payments-api] Downstream core banking call took 76 ms
+2026-11-28 18:47:03,892 DEBUG [payments-api] Payment authorised ref=PAY495283
+2026-11-28 18:54:03,041 INFO [payments-api] Statement generated for account ****1250
+2026-11-28 19:02:18,195 INFO [payments-api] Statement generated for account ****3287
+2026-11-28 19:10:04,571 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 19:15:20,373 WARN [payments-api] Downstream core banking call took 813 ms
+2026-11-28 19:25:03,419 INFO [payments-api] Downstream core banking call took 473 ms
+2026-11-28 19:26:22,319 INFO [payments-api] Statement generated for account ****1767
+2026-11-28 19:33:32,632 INFO [payments-api] Statement generated for account ****7649
+2026-11-28 19:35:20,802 ERROR [payments-api] Downstream core banking call took 190 ms
+2026-11-28 19:41:26,865 DEBUG [payments-api] Session refreshed for customer
+2026-11-28 19:47:53,335 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 19:52:46,609 INFO [payments-api] Statement generated for account ****8379
+2026-11-28 19:53:06,336 INFO [payments-api] Statement generated for account ****7404
+2026-11-28 19:59:48,675 INFO [payments-api] Statement generated for account ****6316
+2026-11-28 20:21:12,754 DEBUG [payments-api] Statement generated for account ****4985
+2026-11-28 20:25:57,409 INFO [payments-api] Statement generated for account ****7053
+2026-11-28 20:35:51,695 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 21:06:12,462 DEBUG [payments-api] Session refreshed for customer
+2026-11-28 21:35:00,549 WARN [payments-api] Statement generated for account ****2351
+2026-11-28 21:44:55,749 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-28 21:55:21,145 WARN [payments-api] Session refreshed for customer
+2026-11-28 21:59:55,554 INFO [payments-api] Payment authorised ref=PAY896142
+2026-11-28 22:08:38,541 INFO [payments-api] Session refreshed for customer
+2026-11-28 22:13:03,247 INFO [payments-api] Statement generated for account ****4469
+2026-11-28 22:35:37,363 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-28 23:06:42,321 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-28 23:24:29,364 INFO [payments-api] Downstream core banking call took 430 ms
+2026-11-28 23:28:23,511 DEBUG [payments-api] Session refreshed for customer
+2026-11-28 23:35:00,699 INFO [payments-api] Session refreshed for customer
+2026-11-28 23:42:06,944 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 00:00:49,721 INFO [payments-api] Payment authorised ref=PAY406740
+2026-11-29 00:36:14,960 INFO [payments-api] Payment authorised ref=PAY128196
+2026-11-29 00:58:27,165 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 01:12:49,399 WARN [payments-api] Statement generated for account ****2329
+2026-11-29 01:18:23,539 ERROR [payments-api] Session refreshed for customer
+2026-11-29 01:28:06,214 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 01:36:58,263 INFO [payments-api] Statement generated for account ****9635
+2026-11-29 01:42:56,129 ERROR [payments-api] Session refreshed for customer
+2026-11-29 02:12:37,314 INFO [payments-api] Session refreshed for customer
+2026-11-29 02:23:30,576 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 02:35:13,992 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 03:07:48,771 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 03:36:07,637 INFO [payments-api] Session refreshed for customer
+2026-11-29 03:53:56,312 INFO [payments-api] Downstream core banking call took 803 ms
+2026-11-29 04:23:56,566 INFO [payments-api] Session refreshed for customer
+2026-11-29 04:34:29,485 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 04:57:29,100 INFO [payments-api] Session refreshed for customer
+2026-11-29 05:02:05,180 INFO [payments-api] Session refreshed for customer
+2026-11-29 05:22:29,924 INFO [payments-api] Payment authorised ref=PAY144712
+2026-11-29 05:27:16,788 INFO [payments-api] Downstream core banking call took 380 ms
+2026-11-29 06:02:51,722 INFO [payments-api] Downstream core banking call took 404 ms
+2026-11-29 06:09:07,771 WARN [payments-api] Session refreshed for customer
+2026-11-29 06:21:42,743 INFO [payments-api] Payment authorised ref=PAY151023
+2026-11-29 06:32:12,247 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 06:45:23,131 INFO [payments-api] Statement generated for account ****5282
+2026-11-29 07:00:00,503 DEBUG [payments-api] Statement generated for account ****3142
+2026-11-29 07:14:34,754 INFO [payments-api] Statement generated for account ****7358
+2026-11-29 07:14:44,605 INFO [payments-api] Statement generated for account ****6578
+2026-11-29 07:17:49,316 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 07:23:16,166 DEBUG [payments-api] Payment authorised ref=PAY829551
+2026-11-29 07:25:39,286 INFO [payments-api] Payment authorised ref=PAY652607
+2026-11-29 07:47:22,829 INFO [payments-api] Session refreshed for customer
+2026-11-29 08:31:52,937 INFO [payments-api] Payment authorised ref=PAY187812
+2026-11-29 08:39:16,547 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 08:47:41,854 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-29 09:30:40,184 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 09:53:26,731 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 09:57:22,988 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 10:02:50,558 DEBUG [payments-api] Statement generated for account ****1261
+2026-11-29 10:09:26,759 DEBUG [payments-api] Downstream core banking call took 345 ms
+2026-11-29 10:13:13,223 INFO [payments-api] Payment authorised ref=PAY488770
+2026-11-29 10:15:18,928 INFO [payments-api] Downstream core banking call took 343 ms
+2026-11-29 10:18:04,962 INFO [payments-api] Payment authorised ref=PAY571031
+2026-11-29 10:27:12,670 INFO [payments-api] Payment authorised ref=PAY796195
+2026-11-29 10:28:04,603 INFO [payments-api] Payment authorised ref=PAY775294
+2026-11-29 10:29:55,539 INFO [payments-api] Session refreshed for customer
+2026-11-29 10:40:09,911 INFO [payments-api] Downstream core banking call took 620 ms
+2026-11-29 10:49:17,621 INFO [payments-api] Downstream core banking call took 730 ms
+2026-11-29 10:51:19,203 INFO [payments-api] Statement generated for account ****4627
+2026-11-29 11:08:29,459 INFO [payments-api] Downstream core banking call took 321 ms
+2026-11-29 11:19:28,781 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 11:33:14,800 INFO [payments-api] Payment authorised ref=PAY516657
+2026-11-29 11:48:07,672 INFO [payments-api] Session refreshed for customer
+2026-11-29 12:00:26,676 INFO [payments-api] Downstream core banking call took 365 ms
+2026-11-29 12:00:39,193 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 12:03:27,751 INFO [payments-api] Statement generated for account ****5963
+2026-11-29 12:07:39,927 DEBUG [payments-api] Session refreshed for customer
+2026-11-29 12:10:31,004 INFO [payments-api] Payment authorised ref=PAY317281
+2026-11-29 12:20:59,240 INFO [payments-api] Session refreshed for customer
+2026-11-29 12:31:43,395 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 12:33:21,217 INFO [payments-api] Downstream core banking call took 232 ms
+2026-11-29 12:37:07,913 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 12:42:44,900 INFO [payments-api] Payment authorised ref=PAY906159
+2026-11-29 12:45:35,690 INFO [payments-api] Statement generated for account ****3054
+2026-11-29 12:47:25,610 WARN [payments-api] Downstream core banking call took 643 ms
+2026-11-29 12:49:48,244 DEBUG [payments-api] Downstream core banking call took 722 ms
+2026-11-29 12:52:02,287 INFO [payments-api] Statement generated for account ****6742
+2026-11-29 13:03:24,187 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 13:09:48,659 INFO [payments-api] Downstream core banking call took 643 ms
+2026-11-29 13:11:46,514 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 13:11:59,927 INFO [payments-api] Payment authorised ref=PAY394140
+2026-11-29 13:13:00,783 INFO [payments-api] Payment authorised ref=PAY379396
+2026-11-29 13:28:19,869 WARN [payments-api] Payment authorised ref=PAY791396
+2026-11-29 13:34:21,545 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 13:37:04,939 INFO [payments-api] Downstream core banking call took 276 ms
+2026-11-29 13:37:55,486 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 13:43:50,772 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 13:51:54,052 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 13:58:53,904 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 14:01:06,958 INFO [payments-api] Payment authorised ref=PAY503811
+2026-11-29 14:06:54,782 INFO [payments-api] Session refreshed for customer
+2026-11-29 14:15:03,202 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 14:17:19,014 DEBUG [payments-api] Downstream core banking call took 267 ms
+2026-11-29 14:25:59,249 INFO [payments-api] Downstream core banking call took 864 ms
+2026-11-29 14:26:45,982 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 14:28:08,489 WARN [payments-api] Statement generated for account ****1756
+2026-11-29 14:28:12,099 WARN [payments-api] Session refreshed for customer
+2026-11-29 14:36:51,525 INFO [payments-api] Downstream core banking call took 427 ms
+2026-11-29 14:42:06,889 DEBUG [payments-api] Payment authorised ref=PAY352519
+2026-11-29 14:42:45,742 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 15:00:04,420 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 15:00:46,633 INFO [payments-api] Downstream core banking call took 324 ms
+2026-11-29 15:04:32,852 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 15:06:14,643 INFO [payments-api] Statement generated for account ****8565
+2026-11-29 15:10:26,920 ERROR [payments-api] Statement generated for account ****5226
+2026-11-29 15:14:05,595 INFO [payments-api] Session refreshed for customer
+2026-11-29 15:27:45,259 INFO [payments-api] Downstream core banking call took 143 ms
+2026-11-29 15:32:47,207 INFO [payments-api] Payment authorised ref=PAY472662
+2026-11-29 15:34:49,849 DEBUG [payments-api] Statement generated for account ****9211
+2026-11-29 15:35:05,957 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 15:38:48,060 INFO [payments-api] Downstream core banking call took 358 ms
+2026-11-29 15:54:55,742 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-29 15:55:09,781 INFO [payments-api] Downstream core banking call took 425 ms
+2026-11-29 15:58:11,259 INFO [payments-api] Session refreshed for customer
+2026-11-29 16:00:09,162 INFO [payments-api] Downstream core banking call took 93 ms
+2026-11-29 16:11:27,259 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 16:35:30,792 INFO [payments-api] Statement generated for account ****2283
+2026-11-29 16:46:58,649 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 16:53:17,266 INFO [payments-api] Statement generated for account ****3423
+2026-11-29 17:05:15,508 INFO [payments-api] Statement generated for account ****4219
+2026-11-29 17:19:35,636 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 17:22:55,350 INFO [payments-api] Session refreshed for customer
+2026-11-29 17:25:03,418 INFO [payments-api] Session refreshed for customer
+2026-11-29 17:30:46,512 INFO [payments-api] Statement generated for account ****3271
+2026-11-29 17:35:15,875 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 17:45:03,700 DEBUG [payments-api] Statement generated for account ****2227
+2026-11-29 18:03:44,396 INFO [payments-api] Statement generated for account ****4114
+2026-11-29 18:06:01,430 INFO [payments-api] Session refreshed for customer
+2026-11-29 18:09:33,953 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-29 18:11:55,456 INFO [payments-api] Session refreshed for customer
+2026-11-29 18:24:20,409 INFO [payments-api] Payment authorised ref=PAY813388
+2026-11-29 18:42:11,165 DEBUG [payments-api] Payment authorised ref=PAY211976
+2026-11-29 18:47:33,092 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 19:24:26,868 INFO [payments-api] Downstream core banking call took 477 ms
+2026-11-29 19:45:24,044 INFO [payments-api] Statement generated for account ****4766
+2026-11-29 19:47:40,889 INFO [payments-api] Statement generated for account ****4677
+2026-11-29 20:08:18,223 WARN [payments-api] Downstream core banking call took 636 ms
+2026-11-29 20:24:52,624 INFO [payments-api] Payment authorised ref=PAY657726
+2026-11-29 20:25:09,610 INFO [payments-api] Session refreshed for customer
+2026-11-29 21:03:59,214 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 21:17:54,545 INFO [payments-api] Downstream core banking call took 381 ms
+2026-11-29 21:49:23,236 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 22:06:06,108 INFO [payments-api] Downstream core banking call took 794 ms
+2026-11-29 22:09:57,925 INFO [payments-api] Session refreshed for customer
+2026-11-29 22:16:51,496 INFO [payments-api] Session refreshed for customer
+2026-11-29 23:20:54,903 INFO [payments-api] Payment authorised ref=PAY294057
+2026-11-29 23:38:05,095 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-29 23:53:41,908 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-29 23:58:55,842 INFO [payments-api] Session refreshed for customer
+2026-11-30 00:06:14,462 INFO [payments-api] Payment authorised ref=PAY708271
+2026-11-30 00:09:42,823 INFO [payments-api] Payment authorised ref=PAY334429
+2026-11-30 00:39:11,665 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 00:39:58,095 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 00:46:10,293 INFO [payments-api] Session refreshed for customer
+2026-11-30 00:46:46,605 INFO [payments-api] Statement generated for account ****2425
+2026-11-30 01:06:22,738 INFO [payments-api] Statement generated for account ****7998
+2026-11-30 01:13:48,071 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 01:15:17,226 WARN [payments-api] Beneficiary added pending cooling period
+2026-11-30 01:15:34,469 INFO [payments-api] Downstream core banking call took 117 ms
+2026-11-30 01:23:35,199 INFO [payments-api] Downstream core banking call took 712 ms
+2026-11-30 01:45:35,238 INFO [payments-api] Session refreshed for customer
+2026-11-30 02:00:00,334 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 02:13:48,065 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 02:21:30,211 INFO [payments-api] Downstream core banking call took 216 ms
+2026-11-30 02:24:57,403 INFO [payments-api] Statement generated for account ****2256
+2026-11-30 02:26:34,169 INFO [payments-api] Downstream core banking call took 236 ms
+2026-11-30 02:26:40,952 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 02:49:04,646 INFO [payments-api] Payment authorised ref=PAY524970
+2026-11-30 02:49:15,582 DEBUG [payments-api] Downstream core banking call took 144 ms
+2026-11-30 02:49:23,592 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 02:57:39,667 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 03:18:41,280 INFO [payments-api] Statement generated for account ****5431
+2026-11-30 03:25:49,109 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 03:31:35,752 INFO [payments-api] Session refreshed for customer
+2026-11-30 03:53:38,299 INFO [payments-api] Downstream core banking call took 556 ms
+2026-11-30 04:03:09,997 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 04:05:43,919 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 04:59:37,994 WARN [payments-api] Downstream core banking call took 601 ms
+2026-11-30 05:19:54,226 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 05:20:13,763 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-30 05:20:27,915 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 05:28:45,641 INFO [payments-api] Downstream core banking call took 678 ms
+2026-11-30 05:37:34,652 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 05:50:31,224 INFO [payments-api] Statement generated for account ****4715
+2026-11-30 06:27:35,466 WARN [payments-api] Session refreshed for customer
+2026-11-30 06:36:54,618 INFO [payments-api] Session refreshed for customer
+2026-11-30 06:50:26,848 INFO [payments-api] Statement generated for account ****7722
+2026-11-30 06:58:26,282 INFO [payments-api] Downstream core banking call took 478 ms
+2026-11-30 07:11:24,451 INFO [payments-api] Statement generated for account ****5366
+2026-11-30 07:14:02,673 INFO [payments-api] Downstream core banking call took 886 ms
+2026-11-30 07:17:50,768 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 07:18:26,183 INFO [payments-api] Payment authorised ref=PAY567251
+2026-11-30 07:38:54,984 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 07:47:31,316 ERROR [payments-api] Downstream core banking call took 873 ms
+2026-11-30 07:56:42,793 INFO [payments-api] Downstream core banking call took 546 ms
+2026-11-30 08:04:44,863 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 08:08:24,746 INFO [payments-api] Session refreshed for customer
+2026-11-30 08:15:10,461 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 08:18:03,201 ERROR [payments-api] Beneficiary added pending cooling period
+2026-11-30 08:23:05,776 INFO [payments-api] Session refreshed for customer
+2026-11-30 08:30:10,020 INFO [payments-api] Payment authorised ref=PAY155448
+2026-11-30 08:34:42,613 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 08:43:16,228 INFO [payments-api] Statement generated for account ****1767
+2026-11-30 08:57:22,716 INFO [payments-api] Payment authorised ref=PAY184419
+2026-11-30 09:20:29,613 INFO [payments-api] Downstream core banking call took 226 ms
+2026-11-30 09:24:03,337 INFO [payments-api] Payment authorised ref=PAY285852
+2026-11-30 09:30:36,999 INFO [payments-api] Statement generated for account ****7224
+2026-11-30 09:33:32,539 INFO [payments-api] Statement generated for account ****8824
+2026-11-30 09:54:16,298 INFO [payments-api] Session refreshed for customer
+2026-11-30 10:01:20,320 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 10:03:51,693 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 10:04:46,072 INFO [payments-api] Downstream core banking call took 689 ms
+2026-11-30 10:09:14,909 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 10:16:52,217 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 10:24:42,350 INFO [payments-api] Session refreshed for customer
+2026-11-30 10:28:04,102 INFO [payments-api] Downstream core banking call took 62 ms
+2026-11-30 10:29:46,602 INFO [payments-api] Downstream core banking call took 567 ms
+2026-11-30 10:30:02,395 DEBUG [payments-api] Payment authorised ref=PAY473022
+2026-11-30 10:35:53,895 INFO [payments-api] Session refreshed for customer
+2026-11-30 10:37:49,181 INFO [payments-api] Downstream core banking call took 228 ms
+2026-11-30 10:42:26,356 INFO [payments-api] Statement generated for account ****2284
+2026-11-30 10:42:33,419 INFO [payments-api] Session refreshed for customer
+2026-11-30 10:45:05,691 INFO [payments-api] Payment authorised ref=PAY367971
+2026-11-30 10:57:56,661 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 11:03:03,442 INFO [payments-api] Downstream core banking call took 801 ms
+2026-11-30 11:14:53,266 INFO [payments-api] Statement generated for account ****6700
+2026-11-30 11:15:54,911 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 11:19:20,618 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 11:21:35,167 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 11:23:33,067 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 11:29:25,288 DEBUG [payments-api] Payment authorised ref=PAY664164
+2026-11-30 11:31:40,614 INFO [payments-api] Statement generated for account ****9111
+2026-11-30 11:33:35,128 INFO [payments-api] Session refreshed for customer
+2026-11-30 11:33:36,009 INFO [payments-api] Downstream core banking call took 496 ms
+2026-11-30 11:40:14,155 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 11:42:41,122 ERROR [payments-api] Statement generated for account ****3067
+2026-11-30 11:43:04,603 WARN [payments-api] Statement generated for account ****5054
+2026-11-30 11:43:40,043 INFO [payments-api] Payment authorised ref=PAY254965
+2026-11-30 11:50:32,194 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 11:51:20,186 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 11:55:48,779 INFO [payments-api] Session refreshed for customer
+2026-11-30 11:56:55,135 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 11:58:33,961 INFO [payments-api] Payment authorised ref=PAY506191
+2026-11-30 11:58:50,057 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 12:08:17,128 INFO [payments-api] Statement generated for account ****9850
+2026-11-30 12:12:01,716 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 12:16:54,087 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 12:19:36,582 INFO [payments-api] Statement generated for account ****4577
+2026-11-30 12:22:50,221 INFO [payments-api] Payment authorised ref=PAY669862
+2026-11-30 12:23:01,811 INFO [payments-api] Downstream core banking call took 343 ms
+2026-11-30 12:25:20,917 INFO [payments-api] Statement generated for account ****9052
+2026-11-30 12:29:46,570 INFO [payments-api] Session refreshed for customer
+2026-11-30 12:33:53,983 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 12:35:56,165 INFO [payments-api] Statement generated for account ****4058
+2026-11-30 12:36:12,098 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 12:51:33,559 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 12:53:24,629 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-30 12:54:13,509 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 12:54:32,130 INFO [payments-api] Statement generated for account ****2840
+2026-11-30 12:54:42,426 ERROR [payments-api] Beneficiary added pending cooling period
+2026-11-30 12:59:15,182 INFO [payments-api] Statement generated for account ****1312
+2026-11-30 13:00:32,602 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 13:04:19,386 INFO [payments-api] Session refreshed for customer
+2026-11-30 13:07:55,754 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 13:11:54,766 INFO [payments-api] Downstream core banking call took 314 ms
+2026-11-30 13:14:56,172 INFO [payments-api] Statement generated for account ****1989
+2026-11-30 13:16:20,911 DEBUG [payments-api] Downstream core banking call took 708 ms
+2026-11-30 13:18:19,152 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 13:18:25,582 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 13:18:39,331 WARN [payments-api] Session refreshed for customer
+2026-11-30 13:20:14,578 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-30 13:23:10,439 DEBUG [payments-api] Session refreshed for customer
+2026-11-30 13:23:14,176 INFO [payments-api] Session refreshed for customer
+2026-11-30 13:24:07,456 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 13:24:29,888 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 13:26:26,504 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 13:27:39,166 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 13:31:54,642 INFO [payments-api] Session refreshed for customer
+2026-11-30 13:41:34,543 INFO [payments-api] Downstream core banking call took 483 ms
+2026-11-30 13:42:27,195 WARN [payments-api] Payment authorised ref=PAY166241
+2026-11-30 13:42:58,969 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 13:45:13,199 INFO [payments-api] Payment authorised ref=PAY756550
+2026-11-30 13:49:09,466 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 13:50:08,848 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 13:50:15,328 INFO [payments-api] Statement generated for account ****6022
+2026-11-30 13:50:31,869 INFO [payments-api] Downstream core banking call took 878 ms
+2026-11-30 13:53:47,901 INFO [payments-api] Payment authorised ref=PAY442686
+2026-11-30 13:54:04,599 WARN [payments-api] Statement generated for account ****6525
+2026-11-30 13:58:57,111 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 14:02:26,779 INFO [payments-api] Downstream core banking call took 768 ms
+2026-11-30 14:04:47,199 INFO [payments-api] Downstream core banking call took 472 ms
+2026-11-30 14:05:32,672 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 14:09:35,653 INFO [payments-api] Session refreshed for customer
+2026-11-30 14:10:27,710 WARN [payments-api] Session refreshed for customer
+2026-11-30 14:15:25,478 INFO [payments-api] Downstream core banking call took 138 ms
+2026-11-30 14:17:10,637 INFO [payments-api] Payment authorised ref=PAY805502
+2026-11-30 14:21:53,907 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 14:23:13,292 INFO [payments-api] Statement generated for account ****1769
+2026-11-30 14:24:16,495 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 14:25:37,665 INFO [payments-api] Payment authorised ref=PAY455098
+2026-11-30 14:26:49,959 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 14:31:31,180 INFO [payments-api] Payment authorised ref=PAY699914
+2026-11-30 14:34:06,077 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 14:37:22,791 DEBUG [payments-api] Payment authorised ref=PAY793609
+2026-11-30 14:40:13,529 INFO [payments-api] Downstream core banking call took 479 ms
+2026-11-30 14:41:12,809 INFO [payments-api] Statement generated for account ****9444
+2026-11-30 14:43:49,187 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 14:43:51,700 INFO [payments-api] Session refreshed for customer
+2026-11-30 14:44:24,117 DEBUG [payments-api] Session refreshed for customer
+2026-11-30 14:46:06,390 WARN [payments-api] Session refreshed for customer
+2026-11-30 14:49:22,672 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 14:57:48,523 INFO [payments-api] Payment authorised ref=PAY137474
+2026-11-30 15:01:30,544 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 15:02:16,939 DEBUG [payments-api] Payment authorised ref=PAY974822
+2026-11-30 15:05:04,487 INFO [payments-api] Payment authorised ref=PAY467668
+2026-11-30 15:05:26,699 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 15:08:33,504 WARN [payments-api] Downstream core banking call took 680 ms
+2026-11-30 15:08:53,357 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 15:17:32,752 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 15:18:23,107 INFO [payments-api] Session refreshed for customer
+2026-11-30 15:21:03,337 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 15:21:13,237 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 15:23:03,828 INFO [payments-api] Session refreshed for customer
+2026-11-30 15:25:13,553 WARN [payments-api] Payment authorised ref=PAY627260
+2026-11-30 15:27:38,896 ERROR [payments-api] Session refreshed for customer
+2026-11-30 15:35:27,914 INFO [payments-api] Session refreshed for customer
+2026-11-30 15:37:00,881 INFO [payments-api] Statement generated for account ****9472
+2026-11-30 15:38:26,239 INFO [payments-api] Downstream core banking call took 764 ms
+2026-11-30 15:45:24,709 INFO [payments-api] Payment authorised ref=PAY488051
+2026-11-30 15:45:53,745 WARN [payments-api] Downstream core banking call took 303 ms
+2026-11-30 15:47:07,620 INFO [payments-api] Session refreshed for customer
+2026-11-30 15:47:18,902 WARN [payments-api] Session refreshed for customer
+2026-11-30 15:48:15,794 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 15:50:26,441 INFO [payments-api] Payment authorised ref=PAY685832
+2026-11-30 15:50:53,327 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 15:57:59,436 INFO [payments-api] Downstream core banking call took 482 ms
+2026-11-30 15:58:17,121 WARN [payments-api] Statement generated for account ****5042
+2026-11-30 15:58:25,540 INFO [payments-api] Payment authorised ref=PAY511134
+2026-11-30 16:04:38,466 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 16:10:31,275 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 16:16:57,970 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 16:19:56,653 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 16:20:55,099 INFO [payments-api] Downstream core banking call took 241 ms
+2026-11-30 16:21:16,241 INFO [payments-api] Statement generated for account ****7230
+2026-11-30 16:22:49,136 INFO [payments-api] Statement generated for account ****8695
+2026-11-30 16:26:50,629 WARN [payments-api] Session refreshed for customer
+2026-11-30 16:27:17,214 ERROR [payments-api] Session refreshed for customer
+2026-11-30 16:27:31,083 DEBUG [payments-api] Downstream core banking call took 691 ms
+2026-11-30 16:34:40,842 INFO [payments-api] Payment authorised ref=PAY812080
+2026-11-30 16:38:40,661 INFO [payments-api] Statement generated for account ****6233
+2026-11-30 16:41:13,372 DEBUG [payments-api] Statement generated for account ****1407
+2026-11-30 16:41:41,151 INFO [payments-api] Session refreshed for customer
+2026-11-30 16:44:43,626 INFO [payments-api] Session refreshed for customer
+2026-11-30 16:51:29,998 INFO [payments-api] Downstream core banking call took 731 ms
+2026-11-30 16:51:45,606 INFO [payments-api] Downstream core banking call took 724 ms
+2026-11-30 16:53:39,327 INFO [payments-api] Session refreshed for customer
+2026-11-30 16:55:42,982 INFO [payments-api] Statement generated for account ****9155
+2026-11-30 17:00:33,438 INFO [payments-api] Payment authorised ref=PAY643964
+2026-11-30 17:09:13,151 INFO [payments-api] Payment authorised ref=PAY387646
+2026-11-30 17:10:33,116 INFO [payments-api] Downstream core banking call took 119 ms
+2026-11-30 17:11:44,234 DEBUG [payments-api] Payment authorised ref=PAY887579
+2026-11-30 17:12:51,948 ERROR [payments-api] Downstream core banking call took 539 ms
+2026-11-30 17:13:30,579 INFO [payments-api] Downstream core banking call took 665 ms
+2026-11-30 17:15:25,676 INFO [payments-api] Payment authorised ref=PAY362175
+2026-11-30 17:16:18,119 INFO [payments-api] Session refreshed for customer
+2026-11-30 17:17:11,075 INFO [payments-api] Payment authorised ref=PAY949700
+2026-11-30 17:23:01,053 INFO [payments-api] Payment authorised ref=PAY858156
+2026-11-30 17:27:40,038 DEBUG [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 17:32:09,664 DEBUG [payments-api] Payment authorised ref=PAY383126
+2026-11-30 17:32:10,900 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 17:40:06,056 INFO [payments-api] Downstream core banking call took 390 ms
+2026-11-30 17:47:18,019 INFO [payments-api] Downstream core banking call took 561 ms
+2026-11-30 17:49:01,572 INFO [payments-api] Downstream core banking call took 102 ms
+2026-11-30 17:58:29,086 INFO [payments-api] Downstream core banking call took 498 ms
+2026-11-30 18:00:48,242 INFO [payments-api] Statement generated for account ****1053
+2026-11-30 18:04:20,620 INFO [payments-api] Downstream core banking call took 168 ms
+2026-11-30 18:08:01,848 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 18:11:21,546 WARN [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 18:30:56,487 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 18:47:20,172 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 18:58:04,345 INFO [payments-api] Statement generated for account ****6178
+2026-11-30 18:58:34,403 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 18:59:54,970 DEBUG [payments-api] Statement generated for account ****2796
+2026-11-30 19:10:13,698 DEBUG [payments-api] Beneficiary added pending cooling period
+2026-11-30 19:33:39,189 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 19:37:35,903 INFO [payments-api] Session refreshed for customer
+2026-11-30 20:34:13,996 INFO [payments-api] Session refreshed for customer
+2026-11-30 20:49:13,466 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 20:54:01,176 WARN [payments-api] Session refreshed for customer
+2026-11-30 21:21:16,957 INFO [payments-api] Statement generated for account ****8173
+2026-11-30 21:29:04,017 INFO [payments-api] Downstream core banking call took 640 ms
+2026-11-30 21:40:13,753 INFO [payments-api] Retrying ledger post (attempt 2)
+2026-11-30 21:55:53,641 INFO [payments-api] Session refreshed for customer
+2026-11-30 21:58:10,502 INFO [payments-api] Session refreshed for customer
+2026-11-30 22:27:40,066 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 22:34:33,690 INFO [payments-api] Payment authorised ref=PAY865000
+2026-11-30 22:36:51,876 ERROR [payments-api] Payment authorised ref=PAY228186
+2026-11-30 22:39:40,228 INFO [payments-api] Downstream core banking call took 472 ms
+2026-11-30 23:01:08,804 INFO [payments-api] Downstream core banking call took 795 ms
+2026-11-30 23:02:57,784 INFO [payments-api] Payment authorised ref=PAY829015
+2026-11-30 23:43:38,496 INFO [payments-api] Beneficiary added pending cooling period
+2026-11-30 23:58:19,250 INFO [payments-api] Downstream core banking call took 702 ms

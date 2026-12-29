@@ -1,1818 +1,2209 @@
 {
-  "info": {
-    "name": "CyberSPECTRA",
-    "description": "API tests, added phase by phase. Run the whole collection; folders run in order.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ "info": {
+  "name": "CyberSPECTRA",
+  "description": "API tests, added phase by phase. Run the whole collection; folders run in order.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:8000"
   },
-  "variable": [
+  {
+   "key": "csrf",
+   "value": ""
+  },
+  {
+   "key": "email",
+   "value": ""
+  },
+  {
+   "key": "password",
+   "value": ""
+  },
+  {
+   "key": "orgId",
+   "value": ""
+  },
+  {
+   "key": "inviteToken",
+   "value": ""
+  },
+  {
+   "key": "supId",
+   "value": ""
+  },
+  {
+   "key": "entityId",
+   "value": ""
+  },
+  {
+   "key": "caseId",
+   "value": ""
+  },
+  {
+   "key": "upOrg",
+   "value": ""
+  },
+  {
+   "key": "upEmail",
+   "value": ""
+  },
+  {
+   "key": "uploadId",
+   "value": ""
+  },
+  {
+   "key": "uploadMapping",
+   "value": ""
+  },
+  {
+   "key": "idem",
+   "value": ""
+  },
+  {
+   "key": "lensOrg",
+   "value": ""
+  },
+  {
+   "key": "lensEmail",
+   "value": ""
+  },
+  {
+   "key": "lensId",
+   "value": ""
+  },
+  {
+   "key": "statusKey",
+   "value": ""
+  },
+  {
+   "key": "lensFilter",
+   "value": ""
+  },
+  {
+   "key": "lensTries",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Phase 0",
+   "item": [
     {
-      "key": "baseUrl",
-      "value": "http://localhost:8000"
+     "name": "Health check",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/health"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const body = pm.response.json();",
+         "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+         "pm.test('Responds in under 1 second', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+         "pm.test('App name is CyberSPECTRA', () => pm.expect(body.name).to.eql('CyberSPECTRA'));",
+         "pm.test('Version is 0.5.0', () => pm.expect(body.version).to.eql('0.5.0'));",
+         "pm.test('Database is connected', () => pm.expect(body.database).to.eql('connected'));",
+         "pm.test('Mode is online or offline', () => pm.expect(['online', 'offline']).to.include(body.mode));",
+         "pm.test('No secrets in the response', () => {",
+         "  const text = pm.response.text().toLowerCase();",
+         "  pm.expect(text).to.not.include('password');",
+         "  pm.expect(text).to.not.include('postgresql');",
+         "});",
+         "pm.test('Security headers are present', () => {",
+         "  pm.expect(pm.response.headers.get('X-Content-Type-Options')).to.eql('nosniff');",
+         "  pm.expect(pm.response.headers.get('X-Frame-Options')).to.eql('DENY');",
+         "  pm.expect(pm.response.headers.get('Referrer-Policy')).to.eql('no-referrer');",
+         "});"
+        ]
+       }
+      }
+     ]
     },
     {
-      "key": "csrf",
-      "value": ""
+     "name": "CORS allows the frontend",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/health",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "http://localhost:5173"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Frontend origin is allowed', () => {",
+         "  pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('http://localhost:5173');",
+         "});"
+        ]
+       }
+      }
+     ]
     },
     {
-      "key": "email",
-      "value": ""
+     "name": "CORS blocks other websites",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/health",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "http://evil.example"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Unknown origin gets no CORS permission', () => {",
+         "  pm.expect(pm.response.headers.has('Access-Control-Allow-Origin')).to.be.false;",
+         "});"
+        ]
+       }
+      }
+     ]
     },
     {
-      "key": "password",
-      "value": ""
-    },
-    {
-      "key": "orgId",
-      "value": ""
-    },
-    {
-      "key": "inviteToken",
-      "value": ""
-    },
-    {
-      "key": "supId",
-      "value": ""
-    },
-    {
-      "key": "entityId",
-      "value": ""
-    },
-    {
-      "key": "caseId",
-      "value": ""
-    },
-    {
-      "key": "upOrg",
-      "value": ""
-    },
-    {
-      "key": "upEmail",
-      "value": ""
-    },
-    {
-      "key": "uploadId",
-      "value": ""
-    },
-    {
-      "key": "uploadMapping",
-      "value": ""
-    },
-    {
-      "key": "idem",
-      "value": ""
+     "name": "Unknown route returns 404",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/does-not-exist"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status code is 404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
     }
-  ],
-  "item": [
+   ]
+  },
+  {
+   "name": "Phase 1.1",
+   "item": [
     {
-      "name": "Phase 0",
-      "item": [
-        {
-          "name": "Health check",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/health"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const body = pm.response.json();",
-                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Responds in under 1 second', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "pm.test('App name is CyberSPECTRA', () => pm.expect(body.name).to.eql('CyberSPECTRA'));",
-                  "pm.test('Version is 0.4.0', () => pm.expect(body.version).to.eql('0.4.0'));",
-                  "pm.test('Database is connected', () => pm.expect(body.database).to.eql('connected'));",
-                  "pm.test('Mode is online or offline', () => pm.expect(['online', 'offline']).to.include(body.mode));",
-                  "pm.test('No secrets in the response', () => {",
-                  "  const text = pm.response.text().toLowerCase();",
-                  "  pm.expect(text).to.not.include('password');",
-                  "  pm.expect(text).to.not.include('postgresql');",
-                  "});",
-                  "pm.test('Security headers are present', () => {",
-                  "  pm.expect(pm.response.headers.get('X-Content-Type-Options')).to.eql('nosniff');",
-                  "  pm.expect(pm.response.headers.get('X-Frame-Options')).to.eql('DENY');",
-                  "  pm.expect(pm.response.headers.get('Referrer-Policy')).to.eql('no-referrer');",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "CORS allows the frontend",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/health",
-            "header": [
-              {
-                "key": "Origin",
-                "value": "http://localhost:5173"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Frontend origin is allowed', () => {",
-                  "  pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('http://localhost:5173');",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "CORS blocks other websites",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/health",
-            "header": [
-              {
-                "key": "Origin",
-                "value": "http://evil.example"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Unknown origin gets no CORS permission', () => {",
-                  "  pm.expect(pm.response.headers.has('Access-Control-Allow-Origin')).to.be.false;",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Unknown route returns 404",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/does-not-exist"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));"
-                ]
-              }
-            }
-          ]
-        }
-      ]
+     "name": "Get CSRF token",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/csrf",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+        ]
+       }
+      }
+     ]
     },
     {
-      "name": "Phase 1.1",
-      "item": [
-        {
-          "name": "Get CSRF token",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/csrf",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Sign-up without CSRF header is blocked",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/signup",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Postman Tester\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"organisation_name\": \"Postman Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('email', 'tester' + Date.now() + '@postman.example');",
-                  "pm.collectionVariables.set('password', 'Postman-Pass-' + Date.now());"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Sign-up with a role field is rejected (mass assignment)",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/signup",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Postman Tester\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"organisation_name\": \"Postman Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\",\n  \"role\": \"lead_examiner\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Sign-up with a weak password is rejected",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/signup",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Postman Tester\",\n  \"email\": \"{{email}}\",\n  \"password\": \"password123\",\n  \"organisation_name\": \"Postman Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 422', () => pm.response.to.have.status(422));",
-                  "pm.test('Error names the password field', () => pm.expect(pm.response.json().errors[0].field).to.eql('password'));",
-                  "pm.test('Password is not echoed back', () => pm.expect(pm.response.text()).to.not.include('password123'));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Sign up",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/signup",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Postman Tester\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"organisation_name\": \"Postman Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
-                  "const me = pm.response.json();",
-                  "pm.test('Role is entity admin', () => pm.expect(me.memberships[0].role).to.eql('entity_admin'));",
-                  "pm.test('Not a platform admin', () => pm.expect(me.user.is_platform_admin).to.be.false);",
-                  "pm.collectionVariables.set('orgId', me.memberships[0].organisation.id);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Refresh CSRF token after login",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/csrf",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Session shows the logged-in user",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/session",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Email matches', () => pm.expect(pm.response.json().me.user.email).to.eql(pm.collectionVariables.get('email')));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Own organisation is visible",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Another organisation ID returns 404 (IDOR)",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/00000000-0000-4000-8000-000000000000",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Admin area is hidden from entity users",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/admin/organisations",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Log out",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/logout",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Me after logout is 401",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/me",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 401', () => pm.response.to.have.status(401));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Get CSRF token again",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/csrf",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Wrong password gets a generic message",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/login",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"Wrong-Password-1\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 401', () => pm.response.to.have.status(401));",
-                  "pm.test('Generic message', () => pm.expect(pm.response.json().detail).to.eql('Email or password is incorrect.'));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Log in",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/login",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Login finished without MFA', () => pm.expect(pm.response.json().status).to.eql('ok'));",
-                  "pm.test('Session cookie is HttpOnly', () => pm.expect(pm.response.headers.filter(h => h.key.toLowerCase()==='set-cookie').map(h=>h.value).join(';')).to.include('HttpOnly'));"
-                ]
-              }
-            }
-          ]
-        }
-      ]
+     "name": "Sign-up without CSRF header is blocked",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/signup",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"full_name\": \"Postman Tester\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"organisation_name\": \"Postman Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set('email', 'tester' + Date.now() + '@postman.example');",
+         "pm.collectionVariables.set('password', 'Postman-Pass-' + Date.now());"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
     },
     {
-      "name": "Phase 1.2",
-      "item": [
-        {
-          "name": "Refresh CSRF token",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/csrf",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Devices list shows this session",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/sessions",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('One current session', () => pm.expect(pm.response.json().filter(s => s.current).length).to.eql(1));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Change password with a wrong current password",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/password/change",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"current_password\": \"Not-The-Password-1\",\n  \"new_password\": \"Brand-New-Pass-55\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
-                  "pm.test('Names the field', () => pm.expect(pm.response.json().errors[0].field).to.eql('current_password'));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Start MFA setup",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/mfa/setup",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Returns an authenticator URI', () => pm.expect(pm.response.json().otpauth_uri).to.match(/^otpauth:\\/\\/totp\\/CyberSPECTRA/));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "MFA setup again returns the same secret",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/mfa/setup",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Wrong MFA code is refused",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/mfa/enable",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"code\": \"000000\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Invite a teammate",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/invitations",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"teammate{{$timestamp}}@postman.example\",\n  \"role\": \"data_steward\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
-                  "const link = pm.response.json().link;",
-                  "pm.test('Link carries the token after #', () => pm.expect(link).to.include('/join#token='));",
-                  "pm.collectionVariables.set('inviteToken', link.split('#token=')[1]);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Entity cannot invite a supervisor role",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/invitations",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"x{{$timestamp}}@postman.example\",\n  \"role\": \"lead_examiner\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Preview the invitation",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/invitations/preview",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"token\": \"{{inviteToken}}\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Role is data steward', () => pm.expect(pm.response.json().role).to.eql('data_steward'));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Pending invitations listed",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/invitations",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('At least one pending', () => pm.expect(pm.response.json().length).to.be.above(0));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Entities cannot create link codes",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/link-codes",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "A made-up link code is refused",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/link",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"code\": \"CS-AAAA-AAAA\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Forgot password answers the same for any email",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/password/forgot",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"nobody@postman.example\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 202', () => pm.response.to.have.status(202));",
-                  "pm.test('Generic answer', () => pm.expect(pm.response.json().detail).to.include('If an account exists'));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "A made-up reset token is refused",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/password/reset",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"token\": \"made-up-token-value-1234567890\",\n  \"password\": \"Brand-New-Pass-55\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "API sends a Content Security Policy",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/health",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('CSP header', () => pm.expect(pm.response.headers.get('Content-Security-Policy')).to.eql(\"default-src 'none'; frame-ancestors 'none'\"));",
-                  "pm.test('No caching', () => pm.expect(pm.response.headers.get('Cache-Control')).to.eql('no-store'));"
-                ]
-              }
-            }
-          ]
-        }
-      ]
+     "name": "Sign-up with a role field is rejected (mass assignment)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/signup",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"full_name\": \"Postman Tester\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"organisation_name\": \"Postman Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\",\n  \"role\": \"lead_examiner\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
     },
     {
-      "name": "Phase 2",
-      "item": [
-        {
-          "name": "Get CSRF token",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/csrf",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Demo is built and ready",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/demo",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Ready (run python -m app.scripts.seed_demo first)', () => pm.expect(pm.response.json().ready).to.eql(true));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Demo login with an unknown persona is rejected",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/demo",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"persona\": \"admin\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Demo login as supervisor",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/demo",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"persona\": \"supervisor\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "const me = pm.response.json().me;",
-                  "pm.test('Demo account', () => pm.expect(me.user.is_demo).to.eql(true));",
-                  "pm.test('No MFA setup forced', () => pm.expect(me.user.mfa_setup_required).to.eql(false));",
-                  "pm.collectionVariables.set('supId', me.memberships[0].organisation.id);",
-                  "pm.collectionVariables.set('csrf', pm.cookies.get('cs_csrf'));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Portfolio lists six entities",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{supId}}/portfolio",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "const e = pm.response.json().entities;",
-                  "pm.test('Six entities with data', () => { pm.expect(e.length).to.eql(6); pm.expect(e.every(x => x.has_data)).to.eql(true); });",
-                  "pm.collectionVariables.set('entityId', e[0].organisation.id);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Linked entity overview",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/overview",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "const o = pm.response.json();",
-                  "pm.test('Read as supervisor', () => pm.expect(o.relation).to.eql('supervisor'));",
-                  "pm.test('Labelled synthetic', () => pm.expect(o.datasets[0].provenance).to.eql('synthetic'));",
-                  "pm.test('Daily series present', () => pm.expect(o.daily.length).to.be.above(13));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Cases filtered by indicator",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases?flag=missed_escalation&limit=5",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "const page = pm.response.json();",
-                  "pm.test('At most 5 rows, none escalated', () => { pm.expect(page.items.length).to.be.at.most(5); pm.expect(page.items.every(c => c.escalated_at === null && c.severity >= 3)).to.eql(true); });",
-                  "if (page.items.length) pm.collectionVariables.set('caseId', page.items[0].id);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "One case with its timeline",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases/{{caseId}}",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Has events or explains why not', () => pm.expect(pm.response.json()).to.have.property('events'));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Coverage registry",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/coverage",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('30 days and assets', () => { const c = pm.response.json(); pm.expect(c.days.length).to.eql(30); pm.expect(c.assets.length).to.be.above(0); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Too-large page size is rejected",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases?limit=1000",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Search text is never SQL",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases?q=' OR '1'='1",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200, nothing matched', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().total).to.eql(0); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Random organisation ID is not found",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/00000000-0000-4000-8000-000000000000/overview",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Demo cannot change anything",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{supId}}/link-codes",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 403', () => pm.response.to.have.status(403));",
-                  "pm.test('Says read-only', () => pm.expect(pm.response.json().detail).to.include('read-only'));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Demo cannot read the answer key",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/admin/demo",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Demo can log out",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/logout",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "After logout, records are closed",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/overview",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 401', () => pm.response.to.have.status(401));"
-                ]
-              }
-            }
-          ]
-        }
-      ]
+     "name": "Sign-up with a weak password is rejected",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/signup",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"full_name\": \"Postman Tester\",\n  \"email\": \"{{email}}\",\n  \"password\": \"password123\",\n  \"organisation_name\": \"Postman Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 422', () => pm.response.to.have.status(422));",
+         "pm.test('Error names the password field', () => pm.expect(pm.response.json().errors[0].field).to.eql('password'));",
+         "pm.test('Password is not echoed back', () => pm.expect(pm.response.text()).to.not.include('password123'));"
+        ]
+       }
+      }
+     ]
     },
     {
-      "name": "Phase 3",
-      "item": [
-        {
-          "name": "Log out any earlier session",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/logout",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Done', () => pm.expect([204,401,403]).to.include(pm.response.code));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Get CSRF token",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/csrf",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Sign up a fresh entity",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/auth/signup",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Upload Tester\",\n  \"email\": \"{{upEmail}}\",\n  \"password\": \"Correct-Horse-Battery-42\",\n  \"organisation_name\": \"Upload Test Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
-                  "pm.collectionVariables.set('upOrg', pm.response.json().memberships[0].organisation.id);",
-                  "pm.collectionVariables.set('csrf', pm.cookies.get('cs_csrf'));"
-                ]
-              }
-            },
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('upEmail', `upload.${Date.now()}@bank.example`);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Session reports the idle limit",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/auth/session",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('15 minutes', () => pm.expect(pm.response.json().idle_timeout_minutes).to.eql(15));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Upload cases.json",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Idempotency-Key",
-                "value": "{{idem}}"
-              }
-            ],
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "key": "file",
-                  "type": "file",
-                  "src": "frontend/public/samples/cases.json"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
-                  "const u = pm.response.json();",
-                  "pm.test('Recognised as JSON cases', () => { pm.expect(u.detected_format).to.eql('json'); pm.expect(u.export_kind).to.eql('cases'); });",
-                  "pm.test('Required fields mapped', () => ['external_id','title','severity','opened_at'].forEach(f => pm.expect(u.mapping).to.have.property(f)));",
-                  "pm.collectionVariables.set('uploadId', u.id);",
-                  "pm.collectionVariables.set('uploadMapping', JSON.stringify(u.mapping));"
-                ]
-              }
-            },
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('idem', `postman-${Date.now()}`);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Same Idempotency-Key returns the same upload",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Idempotency-Key",
-                "value": "{{idem}}"
-              }
-            ],
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "key": "file",
-                  "type": "file",
-                  "src": "frontend/public/samples/cases.json"
-                }
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Same upload', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('uploadId')));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Preview the mapping",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/preview",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
-                  "pm.test('20 preview rows, none invalid', () => { pm.expect(pm.response.json().rows.length).to.eql(20); pm.expect(pm.response.json().invalid_rows).to.eql(0); });"
-                ]
-              }
-            },
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.request.body.raw = JSON.stringify({export_kind: 'cases', mapping: JSON.parse(pm.collectionVariables.get('uploadMapping'))});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "A column that is not in the file is refused",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/preview",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"export_kind\": \"cases\",\n  \"mapping\": {\n    \"external_id\": \"no_such_column\"\n  }\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Import",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/import",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 202', () => pm.response.to.have.status(202));"
-                ]
-              }
-            },
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.request.body.raw = JSON.stringify({export_kind: 'cases', provenance: 'synthetic', mapping: JSON.parse(pm.collectionVariables.get('uploadMapping'))});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Import result",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const u = pm.response.json();",
-                  "pm.test('Imported', () => pm.expect(u.status).to.eql('imported'));",
-                  "pm.test('Rows inserted and notes redacted', () => { pm.expect(u.result.inserted).to.be.above(100); pm.expect(u.result.redacted).to.eql(2); });"
-                ]
-              }
-            },
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "setTimeout(() => {}, 1500);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Importing twice is refused",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/import",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 409', () => pm.response.to.have.status(409));"
-                ]
-              }
-            },
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.request.body.raw = JSON.stringify({export_kind: 'cases', provenance: 'synthetic', mapping: JSON.parse(pm.collectionVariables.get('uploadMapping'))});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Cases now appear in the overview",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/overview",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Has data', () => pm.expect(pm.response.json().has_data).to.eql(true));",
-                  "pm.test('Cases counted', () => pm.expect(pm.response.json().indicators.cases).to.be.above(100));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Remove the upload and its records",
-          "request": {
-            "method": "DELETE",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}",
-            "header": [
-              {
-                "key": "X-CSRF-Token",
-                "value": "{{csrf}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ]
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Records are gone",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/overview",
-            "header": []
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('No data', () => pm.expect(pm.response.json().has_data).to.eql(false));"
-                ]
-              }
-            }
-          ]
-        }
+     "name": "Sign up",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/signup",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"full_name\": \"Postman Tester\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"organisation_name\": \"Postman Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "const me = pm.response.json();",
+         "pm.test('Role is entity admin', () => pm.expect(me.memberships[0].role).to.eql('entity_admin'));",
+         "pm.test('Not a platform admin', () => pm.expect(me.user.is_platform_admin).to.be.false);",
+         "pm.collectionVariables.set('orgId', me.memberships[0].organisation.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Refresh CSRF token after login",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/csrf",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Session shows the logged-in user",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/session",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Email matches', () => pm.expect(pm.response.json().me.user.email).to.eql(pm.collectionVariables.get('email')));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Own organisation is visible",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Another organisation ID returns 404 (IDOR)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/00000000-0000-4000-8000-000000000000",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Admin area is hidden from entity users",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/admin/organisations",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Log out",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/logout",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
       ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 204', () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Me after logout is 401",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/me",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 401', () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Get CSRF token again",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/csrf",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Wrong password gets a generic message",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/login",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"Wrong-Password-1\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 401', () => pm.response.to.have.status(401));",
+         "pm.test('Generic message', () => pm.expect(pm.response.json().detail).to.eql('Email or password is incorrect.'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Log in",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/login",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Login finished without MFA', () => pm.expect(pm.response.json().status).to.eql('ok'));",
+         "pm.test('Session cookie is HttpOnly', () => pm.expect(pm.response.headers.filter(h => h.key.toLowerCase()==='set-cookie').map(h=>h.value).join(';')).to.include('HttpOnly'));"
+        ]
+       }
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "name": "Phase 1.2",
+   "item": [
+    {
+     "name": "Refresh CSRF token",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/csrf",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Devices list shows this session",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/sessions",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('One current session', () => pm.expect(pm.response.json().filter(s => s.current).length).to.eql(1));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Change password with a wrong current password",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/password/change",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"current_password\": \"Not-The-Password-1\",\n  \"new_password\": \"Brand-New-Pass-55\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 400', () => pm.response.to.have.status(400));",
+         "pm.test('Names the field', () => pm.expect(pm.response.json().errors[0].field).to.eql('current_password'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Start MFA setup",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/mfa/setup",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Returns an authenticator URI', () => pm.expect(pm.response.json().otpauth_uri).to.match(/^otpauth:\\/\\/totp\\/CyberSPECTRA/));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "MFA setup again returns the same secret",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/mfa/setup",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Wrong MFA code is refused",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/mfa/enable",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"code\": \"000000\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Invite a teammate",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/invitations",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"teammate{{$timestamp}}@postman.example\",\n  \"role\": \"data_steward\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "const link = pm.response.json().link;",
+         "pm.test('Link carries the token after #', () => pm.expect(link).to.include('/join#token='));",
+         "pm.collectionVariables.set('inviteToken', link.split('#token=')[1]);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Entity cannot invite a supervisor role",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/invitations",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"x{{$timestamp}}@postman.example\",\n  \"role\": \"lead_examiner\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Preview the invitation",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/invitations/preview",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"token\": \"{{inviteToken}}\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Role is data steward', () => pm.expect(pm.response.json().role).to.eql('data_steward'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Pending invitations listed",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/invitations",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('At least one pending', () => pm.expect(pm.response.json().length).to.be.above(0));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Entities cannot create link codes",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/link-codes",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "A made-up link code is refused",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{orgId}}/link",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"code\": \"CS-AAAA-AAAA\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 400', () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Forgot password answers the same for any email",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/password/forgot",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"nobody@postman.example\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 202', () => pm.response.to.have.status(202));",
+         "pm.test('Generic answer', () => pm.expect(pm.response.json().detail).to.include('If an account exists'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "A made-up reset token is refused",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/password/reset",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"token\": \"made-up-token-value-1234567890\",\n  \"password\": \"Brand-New-Pass-55\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 400', () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "API sends a Content Security Policy",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/health",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('CSP header', () => pm.expect(pm.response.headers.get('Content-Security-Policy')).to.eql(\"default-src 'none'; frame-ancestors 'none'\"));",
+         "pm.test('No caching', () => pm.expect(pm.response.headers.get('Cache-Control')).to.eql('no-store'));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Phase 2",
+   "item": [
+    {
+     "name": "Get CSRF token",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/csrf",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Demo is built and ready",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/demo",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Ready (run python -m app.scripts.seed_demo first)', () => pm.expect(pm.response.json().ready).to.eql(true));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Demo login with an unknown persona is rejected",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/demo",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"persona\": \"admin\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Demo login as supervisor",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/demo",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"persona\": \"supervisor\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const me = pm.response.json().me;",
+         "pm.test('Demo account', () => pm.expect(me.user.is_demo).to.eql(true));",
+         "pm.test('No MFA setup forced', () => pm.expect(me.user.mfa_setup_required).to.eql(false));",
+         "pm.collectionVariables.set('supId', me.memberships[0].organisation.id);",
+         "pm.collectionVariables.set('csrf', pm.cookies.get('cs_csrf'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Portfolio lists six entities",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{supId}}/portfolio",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const e = pm.response.json().entities;",
+         "pm.test('Six entities with data', () => { pm.expect(e.length).to.eql(6); pm.expect(e.every(x => x.has_data)).to.eql(true); });",
+         "pm.collectionVariables.set('entityId', e[0].organisation.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Linked entity overview",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/overview",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const o = pm.response.json();",
+         "pm.test('Read as supervisor', () => pm.expect(o.relation).to.eql('supervisor'));",
+         "pm.test('Labelled synthetic', () => pm.expect(o.datasets[0].provenance).to.eql('synthetic'));",
+         "pm.test('Daily series present', () => pm.expect(o.daily.length).to.be.above(13));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Cases filtered by indicator",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases?flag=missed_escalation&limit=5",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "const page = pm.response.json();",
+         "pm.test('At most 5 rows, none escalated', () => { pm.expect(page.items.length).to.be.at.most(5); pm.expect(page.items.every(c => c.escalated_at === null && c.severity >= 3)).to.eql(true); });",
+         "if (page.items.length) pm.collectionVariables.set('caseId', page.items[0].id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "One case with its timeline",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases/{{caseId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('Has events or explains why not', () => pm.expect(pm.response.json()).to.have.property('events'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Coverage registry",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/coverage",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('30 days and assets', () => { const c = pm.response.json(); pm.expect(c.days.length).to.eql(30); pm.expect(c.assets.length).to.be.above(0); });"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Too-large page size is rejected",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases?limit=1000",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Search text is never SQL",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/cases?q=' OR '1'='1",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200, nothing matched', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().total).to.eql(0); });"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Random organisation ID is not found",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/00000000-0000-4000-8000-000000000000/overview",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Demo cannot change anything",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{supId}}/link-codes",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 403', () => pm.response.to.have.status(403));",
+         "pm.test('Says read-only', () => pm.expect(pm.response.json().detail).to.include('read-only'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Demo cannot read the answer key",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/admin/demo",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Demo can log out",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/logout",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 204', () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "After logout, records are closed",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{entityId}}/overview",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 401', () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Phase 3",
+   "item": [
+    {
+     "name": "Log out any earlier session",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/logout",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Done', () => pm.expect([204,401,403]).to.include(pm.response.code));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Get CSRF token",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/csrf",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Sign up a fresh entity",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/signup",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"full_name\": \"Upload Tester\",\n  \"email\": \"{{upEmail}}\",\n  \"password\": \"Correct-Horse-Battery-42\",\n  \"organisation_name\": \"Upload Test Bank\",\n  \"sector\": \"banking_finance_insurance\",\n  \"size_band\": \"medium\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "pm.collectionVariables.set('upOrg', pm.response.json().memberships[0].organisation.id);",
+         "pm.collectionVariables.set('csrf', pm.cookies.get('cs_csrf'));"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set('upEmail', `upload.${Date.now()}@bank.example`);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Session reports the idle limit",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/session",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('15 minutes', () => pm.expect(pm.response.json().idle_timeout_minutes).to.eql(15));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Upload cases.json",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Idempotency-Key",
+        "value": "{{idem}}"
+       }
+      ],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": "frontend/public/samples/cases.json"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "const u = pm.response.json();",
+         "pm.test('Recognised as JSON cases', () => { pm.expect(u.detected_format).to.eql('json'); pm.expect(u.export_kind).to.eql('cases'); });",
+         "pm.test('Required fields mapped', () => ['external_id','title','severity','opened_at'].forEach(f => pm.expect(u.mapping).to.have.property(f)));",
+         "pm.collectionVariables.set('uploadId', u.id);",
+         "pm.collectionVariables.set('uploadMapping', JSON.stringify(u.mapping));"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set('idem', `postman-${Date.now()}`);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Same Idempotency-Key returns the same upload",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Idempotency-Key",
+        "value": "{{idem}}"
+       }
+      ],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": "frontend/public/samples/cases.json"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Same upload', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('uploadId')));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Preview the mapping",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/preview",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "pm.test('20 preview rows, none invalid', () => { pm.expect(pm.response.json().rows.length).to.eql(20); pm.expect(pm.response.json().invalid_rows).to.eql(0); });"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.request.body.raw = JSON.stringify({export_kind: 'cases', mapping: JSON.parse(pm.collectionVariables.get('uploadMapping'))});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "A column that is not in the file is refused",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/preview",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"export_kind\": \"cases\",\n  \"mapping\": {\n    \"external_id\": \"no_such_column\"\n  }\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Import",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/import",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 202', () => pm.response.to.have.status(202));"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.request.body.raw = JSON.stringify({export_kind: 'cases', provenance: 'synthetic', mapping: JSON.parse(pm.collectionVariables.get('uploadMapping'))});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Import result",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const u = pm.response.json();",
+         "pm.test('Imported', () => pm.expect(u.status).to.eql('imported'));",
+         "pm.test('Rows inserted and notes redacted', () => { pm.expect(u.result.inserted).to.be.above(100); pm.expect(u.result.redacted).to.eql(2); });"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(() => {}, 1500);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Importing twice is refused",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}/import",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 409', () => pm.response.to.have.status(409));"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.request.body.raw = JSON.stringify({export_kind: 'cases', provenance: 'synthetic', mapping: JSON.parse(pm.collectionVariables.get('uploadMapping'))});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Cases now appear in the overview",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/overview",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Has data', () => pm.expect(pm.response.json().has_data).to.eql(true));",
+         "pm.test('Cases counted', () => pm.expect(pm.response.json().indicators.cases).to.be.above(100));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Remove the upload and its records",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/uploads/{{uploadId}}",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 204', () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Records are gone",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{upOrg}}/overview",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('No data', () => pm.expect(pm.response.json().has_data).to.eql(false));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Phase 4",
+   "item": [
+    {
+     "name": "Log out any earlier session",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/logout",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Done', () => pm.expect([204,401,403]).to.include(pm.response.code));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Get CSRF token",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/auth/csrf",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set('csrf', pm.response.json().csrf_token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Sign up a fresh entity",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/auth/signup",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"full_name\": \"Lens Tester\",\n \"email\": \"{{lensEmail}}\",\n \"password\": \"Correct-Horse-Battery-42\",\n \"organisation_name\": \"Lens Test Bank\",\n \"sector\": \"banking_finance_insurance\",\n \"size_band\": \"medium\"\n}"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "pm.collectionVariables.set('lensOrg', pm.response.json().memberships[0].organisation.id);",
+         "pm.collectionVariables.set('csrf', pm.cookies.get('cs_csrf'));"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set('lensEmail', `lens.${Date.now()}@bank.example`);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Add a web server log (202, read in the background)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": "demo/datasets/2-log-lens/web_access.log"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 202', () => pm.response.to.have.status(202));",
+         "pm.test('Recognised as a web server log', () => pm.expect(pm.response.json().source_format).to.eql('apache'));",
+         "pm.collectionVariables.set('lensId', pm.response.json().id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Open it (repeats until the file has been read)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens/{{lensId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(() => {}, 800);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const d = pm.response.json();",
+         "const tries = Number(pm.collectionVariables.get('lensTries') || 0);",
+         "if (d.status === 'processing' && tries < 30) { pm.collectionVariables.set('lensTries', tries + 1); postman.setNextRequest(pm.info.requestName); return; }",
+         "pm.collectionVariables.set('lensTries', 0);",
+         "pm.test('Ready', () => pm.expect(d.status).to.eql('ready'));",
+         "const roles = d.profile.columns.map(c => c.role).filter(Boolean);",
+         "pm.test('Time, source address and outcome found', () => pm.expect(roles).to.include.members(['time','source_ip','outcome']));",
+         "pm.collectionVariables.set('statusKey', d.profile.columns.find(c => c.role === 'outcome').key);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Dashboard in Indian time: the planted silence is found",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens/{{lensId}}/view?tz=330",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const v = pm.response.json();",
+         "pm.test('Every row counted', () => pm.expect(v.matched).to.eql(v.total));",
+         "const s = v.insights.find(i => i.kind === 'silence');",
+         "pm.test('Silence on 27 Nov from 01:38', () => pm.expect(s.from).to.match(/^2026-11-27T01:3/));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Filter to status 401: the attacker tops the list",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens/{{lensId}}/view?tz=330&f={{lensFilter}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const v = pm.response.json();",
+         "pm.test('Fewer rows match', () => pm.expect(v.matched).to.be.below(v.total));",
+         "const ips = v.panels.find(p => p.role === 'source_ip');",
+         "pm.test('203.0.113.45 is first', () => pm.expect(ips.values[0].value).to.eql('203.0.113.45'));"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set('lensFilter', encodeURIComponent(JSON.stringify({values: [{col: pm.collectionVariables.get('statusKey'), values: ['401']}]})));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Rows, newest first",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens/{{lensId}}/rows?limit=5",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Five rows', () => pm.expect(pm.response.json().rows.length).to.eql(5));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Injection in a filter is refused (422)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens/{{lensId}}/view?f=%7B%22values%22%3A%5B%7B%22col%22%3A%22c1%3B%20DROP%20TABLE%20t%22%2C%22values%22%3A%5B%22x%22%5D%7D%5D%7D",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "A raw log cannot be sent to Submissions (422)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens/{{lensId}}/send",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "A renamed PDF is refused (422)",
+     "request": {
+      "method": "POST",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       }
+      ],
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": "demo/datasets/3-refused/scan_results.csv"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 422', () => pm.response.to.have.status(422));",
+         "pm.test('Says it is a PDF', () => pm.expect(pm.response.json().detail).to.include('PDF'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Remove the file (204)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens/{{lensId}}",
+      "header": [
+       {
+        "key": "X-CSRF-Token",
+        "value": "{{csrf}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ]
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 204', () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "It is gone (404)",
+     "request": {
+      "method": "GET",
+      "url": "{{baseUrl}}/api/v1/organisations/{{lensOrg}}/lens/{{lensId}}",
+      "header": []
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

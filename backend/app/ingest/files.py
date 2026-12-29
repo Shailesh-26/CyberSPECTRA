@@ -53,7 +53,7 @@ class Saved:
     stored_name: str
     size: int
     sha256: str
-    fmt: str  # csv, json, jsonl, parquet
+    fmt: str  # csv, json, jsonl, parquet; Log Lens also: apache, syslog, cef, zeek, logfmt, lines
     encoding: str  # utf-8, utf-16 (converted), cp1252 (converted), binary
     converted: bool
 
@@ -80,7 +80,8 @@ def clean_name(name: str | None) -> str:
     return (base or "upload")[:200]
 
 
-async def save(file: UploadFile, organisation_id: uuid.UUID) -> Saved:
+async def save(file: UploadFile, organisation_id: uuid.UUID, *, lens: bool = False) -> Saved:
+    """Streams the upload to disk and recognises it. lens=True also accepts raw text logs (Log Lens)."""
     limit = get_settings().upload_max_mb * 1024 * 1024
     stored = f"{secrets.token_hex(16)}.bin"
     target = org_dir(organisation_id) / stored
@@ -99,7 +100,7 @@ async def save(file: UploadFile, organisation_id: uuid.UUID) -> Saved:
                 out.write(chunk)
         if size == 0:
             raise Rejected("The file is empty.")
-        fmt, encoding = sniff(head, target)
+        fmt, encoding = (sniff_lens if lens else sniff)(head, target)
         converted = False
         if encoding not in ("utf-8", "binary"):
             transcode(target, encoding)
@@ -110,33 +111,49 @@ async def save(file: UploadFile, organisation_id: uuid.UUID) -> Saved:
         raise
 
 
-def sniff(head: bytes, path: Path) -> tuple[str, str]:
+def _refuse_binary(head: bytes, *, lens: bool = False) -> None:
+    accepted = "CSV, JSON, JSON lines, Parquet or a text log" if lens else "CSV, JSON, JSON lines or Parquet"
     for magic, what in REFUSED_MAGIC:
         if head.startswith(magic):
-            raise Rejected(f"This looks like {what}. Upload CSV, JSON, JSON lines or Parquet.")
-    if head.startswith(b"PAR1"):
-        with path.open("rb") as f:
-            f.seek(-4, 2)
-            if f.read(4) != b"PAR1":
-                raise Rejected("This Parquet file is incomplete or damaged.")
-        return "parquet", "binary"
+            raise Rejected(f"This looks like {what}. Upload {accepted}.")
 
-    encoding = "utf-8"
+
+def _parquet(path: Path) -> None:
+    with path.open("rb") as f:
+        f.seek(-4, 2)
+        if f.read(4) != b"PAR1":
+            raise Rejected("This Parquet file is incomplete or damaged.")
+
+
+def _encoding(head: bytes) -> str:
     if head.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
-        encoding = "utf-16"
-    else:
-        sample = head.removeprefix(codecs.BOM_UTF8)
-        if b"\x00" in sample:
-            raise Rejected("This is not a text file. Upload CSV, JSON, JSON lines or Parquet.")
-        try:
-            sample.decode("utf-8")
-        except UnicodeDecodeError as exc:
-            # A multi-byte character cut off at the end of the sample is fine; anything else is not UTF-8.
-            if not (len(head) >= SNIFF_BYTES and exc.start >= len(sample) - 4):
-                encoding = "cp1252"
-    text = head.decode(encoding if encoding != "utf-16" else "utf-16", errors="ignore").lstrip("﻿").lstrip()
+        return "utf-16"
+    sample = head.removeprefix(codecs.BOM_UTF8)
+    if b"\x00" in sample:
+        raise Rejected("This is not a text file. Upload CSV, JSON, JSON lines or Parquet.")
+    try:
+        sample.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        # A multi-byte character cut off at the end of the sample is fine; anything else is not UTF-8.
+        if not (len(head) >= SNIFF_BYTES and exc.start >= len(sample) - 4):
+            return "cp1252"
+    return "utf-8"
+
+
+def _text(head: bytes, encoding: str) -> str:
+    text = head.decode(encoding, errors="ignore").lstrip("\ufeff").lstrip()
     if not text:
         raise Rejected("The file has no readable content.")
+    return text
+
+
+def sniff(head: bytes, path: Path) -> tuple[str, str]:
+    _refuse_binary(head)
+    if head.startswith(b"PAR1"):
+        _parquet(path)
+        return "parquet", "binary"
+    encoding = _encoding(head)
+    text = _text(head, encoding)
     if text[0] == "[":
         return "json", encoding
     if text[0] == "{":
@@ -151,6 +168,39 @@ def sniff(head: bytes, path: Path) -> tuple[str, str]:
     if not re.search(r"[,;\t|]", text.split("\n", 1)[0]):
         raise Rejected("No columns found: the first line has no comma, semicolon, tab or | between values.")
     return "csv", encoding
+
+
+def sniff_lens(head: bytes, path: Path) -> tuple[str, str]:
+    """Log Lens accepts everything sniff() does, plus raw text logs (web server, syslog, CEF, Zeek, key=value, plain
+    lines) and JSON documents that wrap their records in an object (for example {"Records": [...]})."""
+    from app.lens.parse import detect_text, plain_log  # local import: lens builds on this module
+
+    _refuse_binary(head, lens=True)
+    if head.startswith(b"PAR1"):
+        _parquet(path)
+        return "parquet", "binary"
+    encoding = _encoding(head)
+    text = _text(head, encoding)
+    if text[0] == "[":
+        return "json", encoding
+    if text[0] == "{":
+        first = text.split("\n", 1)[0].strip()
+        try:
+            json.loads(first)
+            return "jsonl", encoding
+        except ValueError:
+            return "json", encoding  # one pretty-printed document; checked when it is read
+    if text.startswith("<") and not re.match(r"<\d{1,3}>", text):
+        raise Rejected("XML and HTML are not supported yet. Export the data as CSV, JSON or plain text.")
+    lines = [line for line in text.splitlines()[:200] if line.strip()]
+    kind = detect_text(lines)
+    if kind != "lines":
+        return kind, encoding
+    if plain_log(lines):
+        return "lines", encoding
+    if re.search(r"[,;\t|]", lines[0]) and len(lines) > 1:
+        return "csv", encoding
+    return "lines", encoding
 
 
 def transcode(path: Path, encoding: str) -> None:

@@ -35,6 +35,22 @@
   --band-6: #7aa9a1;
   --band-7: #93bdb3;
   --band-8: #abd1c6;
+  /* Categorical series for Log Lens timelines (checked with the dataviz validator on #faf8f3). */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-other: #9a9a92;
+  /* Heat steps: 1 is the quietest, 8 the busiest (darker on light, brighter on dark). */
+  --heat-1: var(--band-8);
+  --heat-2: var(--band-7);
+  --heat-3: var(--band-6);
+  --heat-4: var(--band-5);
+  --heat-5: var(--band-4);
+  --heat-6: var(--band-3);
+  --heat-7: var(--band-2);
+  --heat-8: var(--band-1);
 }
 
 [data-theme="dark"] {
@@ -63,6 +79,21 @@
   --band-6: #6fbc03;
   --band-7: #7cd201;
   --band-8: #89e900;
+  /* The same five hues stepped for the dark surface #2a2a2a (validated). */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-other: #6e6e6e;
+  --heat-1: var(--band-1);
+  --heat-2: var(--band-2);
+  --heat-3: var(--band-3);
+  --heat-4: var(--band-4);
+  --heat-5: var(--band-5);
+  --heat-6: var(--band-6);
+  --heat-7: var(--band-7);
+  --heat-8: var(--band-8);
 }
 
 @theme inline {

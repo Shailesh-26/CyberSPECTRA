@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
 from app.db.scoping import scope_to
+from app.lens.demo import seed_lens
 from app.models.accounts import Membership, Organisation, SupervisionLink, User
 from app.models.enums import OrgKind, Provenance, Role
 from app.models.soc import (
@@ -171,6 +172,7 @@ def seed_demo(db: Session, *, seed: int = 2026, days: int = 90, end: date | None
         dataset = generate_dataset(db, org, profile=profile, seed=seed * 100 + index, end=end, days=days,
                                    prefix=prefix, name="Demo SOC records")
         total += sum(dataset.row_counts.values())
+    seed_lens(db, entities[0][0].id, ciso.id)  # Log Lens files for the demo CISO's own entity
     scope_to(db, [])
     db.commit()
     return DemoSummary(

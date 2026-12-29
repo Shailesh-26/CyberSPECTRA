@@ -23,6 +23,7 @@ backend/storage/
 *.parquet
 # ...except the small, fake sample exports used to try the upload page
 !frontend/public/samples/*.parquet
+!demo/datasets/**/*.parquet
 
 # Personal notes (keep them outside the repo, this is a safety net)
 thoughts.md

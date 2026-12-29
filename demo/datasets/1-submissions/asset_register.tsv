@@ -1,0 +1,27 @@
+Asset Name	Asset Class	Crown Jewel Tier	Lifecycle	Support Group	Monitoring	Retired On
+ILB-DC-01	Domain Controller	Tier 2	Operational	network	windows_security; edr	
+ILB-DB-01	Database	Tier 1	Operational	infrastructure	database_audit; edr	
+ILB-FW-01	Firewall	Tier 1	Operational	network	firewall	
+ILB-EPG-01	Endpoint Group	Tier 3	Operational	identity		
+ILB-DB-02	Database	Tier 2	Operational	application	database_audit; edr	
+ILB-WEB-01	Web Server	Tier 3	Operational	application		
+ILB-WEB-02	Web Server	Tier 1	Operational	cloud platform	edr; proxy	
+ILB-CLD-01	Cloud Tenant	Tier 2	Operational	network	cloud_audit	
+ILB-DB-03	Database	Tier 1	Operational	identity	database_audit; edr	
+ILB-APP-01	Application Server	Tier 2	Operational	database	edr; windows_security	
+ILB-MAIL-01	Email Gateway	Tier 2	Operational	OT operations	email_gateway	
+ILB-FW-02	Firewall	Tier 2	Operational	application	firewall	
+ILB-EPG-02	Endpoint Group	Tier 2	Retired	OT operations	edr	21-10-2026
+ILB-FW-03	Firewall	Tier 2	Operational	identity	firewall	
+ILB-EPG-03	Endpoint Group	Tier 4	Operational	identity		
+ILB-EPG-04	Endpoint Group	Tier 3	Operational	application		
+ILB-EPG-05	Endpoint Group	Tier 3	Operational	infrastructure		
+ILB-FW-04	Firewall	Tier 2	Operational	cloud platform	firewall	
+ILB-APP-02	Application Server	Tier 2	Operational	network	edr; windows_security	
+ILB-MAIL-02	Email Gateway	Tier 2	Operational	application	email_gateway	
+ILB-DB-04	Database	Tier 1	Operational	cloud platform	database_audit; edr	
+ILB-EPG-06	Endpoint Group	Tier 4	Operational	application		
+ILB-WEB-03	Web Server	Tier 2	Operational	application	edr; proxy	
+ILB-EPG-07	Endpoint Group	Tier 2	Operational	OT operations	edr	
+ILB-EPG-08	Endpoint Group	Tier 3	Operational	application		
+ILB-EPG-09	Endpoint Group	Tier 4	Operational	database		

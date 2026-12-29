@@ -306,3 +306,32 @@ class Upload(Base):
 
 
 RLS_TABLES = (*RLS_TABLES, "uploads")
+
+
+class LensDataset(Base):
+    """One file explored in Log Lens. The original file and a typed Parquet copy live under UPLOAD_DIR with random
+    names; the profile (columns, kinds, roles, quality notes) is kept here. Log Lens is exploration only: nothing
+    here becomes an official record unless it is sent on to Submissions and imported there."""
+
+    __tablename__ = "lens_datasets"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    organisation_id: Mapped[uuid.UUID] = org_fk()
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    name: Mapped[str] = mapped_column(String(200))
+    original_name: Mapped[str] = mapped_column(String(200))
+    stored_name: Mapped[str] = mapped_column(String(80))
+    table_name: Mapped[str | None] = mapped_column(String(80))
+    size_bytes: Mapped[int] = mapped_column(BigInteger)
+    sha256: Mapped[str] = mapped_column(String(64))
+    source_format: Mapped[str] = mapped_column(String(20))
+    encoding: Mapped[str | None] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(20))  # processing, ready, failed
+    row_count: Mapped[int] = mapped_column(Integer, default=0)
+    profile: Mapped[dict] = mapped_column(JSONType, default=dict)
+    error: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+RLS_TABLES = (*RLS_TABLES, "lens_datasets")

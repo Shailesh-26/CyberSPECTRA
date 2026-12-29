@@ -33,18 +33,18 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Item | How it is handled | Status |
 | --- | --- | --- |
 | Admin pages without auth | Every route checked on the server by role; hidden links are not protection | Done 1.1 (admin returns 404 to non-admins) |
-| Changing an ID in the URL (IDOR/BOLA) | Every query is scoped to the user's organisation; PostgreSQL row-level security as a second wall | Done 1.1 (scoped queries, 404); Done 2 (RLS on every SOC table, tested) |
+| Changing an ID in the URL (IDOR/BOLA) | Every query is scoped to the user's organisation; PostgreSQL row-level security as a second wall | Done 1.1 (scoped queries, 404); Done 2 (RLS on every SOC table, tested); Done 4 (Log Lens files: 404 for other organisations and for linked supervisors; RLS on lens_datasets) |
 | API keys visible in the browser (Ctrl+Shift+I / F12) | No secrets in frontend code; all keys stay on the server; source maps off in production | Done 0 (structure), checked every phase |
 | Changing button or element values in DevTools | The server never trusts the client: prices, roles, IDs and states are re-checked server-side | Done 1.1 |
 | Negative or fake payment, reusing a coupon | N/A: CyberSPECTRA has no payments or coupons. Same idea applied to budgets and amounts: server rejects negative or impossible values | Adapted 9 |
 | Changing own role after login (mass assignment) | Strict request schemas: role, organisation and status fields are never accepted from the user | Done 1.1 (unknown fields rejected) |
 | MFA / 2FA | TOTP (RFC 6238, verified against official test vectors) with 8 single-use recovery codes; secrets encrypted at rest; codes cannot be replayed; mandatory for supervisors and admins | Done 1.2 |
-| SQL injection | SQLAlchemy parameterised queries only; no string-built SQL; DuckDB queries parameterised | Done 2 (records search tested with SQL and LIKE wildcards: treated as text); checked every phase |
-| XSS | React escaping, no raw HTML rendering, Content Security Policy, sanitised file names and log content | Done 1.2 (escaping, CSP); logs Planned 4 |
-| Malicious file uploads | Allow-list of types, content sniffing (not just extension), size limits, random stored names, never executed, zip-bomb and row limits, CSV formula-injection protection on export | Done 3 (content sniffing refuses programs, archives, PDFs, Office, images, binary and XML; random names outside the website; DuckDB sandboxed to the folder with no network or extensions and locked settings; hostile column names only ever quoted identifiers; formula-like cells flagged, escaping on export Planned 10) |
+| SQL injection | SQLAlchemy parameterised queries only; no string-built SQL; DuckDB queries parameterised | Done 2 (records search tested with SQL and LIKE wildcards: treated as text); checked every phase; Done 4 (Log Lens filters are structured data checked against the file's own column keys, values bound as parameters; tested with injected column keys and values) |
+| XSS | React escaping, no raw HTML rendering, Content Security Policy, sanitised file names and log content | Done 1.2 (escaping, CSP); Done 4 (log content: terminal escape codes and control characters stripped on ingest, values capped at 2,000 characters, always rendered as text; tested with a script tag in a log) |
+| Malicious file uploads | Allow-list of types, content sniffing (not just extension), size limits, random stored names, never executed, zip-bomb and row limits, CSV formula-injection protection on export | Done 3 (content sniffing refuses programs, archives, PDFs, Office, images, binary and XML; random names outside the website; DuckDB sandboxed to the folder with no network or extensions and locked settings; hostile column names only ever quoted identifiers; formula-like cells flagged, escaping on export Planned 10); Done 4 (Log Lens: same refusals, raw text accepted only as data, hostile field names become labels for generated column keys) |
 | .env leaked from GitHub | .env in .gitignore; gitleaks scans the full history on every push (GitHub Actions) | Done 1.2 |
 | Forged JWT | Adapted: no JWT at all. Random 256-bit session tokens, stored hashed, revocable, in an HttpOnly cookie (not localStorage) | Done 1.1 |
-| Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Done 1.1 (login, sign-up); Done 2 (demo login, sample data, demo rebuild, page size max 100); Done 3 (30 uploads an hour per organisation, 50 MB, 500,000 rows); assistant Planned 11 |
+| Bypassing rate limits, crashing the server | Per-IP and per-account rate limits (login, upload, assistant), request size limits, timeouts | Done 1.1 (login, sign-up); Done 2 (demo login, sample data, demo rebuild, page size max 100); Done 3 (30 uploads an hour per organisation, 50 MB, 500,000 rows); assistant Planned 11; Done 4 (30 Log Lens files an hour, 25 kept, 300 dashboard requests a minute per user) |
 | RLS bypass | RLS enabled and FORCED (applies to the table owner too); the app must connect as a non-superuser (superusers always bypass); CI creates a normal user; tests prove no rows without a scope, no rows of another organisation even when asked by ID, and no writes into another organisation; scope set per transaction so it cannot leak through pooled connections | Done 2 |
 | Predicting a password reset token | 256-bit random token, stored hashed, single use, expires in 15 minutes, older links cancelled, token kept after # so it never reaches logs | Done 1.2 |
 | Brute force, account lockout | Temporary lockout after 5 failures, per-email and per-IP limits, logged in the audit log | Done 1.1 |
@@ -60,7 +60,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Command injection | No shell commands built from user input | Planned all |
 | Hashing vs encryption, salting | Passwords hashed with Argon2id (salted automatically); session tokens SHA-256 hashed | Done 1.1 |
 | Encryption in transit / at rest | TLS in transit; MFA secrets encrypted at rest (Fernet); managed database encryption; pseudonymised analyst names and IPs on ingest | Done 1.2 (MFA secrets); Done 3 (analyst names become keyed pseudonyms, emails and IPv4 addresses removed from notes); TLS Planned 12 |
-| Audit logs | Append-only (database trigger), hash-chained log of logins, sign-ups and admin actions; chain verification page | Done 1.1; Done 3 (upload received, imported, removed); decisions Planned 7 |
+| Audit logs | Append-only (database trigger), hash-chained log of logins, sign-ups and admin actions; chain verification page | Done 1.1; Done 3 (upload received, imported, removed); decisions Planned 7; Done 4 (Log Lens file added and removed) |
 | Log and monitor suspicious activity | Failed logins, lockouts and unknown-email attempts logged and shown to admins | Done 1.1 (basic) |
 | Webhook signature verification | N/A: no incoming webhooks planned | N/A |
 | Default credentials | No default accounts; the first admin is created by a one-time script with a strong password | Done 1.1 |
@@ -76,7 +76,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | --- | --- | --- |
 | autocannon | 100 users at once for 10 seconds, against our own app only | Planned 12 (spot checks earlier) |
 | lighthouse | Slow phone and slow network score for the website | Planned 1 onward |
-| gitleaks | Scan the full Git history for leaked keys or passwords | Planned 1 onward |
+| gitleaks | Scan the full Git history for leaked keys or passwords | Done 1.2 (CI on every push; runs on the Phase 4 demo pack too) |
 
 ## 4. Engineering practices (from the long list)
 
@@ -113,7 +113,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Backups, disaster recovery (database dump and restore drill) | Planned 12 |
 | Monitoring, uptime monitoring, alerting | Planned 12 |
 | Load testing (autocannon, Locust), profiling, performance budgets | Planned 12 |
-| Time zones (store UTC, show IST/local) | Done 0 (UTC in API), Planned all |
+| Time zones (store UTC, show IST/local) | Done 0 (UTC in API); Done 3 (uploaded times without an offset read as UTC); Done 4 (Log Lens stores UTC and shows the viewer's zone or UTC by choice; filters always compare in UTC) |
 | Cost monitoring (stay on free tiers, watch limits) | Planned 12 |
 | Kubernetes, service discovery, saga, distributed transactions, dead letter queues, multi-region, leader election, read replicas, partitioning, gRPC, Terraform, Helm, blue-green and canary releases, chaos engineering | N/A for a single-service student SaaS on Render; discussed in the report as future scale-up |
 | Message queues, pub/sub, event-driven architecture | Adapted: a PostgreSQL-backed job table instead of Kafka or RabbitMQ |
@@ -129,7 +129,7 @@ Phases: 0 Foundation | 1.1 Auth, organisations, roles, workspaces, landing | 1.2
 | Optimistic updates, undo toasts | Done 1.2; Done 3 (toasts pause on hover, show a countdown, swipe away) |
 | Stale-while-revalidate data fetching | Done 1.1 (TanStack Query) |
 | Split JavaScript by page, lazy-load below-the-fold content | Done 1.1 (each page loads its own code) |
-| Virtualise long lists (alerts tables with thousands of rows) | Planned 4, 5 |
+| Virtualise long lists (alerts tables with thousands of rows) | Done 4 (Log Lens rows table renders only the visible rows and loads 200 at a time); evidence explorer Planned 5 |
 | Run independent requests in parallel | Done 2 (page sections fetch independently and in parallel) |
 | Command menu (Ctrl+K), shortcut hints | Done 1.2 (Ctrl+K, Ctrl+B with hints) |
 | View transitions | Done 1.2 (theme change reveal) |
@@ -200,7 +200,15 @@ Two examiners opening the same finding: each finding has a version number; savin
 
 - CSV formula injection when exporting findings to CSV (cells starting with =, +, -, @ are escaped). Planned 10
 - Upload row and column limits plus a memory cap on the file reader, so a hostile log file cannot exhaust memory.
-  Done 3 (500,000 rows, 200 columns, 1 MB per JSON record, DuckDB limited to 512 MB and 2 threads)
+  Done 3 (500,000 rows, 200 columns, 1 MB per JSON record, DuckDB limited to 512 MB and 2 threads); Done 4 (the same
+  limits for Log Lens, 25 files per organisation, each value capped at 2,000 characters)
+- Log Lens is private to the entity: a linked supervisor gets the same 404 as a stranger, because exploration files
+  are not submitted evidence. Only files sent on to Submissions and imported become records. Done 4
+- Insights are fixed, explainable rules over counts (not AI), each naming the numbers behind it. Silence is only
+  reported when every event is counted, and spikes only against a baseline of at least five events. Done 4
+- Dashboard colours follow the value, not its rank, so filtering never repaints a series. Done 4
+- Demo data uses only fictional names and the IP documentation ranges (192.0.2.0/24, 198.51.100.0/24,
+  203.0.113.0/24). Done 4
 - Peer benchmarks shown to entities only as aggregates with a minimum group size, so no single peer can be
   identified. Planned 6
 - The AI assistant answers only from retrieved, permission-filtered documents (no cross-organisation leakage),
