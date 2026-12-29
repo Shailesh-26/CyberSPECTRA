@@ -129,6 +129,14 @@ class AlertPage(BaseModel):
     offset: int
 
 
+class CaseFinding(BaseModel):
+    id: uuid.UUID
+    detector_label: str
+    title: str
+    state: Literal["potential_gap", "submission_incomplete"]
+    priority: int
+
+
 class CaseDetail(BaseModel):
     case: CaseRow
     closure_note: str | None
@@ -136,6 +144,7 @@ class CaseDetail(BaseModel):
     policy: str | None
     events: list[CaseEventOut]
     alerts: list[AlertRow]
+    findings: list[CaseFinding] = []
 
 
 class CoverageSource(BaseModel):
@@ -164,12 +173,19 @@ class CoverageOut(BaseModel):
     assets: list[CoverageAsset]
 
 
+class PortfolioFindings(BaseModel):
+    open_gaps: int
+    held_back: int
+    high: int
+
+
 class PortfolioEntity(BaseModel):
     organisation: OrganisationOut
     linked_at: datetime
     has_data: bool
     indicators: Indicators | None
     last_30_days: list[int]
+    findings: PortfolioFindings | None = None
 
 
 class PortfolioOut(BaseModel):

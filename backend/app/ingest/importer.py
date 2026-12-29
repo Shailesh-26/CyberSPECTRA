@@ -26,6 +26,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.db.scoping import scope_to
 from app.db.session import SessionLocal
+from app.detect.engine import run_detection
 from app.ingest import engine, files
 from app.ingest.mapping import convert_row
 from app.ingest.schema import KIND_LABEL, SCHEMAS, redact
@@ -379,6 +380,7 @@ def run_import(upload_id: uuid.UUID, organisation_id: uuid.UUID, user_id: uuid.U
         progress_db.execute(update(Upload).where(Upload.id == upload_id).values(progress=percent, updated_at=datetime.now(UTC)))
         progress_db.commit()
 
+    imported = False
     try:
         upload = db.get(Upload, upload_id)
         if upload is None or upload.status != "importing":
@@ -400,6 +402,7 @@ def run_import(upload_id: uuid.UUID, organisation_id: uuid.UUID, user_id: uuid.U
                      detail={"upload_id": str(upload_id), "kind": upload.export_kind, "inserted": result["inserted"],
                              "label": KIND_LABEL.get(upload.export_kind, "")})
         db.commit()
+        imported = True
     except Exception as exc:  # noqa: BLE001 - any failure must end as a visible 'failed' state, never a stuck import
         db.rollback()
         message = str(exc) if isinstance(exc, files.Rejected) else "The import stopped because of an unexpected error. Nothing was saved."
@@ -407,6 +410,9 @@ def run_import(upload_id: uuid.UUID, organisation_id: uuid.UUID, user_id: uuid.U
     finally:
         db.close()
         progress_db.close()
+    if imported:
+        # New records: check them against the rules (its own session and transaction).
+        run_detection(organisation_id, "import", user_id)
 
 
 def _fail(db: Session, upload_id: uuid.UUID, message: str, result: dict | None) -> None:

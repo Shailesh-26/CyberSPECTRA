@@ -21,7 +21,10 @@ from app.db.scoping import scope_to
 from app.core.security import hash_password, password_problem
 from app.models.accounts import Membership, Organisation, User
 from app.models.audit import AuditEvent
-from app.models.soc import Dataset, SeedScenario
+from app.models.soc import Dataset, DetectionRun, SeedScenario
+from app.api.schemas_findings import ScoreOut, ScorecardOut
+from app.detect.engine import DETECTOR_LABEL
+from app.detect.scoring import score as score_detectors
 from app.seed.loader import seed_demo
 from app.models.enums import OrgKind, Role
 from app.services import audit
@@ -147,3 +150,40 @@ def demo_reset(body: DemoResetIn, request: Request, db: DB, admin: PlatformAdmin
                  detail={"seed": body.seed, "days": body.days})
     db.commit()
     return _demo_info(db)
+
+
+SCORE_NOTES = {
+    "missed_escalation": "Closed cases that a rule required to be escalated, with no escalation on record.",
+    "late_triage": "Triage later than the strictest rule that applies, or still waiting past it.",
+    "bulk_closure": "Planted closure sweeps. A sweep smaller than the burst standard is not a burst; its cases are "
+                    "found as closed without triage instead.",
+    "note_reuse": "Analysts who paste one note into most of their closures.",
+    "export_missing": "Monthly exports that never arrived or could not be read.",
+    "late_escalation": "Nothing of this kind is planted, so any flag here would be a false alarm.",
+    "closed_without_triage": "Nothing of its own is planted; flags count as correct when they land on a planted "
+                             "closure sweep.",
+    "closure_sweep_any": "Planted closure sweeps found by the burst check or the closed-without-triage check: the "
+                         "weakness (cases closed without being looked at) is found either way.",
+}
+
+
+@router.get("/demo/scorecard", response_model=ScorecardOut,
+            summary="Precision and recall of every detector against the demo answer key")
+def demo_scorecard(db: DB, _: PlatformAdmin) -> ScorecardOut:
+    """Aggregate counts only: the admin still sees no organisation's records or findings."""
+    demo_orgs = list(db.scalars(select(Organisation.id).where(Organisation.is_demo.is_(True),
+                                                              Organisation.kind == OrgKind.ENTITY)))
+    scope_to(db, demo_orgs)
+    checked = db.scalar(select(func.max(DetectionRun.finished_at)).where(
+        DetectionRun.organisation_id.in_(demo_orgs or [None]), DetectionRun.status == "done"))
+    if not demo_orgs or checked is None:
+        return ScorecardOut(ready=False, organisations=len(demo_orgs), target=0.85, scores=[], checked_at=None)
+    scores = score_detectors(db, demo_orgs)
+    return ScorecardOut(
+        ready=True, organisations=len(demo_orgs), target=0.85, checked_at=checked,
+        scores=[ScoreOut(detector=s.detector, label=DETECTOR_LABEL[s.detector], planted=s.planted, flagged=s.flagged,
+                         true_positive=s.true_positive, held_back=s.held_back,
+                         precision=None if s.precision is None else round(s.precision, 3),
+                         recall=None if s.recall is None else round(s.recall, 3), note=SCORE_NOTES[s.detector])
+                for s in scores],
+    )

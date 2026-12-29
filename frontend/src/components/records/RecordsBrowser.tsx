@@ -2,6 +2,8 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, FilterX, LoaderCircle, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
+
+import { useDebounced } from "../../lib/useDebounced";
 import { useSearchParams } from "react-router";
 
 import { api, type AlertRow, type CaseRow } from "../../lib/api";
@@ -24,14 +26,6 @@ export function SeverityTag({ value }: { value: number }) {
   );
 }
 
-function useDebounced<T>(value: T, ms = 300) {
-  const [v, setV] = useState(value);
-  useEffect(() => {
-    const t = setTimeout(() => setV(value), ms);
-    return () => clearTimeout(t);
-  }, [value, ms]);
-  return v;
-}
 
 function RowsSkeleton({ cols }: { cols: number }) {
   return (
@@ -47,7 +41,7 @@ function RowsSkeleton({ cols }: { cols: number }) {
   );
 }
 
-function Pager({ total, offset, onChange, fetching }: { total: number; offset: number; onChange: (o: number) => void; fetching: boolean }) {
+export function Pager({ total, offset, onChange, fetching }: { total: number; offset: number; onChange: (o: number) => void; fetching: boolean }) {
   const page = Math.floor(offset / PAGE) + 1;
   const pages = Math.max(1, Math.ceil(total / PAGE));
   return (
@@ -67,7 +61,7 @@ function Pager({ total, offset, onChange, fetching }: { total: number; offset: n
   );
 }
 
-function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+export function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   return (
     <label className="field-shell group relative flex h-10 min-w-[220px] flex-1 items-center rounded-[11px] border border-line bg-surface">
       <Search size={16} className="pointer-events-none absolute left-3 text-faint group-focus-within:text-accent" aria-hidden />

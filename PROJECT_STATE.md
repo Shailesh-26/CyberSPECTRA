@@ -1,6 +1,6 @@
 # PROJECT_STATE - CyberSPECTRA
 
-Last updated: 2026-12-10, Phase 4 (v0.5.0) delivered (status: AWAITING OWNER TEST). Phase 3 confirmed by owner 2026-12-10 (PR #8, to be merged by the owner).
+Last updated: 2026-12-17. Phase 5 (v0.6.0) delivered (status: AWAITING OWNER TEST). Phase 4 (v0.5.0) confirmed by owner 2026-12-15; on GitHub it is still only on the phase-4 branch (owner to merge and tag v0.5.0 before Phase 5).
 
 Working agreement: phase by phase; each phase ships as a zip with a test checklist and Git commands; nothing new is built until the owner says the current phase passed. Planning items (workflow, modules, roles, colour scheme) are agreed before Phase 1.
 
@@ -8,7 +8,7 @@ Working agreement: phase by phase; each phase ships as a zip with a test checkli
 - Name: CyberSPECTRA = Cyber + SPECTRA (Supervisory Platform for Evidence-based Cyber Threat and Risk Analytics)
 - Title: AI-Integrated SOC Supervisory Analytics and Cyber Risk Optimization System
 - Sources: SIH 2026 problem statements 26157 (SAT-SA, NCIIPC) and 26105 (cyber risk quantification, AICTE)
-- Team: Sri Shaileswara Rao Sulakay (lead, builds the code), Rachana Reddy Kancharla, Kavya Buri
+- Team: Sri Shaileswara Rao Sulakay , Rachana Reddy Kancharla, Kavya Buri
 - Guide: Dr. Jhum Swain, Assistant Professor
 - Timeline: December 2026 to end of March 2027 (review dates tentative); paper target late March / April
 
@@ -209,6 +209,13 @@ Design direction (owner's request, prototypes shown 2026-12-04, awaiting verdict
   what to look for); the same guide as a Claude doc: https://claude.ai/artifact/5WiohuAzprBArMF5iznB1e
 - frontend/src/App.tsx removed by the owner in Phase 3 (git rm)
 
+## Seminar (Dec 2026)
+- Abstract seminar deck (16 slides, owner's final copy), Word document and speaking scripts done 2026-12-15
+- Deck checked against SIH26157 and SIH26105: core matches. Points to answer verbally (in the scripts' question bank):
+  offline/air-gapped vs Render demo; raw logs only in Log Lens; periodic vs continuous risk; framework mapping to add
+  NIST CSF, CIS, RBI CSF, SEBI CSCRF in Phase 10; validation against manual review; sample prioritisation in Phase 7
+- Literature survey: 15 papers, 4 IEEE (Access, TIFS, S&P, Cyber Security conf.)
+
 ## Phase 4 implementation notes
 - Log Lens (backend app/lens/, routes app/api/routes/lens.py, migration 0005 table lens_datasets with RLS FORCE):
   - Accepts everything Submissions does plus raw text logs: Apache/Nginx access, RFC 5424 and BSD syslog (priority
@@ -245,6 +252,56 @@ Design direction (owner's request, prototypes shown 2026-12-04, awaiting verdict
   workflow action words ("Investigation started", "Note added")
 - Not changed: .gitleaks.toml (the builder may not edit the secret-scan allowlist); CI scans the demo pack on the PR
 
+## Phase 5 implementation notes
+- Owner asked (2026-12-17): start Phase 5, every feature apt, new ideas welcome, no rush
+- Detection engine (app/detect/engine.py, ENGINE_VERSION 5.0), rule-based and deterministic. Checks: missed_escalation
+  (closed, a rule requires escalation, none in the case row or event log), late_escalation (measured from triage
+  start), late_triage (strictest applicable limit; also open cases still waiting past it, measured to the newest
+  record, not the wall clock), closed_without_triage, bulk_closure (sliding window per closing analyst, default 8 in
+  10 minutes; swept cases are reported inside the burst, not again one by one), note_reuse (normalised notes; share
+  judged on closures whose closer is certain; default more than 50% from 20 closures), export_missing
+- Three outcomes: potential_gap; submission_incomplete (the case-events export for any month the case spans is
+  missing or unreadable, or the closer is only the assignee in such a month: held back with the reason);
+  no evidence expected (a rule-by-month cell with nothing to check). Closer = the closing event's analyst, else the
+  assignee (uncertain when that month's event log is missing)
+- Priority 0-100 = 70% impact (0.5 x severity weight + 0.5 x severity x criticality weights) + 30% urgency (0.5 at the
+  limit to 1.0 at 4x; a missing step counts as 4x). High 75+, medium 50-74. Explained on every finding
+- Storage (migration 0006): findings (fingerprint = sha256(detector|subject kind|subject id), unique per organisation;
+  status open/withdrawn; facts JSON; evidence_hash so unchanged evidence is not rewritten), finding_evidence (snapshot
+  of each record: subject case, events, alerts, the rule, the expected missing step), detection_runs (trigger, status,
+  as_of, summary with counts and the rule-by-month matrix), policy_changes, workflow_standards. RLS forced on all.
+  escalation_policies gains requires_escalation, is_active, origin, version, updated_at/by; dataset_id nullable
+  (an edited rule detaches from its dataset). pg_trgm added for typo-tolerant search (optional)
+- Runs: after import (same background task, after commit), upload removal, sample data, dataset deletion, rule change,
+  demo seeding (in the same transaction), or on request (entity admin, data steward, lead examiner, examiner;
+  12 per hour; 409 while running). Advisory lock per organisation. Stale running runs (15 min) show as failed
+- Policy register (app/detect/policies.py, routes/policies.py): CyberSPECTRA baseline B-1 (high+ on high-criticality
+  assets: triage 30 min, escalate within 60 min of triage) and B-2 (critical: triage 15 min). No stored rules =
+  baseline. Entity admin only: adopt baseline, add (max 20), change, stop checking, check again, workflow standards;
+  version check (409 with current values), audit log + policy_changes with weaker_than_baseline. weaker_than_baseline()
+  compares every severity x criticality cell with the baseline and writes plain sentences
+- Simulator: the escalation limit now comes from the rule that requires escalation (was the triage rule's 120 min,
+  which produced escalations up to 96 min after triage); the critical-triage rule no longer requires escalation.
+  Random sequence unchanged. frontend/public/samples were generated earlier and keep escalations up to 96 min, so
+  importing them shows late escalations (kept on purpose as a demonstration)
+- API: /organisations/{id}/findings (filters detector, state, band, period, q, status, sort; paged), /findings/summary,
+  /findings/{id}, /findings/export.csv (formula-safe, BOM, 20/hour), /detection/run, /supervision/summary,
+  /supervision/findings, /policies (+ adopt-baseline, create, update, deactivate, reactivate), /workflow-standards,
+  /admin/demo/scorecard (aggregates only). Case detail lists its findings; portfolio carries finding counts
+- Scoring (app/detect/scoring.py, scripts/evaluate_detectors.py): precision and recall per detector against
+  seed_scenarios; held-back targets excluded from both. 15 simulated organisations (docs/evaluation/phase-5.md):
+  every scored detector precision 1.000 and recall 1.000, except bulk_closure recall 0.754 (planted sweeps smaller
+  than the standard, all found as closed without triage or held back; closure_sweep_any recall 1.000). Caveat: the
+  simulator and the checks share definitions; comparison with examiners is phase 12
+- Frontend: Findings page (tiles, check chips, list, filters in the URL, CSV, rule-by-month grid with the three
+  outcomes, run status with polling), finding page (rule vs records, case timeline with the expected step, burst
+  strip, reused-note share, rule checked, priority explanation, sources, fingerprint), Rules page (register, dialog,
+  workflow standards, history, weaker warning), Evidence explorer (entity cards, cross-entity queue), supervisor
+  entity tabs Findings and Rules, overview Findings panel, portfolio High-priority findings column (default sort),
+  case drawer lists its findings, admin scorecard. Helpers moved to lib/findings.ts, lib/useDebounced.ts
+- Docs: docs/testing/phase-5.md (53 tests), docs/evaluation/phase-5.md, USER_GUIDE.md updated (checks, outcomes,
+  priority, new demo script), README, CONSTRAINTS.md
+
 ## Phase plan
 | Phase | Version | Scope | Status |
 | --- | --- | --- | --- |
@@ -253,8 +310,8 @@ Design direction (owner's request, prototypes shown 2026-12-04, awaiting verdict
 | 1.2 | v0.2.1 | MFA, password reset, invitations, supervisor link codes, device list, CSP, CI (tests, gitleaks, audits), UI makeover | Done (owner confirmed 2026-12-04) |
 | 2 | v0.3.0 | SOC records schema, RLS, seed simulator with answer key, demo workspace, dashboards, records browser, coverage view, UI/UX overhaul, branch workflow | Done (owner confirmed 2026-12-08) |
 | 3 | v0.4.0 | Universal upload (detection, quality report, mapping, preview, background import), idle timeout, logout makeover, clickable tiles | Done (owner confirmed 2026-12-10) |
-| 4 | v0.5.0 | Log Lens auto dashboards, demo dataset pack, clickable coverage tiles | Delivered, awaiting owner test |
-| 5 | v0.6 | Execution-gap detectors and evidence explorer | Planned |
+| 4 | v0.5.0 | Log Lens auto dashboards, demo dataset pack, clickable coverage tiles | Done (owner confirmed 2026-12-15) |
+| 5 | v0.6.0 | Detectors with evidence, three missing-evidence outcomes, policy register, evidence explorer, scorecard | Delivered, awaiting owner test |
 | 6 | v0.7 | Negative space, peer benchmarking, anomaly ML | Planned |
 | 7 | v0.8 | Human review, audit trail, entity risk ranking | Planned |
 | 8 | v0.9 | Risk engine: assets, FAIR Monte Carlo, evidence to rupees | Planned |
@@ -290,7 +347,7 @@ CyberSPECTRA/
       services/access.py, services/records.py, api/routes/records.py, api/routes/demo.py
       ingest/                 upload pipeline (files, engine, schema, mapping, importer); api/routes/uploads.py
     storage/uploads/          uploaded files (ignored by Git)
-    tests/                    142 tests (health, auth, access, mfa, passwords and sessions, invitations, records, uploads)
+    tests/                    160 tests (health, auth, access, mfa, passwords and sessions, invitations, records, uploads)
     requirements.txt, requirements-dev.txt, .env.example, pytest.ini
   frontend/
     src/
@@ -351,4 +408,10 @@ CyberSPECTRA/
 | 4 | Builder: migration 0005 upgrade, downgrade, upgrade | Pass |
 | 4 | Builder: Postman Phase 4 folder via Newman, 14 requests, 17 assertions | Pass |
 | 4 | Builder: browser end-to-end (demo CISO files, insights, zoom into silence, value filter, drag zoom, search, row and column dialogs, dark mode, coverage tiles, phone width), no console errors | Pass |
-| 4 | Owner: docs/testing/phase-4.md (46 tests + merge steps) | Pending |
+| 4 | Owner: docs/testing/phase-4.md (46 tests + merge steps) | Pass (owner confirmed 2026-12-15) |
+| 5 | Builder: pytest 160 tests (each rule at its limit, evidence and expected step, sliding-window bursts across bucket edges, note share threshold and normalisation, held back until the export arrives then reported, no evidence expected, idempotent reruns and withdrawals, weaker-than-baseline, answer-key score, access for members, supervisors, admins, roles, CSV formula safety, rule register versioning and validation, import triggers the checks, typo search) | Pass |
+| 5 | Builder: migration 0006 upgrade, downgrade, upgrade | Pass |
+| 5 | Builder: detector evaluation, 15 simulated organisations | Pass (see docs/evaluation/phase-5.md) |
+| 5 | Builder: Postman Phase 5 folder via Newman, 29 requests, 45 assertions; whole collection 0 failures | Pass |
+| 5 | Builder: browser walk-through (demo entity and supervisor: overview, findings, grid, every finding type, held back, case drawer, rules, explorer, entity tabs), light and dark, 390 px, no console errors | Pass |
+| 5 | Owner: docs/testing/phase-5.md (53 tests + merge steps) | Pending |

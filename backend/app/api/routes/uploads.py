@@ -16,6 +16,7 @@ from app.api.deps import DB, CurrentUser
 from app.api.schemas import StrictModel
 from app.core.config import get_settings
 from app.core.rate_limit import client_ip, enforce
+from app.detect.engine import run_detection
 from app.ingest import engine, files
 from app.ingest.importer import run_import
 from app.ingest.mapping import check_mapping, convert_row, guess_kind, suggest
@@ -250,7 +251,8 @@ def start_import(organisation_id: uuid.UUID, upload_id: uuid.UUID, body: ImportI
 
 @router.delete("/organisations/{organisation_id}/uploads/{upload_id}", status_code=status.HTTP_204_NO_CONTENT,
                summary="Remove an upload and every record it imported")
-def remove_upload(organisation_id: uuid.UUID, upload_id: uuid.UUID, request: Request, user: CurrentUser, db: DB) -> None:
+def remove_upload(organisation_id: uuid.UUID, upload_id: uuid.UUID, request: Request, user: CurrentUser, db: DB,
+                  background: BackgroundTasks) -> None:
     _uploader(db, user, organisation_id)
     upload = _get(db, organisation_id, upload_id, lock=True)
     if upload.status == "importing":
@@ -262,3 +264,5 @@ def remove_upload(organisation_id: uuid.UUID, upload_id: uuid.UUID, request: Req
     audit.record(db, "records.upload_removed", actor_user_id=user.id, organisation_id=organisation_id,
                  ip=client_ip(request), detail={"upload_id": str(upload_id), "name": upload.original_name})
     db.commit()
+    if upload.dataset_id:
+        background.add_task(run_detection, organisation_id, "removal", user.id)

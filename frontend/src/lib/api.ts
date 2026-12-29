@@ -203,6 +203,7 @@ export type CaseDetail = {
   policy: string | null;
   events: { occurred_at: string; action: string; analyst: string | null; detail: string | null }[];
   alerts: AlertRow[];
+  findings: { id: string; detector_label: string; title: string; state: FindingState; priority: number }[];
 };
 
 export type CoverageSource = {
@@ -231,7 +232,10 @@ export type Coverage = {
 
 export type Portfolio = {
   supervisor: Organisation;
-  entities: { organisation: Organisation; linked_at: string; has_data: boolean; indicators: Indicators | null; last_30_days: number[] }[];
+  entities: {
+    organisation: Organisation; linked_at: string; has_data: boolean; indicators: Indicators | null; last_30_days: number[];
+    findings: { open_gaps: number; held_back: number; high: number } | null;
+  }[];
 };
 
 export type DemoInfo = {
@@ -256,7 +260,7 @@ export type CaseQuery = {
 
 export type AlertQuery = { limit?: number; offset?: number; severity?: number[]; tactic?: string; in_case?: string; q?: string };
 
-function query(params: Record<string, string | number | number[] | undefined>): string {
+function query(params: Record<string, string | number | (string | number)[] | undefined>): string {
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value === undefined || value === "") continue;
@@ -333,11 +337,191 @@ export type Preview = {
   problems: string[];
 };
 
+/* ------------------------------------------------------------------ Findings (phase 5) */
+
+export type Detector = "missed_escalation" | "late_escalation" | "late_triage" | "closed_without_triage" | "bulk_closure"
+  | "note_reuse" | "export_missing";
+export type FindingState = "potential_gap" | "submission_incomplete";
+export type Band = "high" | "medium" | "low";
+
+export type DetectionRun = {
+  id: string;
+  status: "running" | "done" | "failed";
+  trigger: string;
+  started_at: string;
+  finished_at: string | null;
+  as_of: string | null;
+  engine_version: string;
+  error: string | null;
+};
+
+export type FindingRow = {
+  id: string;
+  detector: Detector;
+  detector_label: string;
+  state: FindingState;
+  status: "open" | "withdrawn";
+  priority: number;
+  band: Band;
+  title: string;
+  summary: string;
+  period: string | null;
+  subject_kind: "case" | "analyst" | "submission";
+  subject_label: string;
+  case_id: string | null;
+  severity: number | null;
+  criticality: number | null;
+  first_seen_at: string;
+  last_seen_at: string;
+  withdrawn_at: string | null;
+  organisation: Organisation | null;
+};
+
+export type Evidence = {
+  position: number;
+  role: "subject" | "supporting" | "expected";
+  record_kind: "case" | "alert" | "case_event" | "submission" | "policy" | "expected";
+  record_id: string | null;
+  label: string;
+  snapshot: Record<string, unknown>;
+  still_present: boolean | null;
+};
+
+export type FindingFacts = {
+  required?: string;
+  recorded?: string;
+  limit_minutes?: number;
+  actual_minutes?: number;
+  open?: boolean;
+  held_back?: { month: string; status: "missing" | "failed_parse" } | null;
+  priority?: { severity: number | null; criticality: number | null; overrun: number; impact: number; urgency: number };
+  count?: number;
+  span_minutes?: number;
+  untriaged?: number;
+  dispositions?: Record<string, number>;
+  same_note?: number;
+  analyst?: string;
+  closures?: string[] | number;
+  note?: string;
+  share?: number;
+  export_kind?: string;
+  status?: string;
+  blocks?: string;
+  [key: string]: unknown;
+};
+
+export type FindingDetail = {
+  finding: FindingRow;
+  facts: FindingFacts;
+  evidence: Evidence[];
+  fingerprint: string;
+  first_run: DetectionRun | null;
+  last_run: DetectionRun | null;
+  relation: "member" | "supervisor";
+};
+
+export type MatrixCell = { checked?: number; clear?: number; gaps?: number; held?: number; unknown?: number; status?: string };
+export type MatrixRow = { key: string; label: string; kind: "escalation" | "triage" | "workflow" | "export"; detail: string; cells: Record<string, MatrixCell> };
+
+export type FindingsSummary = {
+  organisation: Organisation;
+  relation: "member" | "supervisor";
+  last_run: DetectionRun | null;
+  last_finished: DetectionRun | null;
+  by_detector: Record<Detector, { potential_gap: number; submission_incomplete: number }>;
+  bands: Record<Band, number>;
+  open_gaps: number;
+  held_back: number;
+  withdrawn: number;
+  months: string[];
+  matrix: MatrixRow[];
+  checked: { cases?: number; closed?: number; unknown_asset?: number };
+  rules_source: "own" | "baseline";
+  weaker: string[];
+  can_run: boolean;
+};
+
+export type FindingQuery = {
+  limit?: number; offset?: number; detector?: string[]; state?: string; band?: string; period?: string; q?: string;
+  status?: string; sort?: string; entity?: string;
+};
+
+export type SupervisionSummary = {
+  supervisor: Organisation;
+  entities: { organisation: Organisation; open_gaps: number; held_back: number; high: number; by_detector: Record<string, number>;
+    last_run: DetectionRun | null; weaker: boolean }[];
+};
+
+export type Rule = {
+  id: string | null;
+  key: string;
+  name: string;
+  reference: string | null;
+  min_severity: number;
+  min_criticality: number;
+  triage_within_minutes: number;
+  requires_escalation: boolean;
+  escalate_within_minutes: number | null;
+  origin: "records" | "baseline" | "custom";
+  is_active: boolean;
+  version: number;
+  scope: string;
+  updated_at: string | null;
+  updated_by: string | null;
+};
+export type RuleInput = Pick<Rule, "name" | "reference" | "min_severity" | "min_criticality" | "triage_within_minutes" | "requires_escalation" | "escalate_within_minutes">;
+
+export type WorkflowStandards = {
+  require_triage_before_close: boolean;
+  bulk_max_closures: number;
+  bulk_window_minutes: number;
+  note_reuse_max_share: number;
+  note_reuse_min_closures: number;
+  version: number;
+  stored: boolean;
+};
+
+export type PolicyChange = {
+  id: number;
+  changed_at: string;
+  changed_by: string | null;
+  subject: "rule" | "workflow";
+  action: string;
+  before: Record<string, unknown> | null;
+  after: Record<string, unknown> | null;
+  weaker_than_baseline: boolean;
+};
+
+export type Policies = {
+  organisation: Organisation;
+  relation: "member" | "supervisor";
+  source: "own" | "baseline";
+  rules: Rule[];
+  baseline: Rule[];
+  workflow: WorkflowStandards;
+  baseline_workflow: WorkflowStandards;
+  weaker: string[];
+  history: PolicyChange[];
+  can_edit: boolean;
+  max_rules: number;
+};
+
+export type Scorecard = {
+  ready: boolean;
+  organisations: number;
+  target: number;
+  checked_at: string | null;
+  scores: { detector: string; label: string; planted: number; flagged: number; true_positive: number; held_back: number;
+    precision: number | null; recall: number | null; note: string }[];
+};
+
+
 export class ApiError extends Error {
   constructor(
     message: string,
     public readonly status?: number,
     public readonly fields: Record<string, string> = {},
+    public readonly body: unknown = undefined,
   ) {
     super(message);
     this.name = "ApiError";
@@ -383,8 +567,9 @@ async function request<T>(method: string, path: string, body?: unknown, timeoutM
     if (!response.ok) {
       const fields: Record<string, string> = {};
       for (const error of data?.errors ?? []) fields[error.field] = error.message;
-      const message = typeof data?.detail === "string" ? data.detail : `The server answered with status ${response.status}.`;
-      throw new ApiError(message, response.status, fields);
+      const message = typeof data?.detail === "string" ? data.detail
+        : typeof data?.detail?.message === "string" ? data.detail.message : `The server answered with status ${response.status}.`;
+      throw new ApiError(message, response.status, fields, data?.detail);
     }
     return data as T;
   } catch (error) {
@@ -570,6 +755,28 @@ export const api = {
       request<void>("DELETE", `/api/v1/organisations/${orgId}/datasets/${datasetId}`),
     portfolio: (orgId: string) => request<Portfolio>("GET", `/api/v1/organisations/${orgId}/portfolio`),
   },
+  findings: {
+    summary: (orgId: string) => request<FindingsSummary>("GET", `/api/v1/organisations/${orgId}/findings/summary`),
+    list: (orgId: string, q: FindingQuery) => request<Page<FindingRow>>("GET", `/api/v1/organisations/${orgId}/findings${query(q)}`),
+    get: (orgId: string, id: string) => request<FindingDetail>("GET", `/api/v1/organisations/${orgId}/findings/${id}`),
+    exportUrl: (orgId: string, q: FindingQuery) =>
+      `${API_BASE}/api/v1/organisations/${orgId}/findings/export.csv${query({ ...q, limit: undefined, offset: undefined, sort: undefined })}`,
+    run: (orgId: string) => request<{ detail: string }>("POST", `/api/v1/organisations/${orgId}/detection/run`),
+    supervision: (supId: string) => request<SupervisionSummary>("GET", `/api/v1/organisations/${supId}/supervision/summary`),
+    queue: (supId: string, q: FindingQuery) =>
+      request<Page<FindingRow>>("GET", `/api/v1/organisations/${supId}/supervision/findings${query(q)}`),
+  },
+  policies: {
+    get: (orgId: string) => request<Policies>("GET", `/api/v1/organisations/${orgId}/policies`),
+    adoptBaseline: (orgId: string) => request<Policies>("POST", `/api/v1/organisations/${orgId}/policies/adopt-baseline`),
+    create: (orgId: string, rule: RuleInput) => request<Rule>("POST", `/api/v1/organisations/${orgId}/policies`, rule),
+    update: (orgId: string, id: string, rule: RuleInput, version: number) =>
+      request<Rule>("PUT", `/api/v1/organisations/${orgId}/policies/${id}`, { ...rule, version }),
+    setActive: (orgId: string, id: string, active: boolean, version: number) =>
+      request<Rule>("POST", `/api/v1/organisations/${orgId}/policies/${id}/${active ? "reactivate" : "deactivate"}`, { version }),
+    workflow: (orgId: string, values: Omit<WorkflowStandards, "stored">) =>
+      request<WorkflowStandards>("PUT", `/api/v1/organisations/${orgId}/workflow-standards`, values),
+  },
   admin: {
     demo: () => request<DemoInfo>("GET", "/api/v1/admin/demo"),
     resetDemo: (seed: number, days: number) => request<DemoInfo>("POST", "/api/v1/admin/demo/reset", { seed, days }, 120000),
@@ -582,6 +789,7 @@ export const api = {
       lead_password: string;
     }) => request<Organisation>("POST", "/api/v1/admin/supervisors", input),
     audit: () => request<AuditEvent[]>("GET", "/api/v1/admin/audit?limit=20"),
+    scorecard: () => request<Scorecard>("GET", "/api/v1/admin/demo/scorecard"),
     verifyAudit: () =>
       request<{ ok: boolean; checked: number; first_broken_id: number | null }>("GET", "/api/v1/admin/audit/verify"),
   },

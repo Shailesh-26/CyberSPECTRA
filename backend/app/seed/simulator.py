@@ -305,12 +305,12 @@ class Simulator:
                 **self.base(), "id": self.uid(),
                 "name": "High and critical cases on high-criticality assets go to tier 2",
                 "min_severity": 3, "min_criticality": 3, "escalate_within_minutes": 60, "triage_within_minutes": 30,
-                "reference": "SOC runbook RB-2, section 4.1",
+                "reference": "SOC runbook RB-2, section 4.1", "requires_escalation": True, "origin": "records",
             }),
             self.out.add("escalation_policies", {
                 **self.base(), "id": self.uid(), "name": "Critical cases are triaged within 15 minutes",
-                "min_severity": 4, "min_criticality": 1, "escalate_within_minutes": 120, "triage_within_minutes": 15,
-                "reference": "SOC runbook RB-2, section 3.2",
+                "min_severity": 4, "min_criticality": 1, "escalate_within_minutes": None, "triage_within_minutes": 15,
+                "reference": "SOC runbook RB-2, section 3.2", "requires_escalation": False, "origin": "records",
             }),
         ]
         # The weak profile has one analyst who pastes the same note into most closures.
@@ -326,6 +326,12 @@ class Simulator:
     def _policy_for(self, severity: int, criticality: int) -> dict | None:
         applicable = [p for p in self.policies if severity >= p["min_severity"] and criticality >= p["min_criticality"]]
         return min(applicable, key=lambda p: p["triage_within_minutes"]) if applicable else None
+
+    def _escalation_rule_for(self, severity: int, criticality: int) -> dict | None:
+        """The rule that requires escalation for this case, with the shortest escalation limit."""
+        applicable = [p for p in self.policies if p["requires_escalation"]
+                      and severity >= p["min_severity"] and criticality >= p["min_criticality"]]
+        return min(applicable, key=lambda p: p["escalate_within_minutes"]) if applicable else None
 
     def _event(self, case: dict, when: datetime, action: str, analyst: dict | None, detail: str | None = None) -> None:
         self.out.add("case_events", {**self.base(), "case_id": case["id"], "occurred_at": when, "action": action,
@@ -429,15 +435,16 @@ class Simulator:
         case["triaged_at"] = triaged
         self._event(case, triaged, "triage_started", analyst)
 
-        must_escalate = bool(policy and sev >= 3 and asset["criticality"] >= 3)
+        rule = self._escalation_rule_for(sev, asset["criticality"])
+        must_escalate = rule is not None
         skip_escalation = must_escalate and r.random() < self.rates["missed_escalation"]
         current = triaged
         tier2 = None
         if must_escalate and not skip_escalation:
-            current = triaged + timedelta(minutes=r.uniform(4, policy["escalate_within_minutes"] * 0.8))
+            current = triaged + timedelta(minutes=r.uniform(4, rule["escalate_within_minutes"] * 0.8))
             tier2 = self._shift_analyst(current, 2)
             case["escalated_at"] = current
-            self._event(case, current, "escalated", analyst, f"Escalated to tier 2 ({tier2['handle']}) per {policy['reference']}")
+            self._event(case, current, "escalated", analyst, f"Escalated to tier 2 ({tier2['handle']}) per {rule['reference']}")
         elif sev == 2 and r.random() < 0.05:
             current = triaged + timedelta(minutes=r.uniform(10, 90))
             tier2 = self._shift_analyst(current, 2)
@@ -480,7 +487,7 @@ class Simulator:
             self.scenario("mis_disposition", "cases", case["id"], case=case["external_id"],
                           tactics=sorted(case["_tactics"]), asset_criticality=asset["criticality"])
         if skip_escalation:
-            self.scenario("missed_escalation", "cases", case["id"], case=case["external_id"], policy=policy["name"])
+            self.scenario("missed_escalation", "cases", case["id"], case=case["external_id"], policy=rule["name"])
         case.update(status="closed", disposition=disposition, closed_at=closed, closure_note=note)
         self._event(case, closed, "closed", closer, f"Closed as {disposition.replace('_', ' ')}.")
 

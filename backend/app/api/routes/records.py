@@ -10,7 +10,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Query, Request, Response, status
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request, Response, status
 from sqlalchemy import and_, delete, func, or_, select, text
 from sqlalchemy.orm import aliased
 
@@ -20,6 +20,7 @@ from app.api.schemas_records import (
     AlertPage,
     AlertRow,
     CaseDetail,
+    CaseFinding,
     CaseEventOut,
     CasePage,
     CaseRow,
@@ -27,16 +28,18 @@ from app.api.schemas_records import (
     DatasetOut,
     OverviewOut,
     PortfolioEntity,
+    PortfolioFindings,
     PortfolioOut,
     SampleDataIn,
     SubmissionOut,
 )
 from app.core.rate_limit import client_ip, enforce
+from app.detect.engine import DETECTOR_LABEL, run_detection
 from app.models.accounts import SupervisionLink
 from app.models.enums import OrgKind, Provenance, Role
-from app.models.soc import Alert, Analyst, Asset, Case, CaseEvent, Dataset, EscalationPolicy
+from app.models.soc import Alert, Analyst, Asset, Case, CaseEvent, Dataset, EscalationPolicy, Finding, FindingEvidence
 from app.seed.loader import generate_dataset
-from app.services import audit, records
+from app.services import audit, records, search
 from app.services.access import require_org, require_supervisor
 
 router = APIRouter(prefix="/organisations", tags=["records"])
@@ -55,14 +58,6 @@ def _org_out(org) -> OrganisationOut:
 def _datasets(db, org_id: uuid.UUID) -> list[DatasetOut]:
     rows = db.scalars(select(Dataset).where(Dataset.organisation_id == org_id).order_by(Dataset.created_at))
     return [DatasetOut.model_validate(d, from_attributes=True) for d in rows]
-
-
-def _search(term: str | None) -> str | None:
-    if not term or not term.strip():
-        return None
-    # Escape LIKE wildcards so a search for "%" means a literal percent sign.
-    cleaned = term.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-    return f"%{cleaned}%"
 
 
 # ---------------------------------------------------------------- overview
@@ -151,8 +146,8 @@ def list_cases(
         conditions.append(Case.disposition == disposition)
     if escalated is not None:
         conditions.append(Case.escalated_at.is_not(None) if escalated else Case.escalated_at.is_(None))
-    if pattern := _search(q):
-        conditions.append(or_(Case.external_id.ilike(pattern, escape="\\"), Case.title.ilike(pattern, escape="\\")))
+    if (match := search.matches(db, q, Case.external_id, Case.title, fuzzy=(Case.title,))) is not None:
+        conditions.append(match)
     total = db.scalar(select(func.count()).select_from(Case).where(and_(*conditions)))
     rows = db.execute(
         _case_query(organisation_id).where(and_(*conditions)).order_by(CASE_SORT[sort], Case.id).limit(limit).offset(offset)
@@ -203,12 +198,21 @@ def get_case(organisation_id: uuid.UUID, case_id: uuid.UUID, user: CurrentUser, 
             select(EscalationPolicy.name)
             .where(
                 EscalationPolicy.organisation_id == organisation_id,
+                EscalationPolicy.is_active.is_(True),
                 EscalationPolicy.min_severity <= case.severity,
                 EscalationPolicy.min_criticality <= criticality,
             )
             .order_by(EscalationPolicy.triage_within_minutes)
             .limit(1)
         )
+    # Open findings this case belongs to (as the subject, or inside a group such as a closure burst).
+    findings = db.execute(
+        select(Finding.id, Finding.detector, Finding.title, Finding.state, Finding.priority)
+        .join(FindingEvidence, FindingEvidence.finding_id == Finding.id)
+        .where(FindingEvidence.organisation_id == organisation_id, FindingEvidence.record_kind == "case",
+               FindingEvidence.record_id == str(case.id), Finding.status == "open")
+        .distinct().order_by(Finding.priority.desc())
+    ).all()
     return CaseDetail(
         case=_case_row(case, asset_name, criticality, handle),
         closure_note=case.closure_note,
@@ -216,6 +220,8 @@ def get_case(organisation_id: uuid.UUID, case_id: uuid.UUID, user: CurrentUser, 
         policy=policy,
         events=[CaseEventOut(occurred_at=e.occurred_at, action=e.action, analyst=h, detail=e.detail) for e, h in events],
         alerts=_alert_rows(db, [Alert.organisation_id == organisation_id, Alert.case_id == case.id], 50, 0),
+        findings=[CaseFinding(id=i, detector_label=DETECTOR_LABEL[d], title=t, state=st, priority=p)
+                  for i, d, t, st, p in findings],
     )
 
 
@@ -242,8 +248,8 @@ def list_alerts(
         conditions.append(Alert.tactic == tactic)
     if in_case is not None:
         conditions.append(Alert.case_id.is_not(None) if in_case else Alert.case_id.is_(None))
-    if pattern := _search(q):
-        conditions.append(or_(Alert.rule_name.ilike(pattern, escape="\\"), Alert.external_id.ilike(pattern, escape="\\")))
+    if (match := search.matches(db, q, Alert.rule_name, Alert.external_id, fuzzy=(Alert.rule_name,))) is not None:
+        conditions.append(match)
     total = db.scalar(select(func.count()).select_from(Alert).where(and_(*conditions)))
     return AlertPage(items=_alert_rows(db, conditions, limit, offset), total=total or 0, limit=limit, offset=offset)
 
@@ -285,7 +291,8 @@ def _require_sample_rights(access) -> None:
     status_code=status.HTTP_201_CREATED,
     summary="Fill your workspace with simulated records (labelled synthetic)",
 )
-def create_sample(organisation_id: uuid.UUID, body: SampleDataIn, request: Request, user: CurrentUser, db: DB) -> DatasetOut:
+def create_sample(organisation_id: uuid.UUID, body: SampleDataIn, request: Request, user: CurrentUser, db: DB,
+                  background: BackgroundTasks) -> DatasetOut:
     access = require_org(db, user, organisation_id)
     _require_sample_rights(access)
     enforce(f"sample:{organisation_id}", limit=3, window_seconds=3600, message="Sample data can be created 3 times an hour.")
@@ -306,12 +313,14 @@ def create_sample(organisation_id: uuid.UUID, body: SampleDataIn, request: Reque
     audit.record(db, "records.sample_created", actor_user_id=user.id, organisation_id=organisation_id,
                  ip=client_ip(request), detail={"dataset_id": str(dataset.id), "profile": body.profile, "days": body.days})
     db.commit()
+    background.add_task(run_detection, organisation_id, "sample", user.id)
     return DatasetOut.model_validate(dataset, from_attributes=True)
 
 
 @router.delete("/{organisation_id}/datasets/{dataset_id}", status_code=status.HTTP_204_NO_CONTENT,
                summary="Remove a dataset and every record in it")
-def delete_dataset(organisation_id: uuid.UUID, dataset_id: uuid.UUID, request: Request, user: CurrentUser, db: DB) -> Response:
+def delete_dataset(organisation_id: uuid.UUID, dataset_id: uuid.UUID, request: Request, user: CurrentUser, db: DB,
+                   background: BackgroundTasks) -> Response:
     access = require_org(db, user, organisation_id)
     _require_sample_rights(access)
     if access.role != Role.ENTITY_ADMIN:
@@ -322,6 +331,7 @@ def delete_dataset(organisation_id: uuid.UUID, dataset_id: uuid.UUID, request: R
     audit.record(db, "records.dataset_deleted", actor_user_id=user.id, organisation_id=organisation_id,
                  ip=client_ip(request), detail={"dataset_id": str(dataset_id)})
     db.commit()
+    background.add_task(run_detection, organisation_id, "removal", user.id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -335,6 +345,18 @@ def portfolio(organisation_id: uuid.UUID, user: CurrentUser, db: DB) -> Portfoli
         link.entity_org_id: link.created_at
         for link in db.scalars(select(SupervisionLink).where(SupervisionLink.supervisor_org_id == organisation_id))
     }
+    counts: dict = {}
+    if entities:
+        is_gap, is_high = Finding.state == "potential_gap", Finding.priority >= 75
+        for org_id, gap, high, n in db.execute(
+            select(Finding.organisation_id, is_gap, is_high, func.count())
+            .where(Finding.organisation_id.in_([e.id for e in entities]), Finding.status == "open")
+            .group_by(Finding.organisation_id, is_gap, is_high)
+        ).all():
+            c = counts.setdefault(org_id, {"open_gaps": 0, "held_back": 0, "high": 0})
+            c["open_gaps" if gap else "held_back"] += n
+            if gap and high:
+                c["high"] += n
     out = []
     for entity in entities:
         has_data = records.window(db, entity.id) is not None
@@ -345,5 +367,6 @@ def portfolio(organisation_id: uuid.UUID, user: CurrentUser, db: DB) -> Portfoli
             has_data=has_data,
             indicators=records.indicators(db, entity.id) if has_data else None,
             last_30_days=[d["low"] + d["medium"] + d["high"] + d["critical"] for d in daily],
+            findings=PortfolioFindings(**counts.get(entity.id, {"open_gaps": 0, "held_back": 0, "high": 0})) if has_data else None,
         ))
     return PortfolioOut(supervisor=_org_out(supervisor), entities=out)

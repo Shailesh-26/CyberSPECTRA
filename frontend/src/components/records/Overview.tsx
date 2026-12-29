@@ -7,6 +7,9 @@ import type { Overview } from "../../lib/api";
 import { api } from "../../lib/api";
 import { day, minutes, num, pct } from "../../lib/format";
 import { AlertVolumeChart, AnimatedNumber, RankedBars, SeverityLegend, ShareBar, Sparkline, SubmissionMatrix } from "../charts";
+import { DETECTOR, DETECTORS } from "../../lib/findings";
+import { RunStatus } from "../findings/parts";
+import { useFindingsSummary } from "../findings/useFindingsSummary";
 import { Skeleton } from "../ui";
 import { ProvenanceBadge } from "./ProvenanceBadge";
 import { SampleData } from "./SampleData";
@@ -171,6 +174,8 @@ function OverviewBody({ o, base, heading }: { o: Overview; base: string; heading
         </motion.div>
       )}
 
+      <FindingsPanel orgId={o.organisation.id} base={base} />
+
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi index={0} icon={BellRing} label="Alerts" value={i.alerts} to={`${base}/records?tab=alerts`} hint="Browse alerts" note={`${num(Math.round(i.alerts / Math.max(1, o.daily.length)))} a day on average`}>
           <Sparkline values={last30} className="absolute right-4 bottom-5 opacity-80" width={96} height={28} />
@@ -200,7 +205,7 @@ function OverviewBody({ o, base, heading }: { o: Overview; base: string; heading
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.2fr_1fr]">
-        <Panel title="Raw indicators" note="Counted straight from the records. Not findings yet: detectors with evidence and human review arrive in phases 5 to 7.">
+        <Panel title="Raw indicators" note="Counted straight from the records with fixed thresholds, before any rule is applied. Findings apply the rules and keep the evidence.">
           <Signals items={signals} />
         </Panel>
         <Panel title="Submission manifest" note="Which monthly exports arrived. Hover a cell for details.">
@@ -211,5 +216,50 @@ function OverviewBody({ o, base, heading }: { o: Overview; base: string; heading
         </Panel>
       </div>
     </div>
+  );
+}
+
+/** The checks' results in one strip: what to look at first, and the way into the findings. */
+function FindingsPanel({ orgId, base }: { orgId: string; base: string }) {
+  const summary = useFindingsSummary(orgId);
+  if (summary.isPending) return <Skeleton className="h-[132px] rounded-[18px]" />;
+  if (summary.isError) return null;
+  const s = summary.data;
+  const top = DETECTORS.map((d) => ({ d, n: s.by_detector[d].potential_gap })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 4);
+  return (
+    <motion.section className="rounded-[18px] border border-line bg-surface p-5 sm:p-6" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 className="text-[15.5px] font-semibold">Findings</h3>
+          <p className="mt-0.5 text-[13px] text-muted">The records checked against {s.rules_source === "own" ? "the organisation's own rules" : "the CyberSPECTRA baseline"}, each finding with its evidence.</p>
+        </div>
+        <RunStatus orgId={orgId} run={s.last_run} canRun={false} />
+      </div>
+      <div className="mt-4 flex flex-wrap items-end gap-x-10 gap-y-4">
+        <Link to={`${base}/findings?state=potential_gap&band=high`} className="group">
+          <span className="flex items-baseline gap-2">
+            <span className={`rounded-[8px] px-2 text-[30px] leading-tight font-semibold ${s.bands.high ? "bg-signal text-[#1a1a1a]" : ""}`} style={{ fontStretch: "112%" }}>{num(s.bands.high)}</span>
+            <span className="text-[13.5px] text-muted group-hover:text-text">high priority</span>
+          </span>
+        </Link>
+        <Link to={`${base}/findings?state=potential_gap`} className="text-[13.5px] text-muted hover:text-text"><span className="block text-[22px] leading-tight font-semibold text-text">{num(s.open_gaps)}</span>potential gaps</Link>
+        <Link to={`${base}/findings?state=submission_incomplete`} className="text-[13.5px] text-muted hover:text-text"><span className="block text-[22px] leading-tight font-semibold text-text">{num(s.held_back)}</span>held back</Link>
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {top.map(({ d, n }) => {
+            const Icon = DETECTOR[d].icon;
+            return (
+              <li key={d}>
+                <Link to={`${base}/findings?detector=${d}`} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-3 text-[13px] hover:border-muted">
+                  <Icon size={14} aria-hidden /> {DETECTOR[d].label} <span className="text-muted">{num(n)}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <Link to={`${base}/findings`} className="ml-auto inline-flex items-center gap-1.5 text-[14px] font-medium underline decoration-accent decoration-2 underline-offset-4">
+          Open findings <ArrowUpRight size={15} aria-hidden />
+        </Link>
+      </div>
+    </motion.section>
   );
 }

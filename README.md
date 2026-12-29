@@ -15,31 +15,39 @@ range of financial exposure with budget-aware recommendations.
 
 ## Status
 
-Version **0.5.0**, Phase 4: Log Lens. Drop in any log file (web server, syslog, firewall CEF, Zeek, Windows or
-cloud audit JSON, key=value, plain text, CSV, JSON or Parquet) and CyberSPECTRA works out what each column is and
-builds dashboards for that file: insights such as quiet stretches and spikes, a timeline you can drag to zoom, top
-values you can click to filter everything else, busy hours, histograms and every matching row. Also new: a demo
-dataset pack in `demo/datasets` with one incident planted across nine log formats, and clickable coverage tiles.
+Version **0.6.0**, Phase 5: findings with evidence. CyberSPECTRA now checks every organisation's records against
+its own escalation and triage rules and workflow standards, and keeps each result as a finding with the records
+behind it: missed and late escalations, late triage, cases closed without triage, closure bursts, reused closure
+notes and missing exports. When the export that would hold the evidence is missing, a finding is held back as
+"submission incomplete" instead of being called a gap. Supervisors get an evidence explorer across every linked
+entity, highest priority first. Each detector is scored against the simulator's answer key (precision and recall
+1.000 on 15 simulated organisations; see `docs/evaluation/phase-5.md`).
 See [PROJECT_STATE.md](PROJECT_STATE.md) for what is built and tested, and
-**[docs/USER_GUIDE.md](docs/USER_GUIDE.md) for how to use it and a 12-minute demo script**.
+**[docs/USER_GUIDE.md](docs/USER_GUIDE.md) for how to use it and a demo script**.
 
-## What you can do in v0.5.0
+## What you can do in v0.6.0
 
 - **Try it without an account:** the Live demo section on the home page (or the login page) opens a read-only
-  workspace as a supervisor or as a bank's CISO. Six fictional entities, 90 days of simulated records each.
-- **Entity workspace:** sign up in three steps, fill the workspace with labelled synthetic records, see the
-  dashboard (alerts per day, triage times, escalations skipped, dispositions, ATT&CK tactics, raw indicators,
-  monthly submission manifest), browse and filter every alert and case, open a case's full timeline, and see
-  which critical assets' log sources went silent or were never connected.
-- **Submit real exports:** Submissions page; five sample files (one per export kind, in different formats) are
-  offered for trying it. Each upload can be removed with every record it imported.
+  workspace as a supervisor or as a bank's CISO. Six fictional entities, 90 days of simulated records each, with
+  their findings ready.
+- **Entity workspace:** sign up in three steps, fill the workspace with labelled synthetic records or submit your
+  own exports, see the dashboard, browse every alert and case, and see which critical assets' log sources went
+  silent or were never connected.
+- **Findings (new):** every gap between the records and the rules, with priority, plain-language explanation, the
+  rule checked, the case timeline with the missing step marked, closure bursts and reused notes, and where the
+  records came from. A rule-by-month view shows the three outcomes: potential gap, submission incomplete, no
+  evidence expected. Export to CSV.
+- **Rules (new):** the escalation and triage rules and workflow standards the checks use. The entity admin edits
+  them; every change is versioned, kept in a history supervisors can read, and flagged when the rules become weaker
+  than the CyberSPECTRA baseline. Changing a rule runs the checks again.
+- **Submit exports:** Submissions page; five sample files are offered for trying it. Importing a file runs the
+  checks. Each upload can be removed with every record it imported.
 - **Explore any log file:** Log Lens page; four demo logs are ready in the demo CISO's workspace, and nine more
-  formats are in `demo/datasets/2-log-lens`. Files stay private to the entity; a CSV or JSON export can be sent on
-  to Submissions.
-- **Supervisor workspace:** linked entities side by side with raw indicators, then any entity's dashboard,
-  records and coverage.
-- **Platform admin:** create supervisor workspaces, read the audit chain, see the simulator's answer key and
-  rebuild the demo.
+  formats are in `demo/datasets/2-log-lens`.
+- **Supervisor workspace:** an evidence explorer across every linked entity, entities ranked by high-priority
+  findings, and each entity's findings, records, coverage and rules.
+- **Platform admin:** create supervisor workspaces, read the audit chain, see the simulator's answer key with the
+  detector scorecard, and rebuild the demo.
 
 Every number shown next to data says where the data came from: **real security**, **real workflow** or
 **synthetic**.
@@ -115,6 +123,17 @@ outcome, event type, source and destination address, user, host, port, bytes, me
 together. Filters are sent as structured data and checked against the file's own columns; values are never part of
 the SQL. Insights are fixed rules over the counts, not AI. Times are stored in UTC and shown in the viewer's zone.
 
+## Findings and detectors
+
+`app/detect/` holds the checks (rule-based and deterministic: the same records and rules always give the same
+findings). They run after every import, removal, sample dataset, rule change, demo rebuild, or on request.
+A finding's fingerprint (check + what it is about) keeps it the same finding across runs; findings no longer found
+are withdrawn, not deleted. Score the checks on fresh simulated organisations (everything is rolled back after):
+
+```powershell
+python -m app.scripts.evaluate_detectors --seeds 11 22 33 44 55
+```
+
 ## Demo dataset pack
 
 `demo/datasets` holds fictional exports and logs for presentations; see its README. Rebuild it with
@@ -130,7 +149,7 @@ escalation policies, alerts with MITRE ATT&CK tactics, cases grouped from alerts
 monthly submission manifest. A profile (strong, typical, weak) sets how often it plants known weaknesses
 (missed escalations, late triage, backlog closed in a burst with one note, pasted notes, attacks closed as false
 positives, silent or never-connected log sources, missing or unreadable exports) and decoys that must not be
-flagged. The answer key is stored in `seed_scenarios` so later detectors can be scored for precision and recall.
+flagged. The answer key is stored in `seed_scenarios`, and the detectors are scored against it (admin demo page).
 
 ## Branches
 

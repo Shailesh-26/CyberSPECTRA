@@ -400,3 +400,8 @@ input:-webkit-autofill {
     animation: none;
   }
 }
+
+/* Held back (submission incomplete): diagonal hatching, so the state never depends on colour alone. */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--faint) 28%, transparent) 5px 6px);
+}

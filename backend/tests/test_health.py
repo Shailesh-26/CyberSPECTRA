@@ -3,6 +3,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app import __version__
 from app.core.config import Settings
 from app.db import session as db_session
 from app.main import app
@@ -18,7 +19,7 @@ def test_health_when_database_is_up(monkeypatch):
     assert body["status"] == "ok"
     assert body["database"] == "connected"
     assert body["name"] == "CyberSPECTRA"
-    assert body["version"] == "0.5.0"
+    assert body["version"] == __version__
     assert body["mode"] in {"online", "offline"}
 
 
